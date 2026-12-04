@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Pagina: composta con i blocchi Feesbee (sezioni della libreria) nell'editor.
- * Se la pagina non contiene blocchi Feesbee, mostra titolo + testo in stile prose.
+ * Pagina: composta nell'editor con i blocchi Feesbee o con i pattern (sezioni e pagine della libreria).
+ * Se la pagina non contiene sezioni, mostra titolo + testo in stile prose.
  */
 
 declare(strict_types=1);
@@ -15,7 +15,9 @@ get_header();
 while (have_posts()) :
     the_post();
 
-    $feesbeeHasSections = str_contains((string) get_post_field('post_content'), '<!-- wp:' . Config::BLOCK_NAMESPACE . '/');
+    $feesbeeContent = (string) get_post_field('post_content');
+    $feesbeeHasSections = str_contains($feesbeeContent, '<!-- wp:' . Config::BLOCK_NAMESPACE . '/')
+        || (str_contains($feesbeeContent, '<!-- wp:html -->') && str_contains($feesbeeContent, '<section'));
 
     if ($feesbeeHasSections) :
         the_content();

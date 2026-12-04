@@ -5,7 +5,7 @@
 @import "@fontsource-variable/albert-sans";
 @import "@fontsource-variable/jetbrains-mono";
 
-/* Dove Tailwind cerca le classi: template PHP del tema e blocchi */
+/* Dove Tailwind cerca le classi: template PHP del tema, blocchi e pattern */
 @source "../../**/*.php";
 @source not "../../vendor";
 @source not "../../node_modules";
@@ -37,6 +37,8 @@
   --color-sand: #F5F2EA;      /* sfondo sezioni */
   --color-sand-2: #F1EEE7;
   --color-line: #E8E3D8;      /* bordi */
+  --color-line-strong: #D3CDC1; /* bordi tratteggiati di fatture e scontrini */
+  --color-on-honey: #1F1D1A;  /* testo sul giallo: sempre scuro, anche in tema scuro */
 
   --color-ok-bg: #E3F1DC;   --color-ok-fg: #2F5A1F;
   --color-err-bg: #FBE1DC;  --color-err-fg: #8A2A17;
@@ -53,8 +55,8 @@
 
 /* Componenti (Tailwind v4: @utility, così funzionano anche con hover:, md: ecc.) */
 @utility btn { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[.98] motion-reduce:active:scale-100; }
-@utility btn-primary { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[.98] motion-reduce:active:scale-100 bg-honey-500 text-ink hover:bg-honey-400; }
-@utility btn-dark { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[.98] motion-reduce:active:scale-100 bg-ink text-white hover:bg-ink-700 hover:text-white; }
+@utility btn-primary { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[.98] motion-reduce:active:scale-100 bg-honey-500 text-on-honey hover:bg-honey-400; }
+@utility btn-dark { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[.98] motion-reduce:active:scale-100 bg-ink text-white hover:bg-ink-700 hover:text-white dark:hover:bg-stone-text dark:hover:text-white; }
 @utility btn-outline { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[.98] motion-reduce:active:scale-100 border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white; }
 @utility card { @apply rounded-2xl border border-line bg-white; }
 @utility eyebrow { @apply text-sm font-semibold uppercase tracking-[0.08em] text-honey-700; }
@@ -155,7 +157,7 @@
 @utility stamp-ink { color: var(--color-ink); }
 @utility receipt {
   --p: 9px;
-  background: #fff;
+  background: var(--color-white);
   font-family: var(--font-mono);
   padding: calc(var(--p) * 3) 1.75rem;
   -webkit-mask:
@@ -186,6 +188,112 @@
   .reveal .stamp { opacity: 0; }
   .reveal.is-in .stamp { animation: fb-stamp .45s cubic-bezier(.2, .7, .2, 1) .7s both; }
   .flight { animation: fb-fly 18s linear infinite; }
+}
+
+
+/* ===== Tema scuro =====
+   Si attiva con la classe .dark su <html> (selettore nell'header, script in <head>).
+   Le superfici e i testi neutri si invertono; il giallo resta lo stesso; il testo sul giallo resta scuro (on-honey).
+   Le bande scure (.bg-ink) restano scure: dentro di loro i colori tornano quelli del tema chiaro. */
+@custom-variant dark (&:where(.dark, .dark *));
+.dark {
+  color-scheme: dark;
+  --color-paper: #141311;
+  --color-sand: #1B1916;
+  --color-sand-2: #24221E;
+  --color-line: #34312B;
+  --color-line-strong: #4A463F;
+  --color-white: #1D1B18;
+  --color-ink: #F2EFE8;
+  --color-stone-text: #CFC8BC;
+  --color-muted: #A69E91;
+  --color-honey-50: #251E0C;
+  --color-honey-100: #2E250E;
+  --color-honey-300: #6B5418;
+  --color-honey-700: #FFCB33;
+  --color-honey-800: #FFD666;
+  --color-ok-bg: #17301B;
+  --color-ok-fg: #93D696;
+  --color-err-bg: #3B1813;
+  --color-err-fg: #F5A493;
+}
+.dark .bg-ink {
+  --color-paper: #FCFBF8;
+  --color-sand: #F5F2EA;
+  --color-sand-2: #F1EEE7;
+  --color-line: #E8E3D8;
+  --color-line-strong: #D3CDC1;
+  --color-white: #FFFFFF;
+  --color-ink: #1F1D1A;
+  --color-stone-text: #4A453D;
+  --color-muted: #625C52;
+  --color-honey-50: #FFFBEF;
+  --color-honey-100: #FFF6D6;
+  --color-honey-300: #F2D77A;
+  --color-honey-700: #7A5600;
+  --color-honey-800: #6B4C00;
+  --color-ok-bg: #E3F1DC;
+  --color-ok-fg: #2F5A1F;
+  --color-err-bg: #FBE1DC;
+  --color-err-fg: #8A2A17;
+  background-color: #1F1D1A;
+}
+.dark .hl:not(.hl-dark) { --hl-h: .3em; background-position: 0 100%; }
+.dark img:not([src$=".svg"]) { filter: brightness(.92); }
+html { transition: background-color .2s ease; }
+
+/* ===== Stili: normale (default) · neobrutale leggero (.brut-light) · neobrutale pesante (.brut-heavy) =====
+   La classe va su <html>, come .dark. Agiscono su: .card, .receipt, [data-brut] (blocchi chiave),
+   pulsanti (.btn*), chip dei codici, pill, campi dei moduli. Il colore di bordi e ombre è --brut-c
+   (antracite; in tema scuro diventa chiaro da solo; nelle bande scure è chiaro). */
+:root { --brut-c: var(--color-ink); }
+.bg-ink, .dark .bg-ink { --brut-c: #FCFBF8; }
+
+/* --- leggero: bordo 2px e ombra piena sui pezzi chiave --- */
+.brut-light :is(.card, .receipt, [data-brut]) {
+  border: 2px solid var(--brut-c);
+  box-shadow: 4px 4px 0 var(--brut-c);
+}
+.brut-light .receipt { filter: none; -webkit-mask: none; mask: none; }
+.brut-light :is(.btn, .btn-primary, .btn-dark, .btn-outline) {
+  border: 2px solid var(--brut-c);
+  box-shadow: 3px 3px 0 var(--brut-c);
+}
+.brut-light :is(.code-chip) { box-shadow: inset 0 0 0 1.5px var(--brut-c); }
+
+/* --- pesante: tutto più spesso, angoli quasi vivi, bordi tutti antracite, sfondi sezione gialli tenui --- */
+.brut-heavy {
+  --color-line: var(--color-ink);
+  --color-sand: #FFF0B3;
+  --color-sand-2: #FFE58A;
+  --hl-h: .95em;
+}
+.dark.brut-heavy { --color-sand: #2E250E; --color-sand-2: #3A2F12; }
+.brut-heavy :is(.card, .receipt, [data-brut]) {
+  border: 3px solid var(--brut-c);
+  border-radius: 6px;
+  box-shadow: 7px 7px 0 var(--brut-c);
+}
+.brut-heavy .receipt { filter: none; -webkit-mask: none; mask: none; }
+.brut-heavy :is(.btn, .btn-primary, .btn-dark, .btn-outline) {
+  border: 3px solid var(--brut-c);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--brut-c);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  font-weight: 800;
+}
+.brut-heavy :is(.pill, .code-chip) { border-radius: 4px; box-shadow: inset 0 0 0 2px var(--brut-c); }
+.brut-heavy :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { border-width: 2px; border-color: var(--brut-c); border-radius: 6px; }
+.brut-heavy :is(h1, h2) { letter-spacing: -0.04em; }
+.brut-heavy .stamp { border-width: 4px; }
+
+/* --- interazione: l'ombra si "schiaccia" quando premi (entrambi gli stili) --- */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.brut-light, .brut-heavy) :is(a.card, .btn, .btn-primary, .btn-dark, .btn-outline) { transition: transform .12s ease, box-shadow .12s ease, background-color .2s ease, color .2s ease; }
+  .brut-light :is(a.card:hover, .btn:hover, .btn-primary:hover, .btn-dark:hover, .btn-outline:hover) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--brut-c); }
+  .brut-heavy :is(a.card:hover, .btn:hover, .btn-primary:hover, .btn-dark:hover, .btn-outline:hover) { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--brut-c); }
+  :is(.brut-light, .brut-heavy) :is(a.card:active, .btn:active, .btn-primary:active, .btn-dark:active, .btn-outline:active) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--brut-c); }
 }
 
 /* ===== WordPress =====

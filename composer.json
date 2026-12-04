@@ -2,7 +2,7 @@
   "name": "feesbee/theme",
   "description": "Tema WordPress del sito Feesbee",
   "type": "wordpress-theme",
-  "license": "proprietary",
+  "license": "MIT",
   "authors": [{ "name": "Filippo Zanardo", "homepage": "https://github.com/filippozanardo" }],
   "require": {
     "php": ">=8.3"

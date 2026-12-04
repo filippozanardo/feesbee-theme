@@ -49,6 +49,47 @@
             "name": "company_line",
             "type": "text",
             "placeholder": "Feesbee — Bee Bee s.r.l. · P.IVA 11800570969"
+        },
+        {
+            "key": "field_7c1e4a9b2d5f3",
+            "label": "Aspetto",
+            "name": "tab_aspetto",
+            "type": "tab"
+        },
+        {
+            "key": "field_9a4f2c6e8b1d7",
+            "label": "Pulsante tema chiaro/scuro",
+            "name": "dark_mode_toggle",
+            "type": "true_false",
+            "instructions": "Mostra nell'header (e nel menu mobile) il pulsante sole/luna. La scelta del visitatore resta salvata; senza scelta il sito segue il tema del sistema.",
+            "default_value": 1,
+            "ui": 1
+        },
+        {
+            "key": "field_5b8e1d3f7a2c9",
+            "label": "Stile",
+            "name": "style",
+            "type": "select",
+            "instructions": "Normale, neobrutale leggero (bordi e ombre piene sui pezzi chiave) o neobrutale pesante (bordi spessi, angoli vivi, pulsanti in maiuscolo). Vale anche in tema scuro.",
+            "choices": {
+                "normal": "Normale",
+                "brut-light": "Neobrutale leggero",
+                "brut-heavy": "Neobrutale pesante"
+            },
+            "default_value": "normal",
+            "return_format": "value",
+            "ui": 0,
+            "allow_null": 0,
+            "multiple": 0
+        },
+        {
+            "key": "field_3d7a9e2c5b1f8",
+            "label": "Selettore di stile per i visitatori",
+            "name": "style_switcher",
+            "type": "true_false",
+            "instructions": "Mostra in basso a sinistra il selettore Normale / Neobrutale leggero / Pesante. La scelta del visitatore resta salvata; senza scelta vale lo stile impostato qui sopra.",
+            "default_value": 1,
+            "ui": 1
         }
     ],
     "location": [
@@ -67,5 +108,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1796385600
+    "modified": 1796510000
 }

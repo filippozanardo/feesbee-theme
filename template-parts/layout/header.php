@@ -38,6 +38,7 @@ $chevron = '<svg class="size-4 transition-transform" viewBox="0 0 20 20" fill="n
         <?php endif; ?>
 
         <div class="flex items-center gap-2">
+            <?php View::component('theme-toggle'); ?>
             <a href="<?= esc_url(Settings::loginUrl()) ?>" class="hidden min-h-11 items-center rounded-full px-4 font-semibold hover:bg-sand sm:flex"><?php esc_html_e('Accedi', 'feesbee'); ?></a>
             <a href="<?= esc_url(Settings::registerUrl()) ?>" class="btn-dark hidden sm:inline-flex"><?= esc_html(Settings::ctaLabel()) ?></a>
             <?php if ($menu !== []) : ?>
@@ -80,6 +81,7 @@ $chevron = '<svg class="size-4 transition-transform" viewBox="0 0 20 20" fill="n
                     <a href="<?= esc_url($item->url) ?>" class="flex min-h-14 items-center border-b border-line font-semibold" data-mobile-close<?= $item->linkAttrs() ?>><?= esc_html($item->title) ?></a>
                 <?php endif; ?>
             <?php endforeach; ?>
+            <?php View::component('theme-toggle', ['variant' => 'switch']); ?>
             <div class="mt-6 grid grid-cols-2 gap-3">
                 <a href="<?= esc_url(Settings::loginUrl()) ?>" class="btn-outline"><?php esc_html_e('Accedi', 'feesbee'); ?></a>
                 <a href="<?= esc_url(Settings::registerUrl()) ?>" class="btn-primary"><?= esc_html(Settings::ctaLabel()) ?></a>

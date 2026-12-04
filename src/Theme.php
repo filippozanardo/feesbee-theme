@@ -21,6 +21,7 @@ final class Theme
         Setup\HeadCleanup::class,
         Setup\Security::class,
         Setup\Editor::class,
+        Setup\ColorScheme::class,
 
         // Asset (Vite + Tailwind)
         Assets\Assets::class,

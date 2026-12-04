@@ -9,7 +9,8 @@ use Feesbee\Contracts\Service;
 
 /**
  * Editor a blocchi: solo i blocchi utili, categoria "Feesbee" in cima.
- * I blocchi Feesbee (ACF) sono le sezioni della libreria v4.
+ * I blocchi Feesbee (ACF) sono le sezioni con campi; tutte le altre sezioni e pagine della libreria
+ * sono pattern in patterns/ (registrati da WordPress), raggruppati nelle categorie qui sotto.
  */
 final class Editor implements Service
 {
@@ -20,11 +21,33 @@ final class Editor implements Service
         'core/embed', 'core/html', 'core/shortcode', 'core/details', 'core/block',
     ];
 
+    /** Categorie dei pattern (slug => nome), nello stesso ordine del catalogo della libreria. */
+    private const array PATTERN_CATEGORIES = [
+        'feesbee-pagine' => 'Feesbee · Pagine complete',
+        'feesbee-distintivi' => 'Feesbee · Segni distintivi',
+        'feesbee-struttura' => 'Feesbee · Struttura',
+        'feesbee-hero' => 'Feesbee · Hero',
+        'feesbee-funzionalita' => 'Feesbee · Funzionalità',
+        'feesbee-cta' => 'Feesbee · Call to action',
+        'feesbee-prezzi' => 'Feesbee · Prezzi e confronto',
+        'feesbee-fiducia' => 'Feesbee · Fiducia e azienda',
+        'feesbee-contenuti' => 'Feesbee · Contenuti e assistenza',
+        'feesbee-strumenti' => 'Feesbee · Strumenti e moduli',
+    ];
+
     public function register(): void
     {
+        add_action('init', $this->patternCategories(...), 9);
         add_filter('block_categories_all', $this->categories(...));
         add_filter('allowed_block_types_all', $this->allowedBlocks(...), 10, 2);
         add_filter('should_load_separate_core_block_assets', '__return_true');
+    }
+
+    private function patternCategories(): void
+    {
+        foreach (self::PATTERN_CATEGORIES as $slug => $label) {
+            register_block_pattern_category($slug, ['label' => $label]);
+        }
     }
 
     /**

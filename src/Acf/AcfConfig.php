@@ -23,9 +23,6 @@ final class AcfConfig implements Service
             return $paths;
         });
 
-        // In produzione nascondi il pannello ACF: i campi arrivano da acf-json/.
-        add_filter('acf/settings/show_admin', static fn (): bool => wp_get_environment_type() !== 'production');
-
         add_action('admin_notices', $this->missingAcfNotice(...));
     }
 
@@ -36,7 +33,7 @@ final class AcfConfig implements Service
         }
 
         echo '<div class="notice notice-warning"><p>'
-            . esc_html__('Il tema Feesbee usa ACF PRO per blocchi e impostazioni: attiva il plugin.', 'feesbee')
+            . esc_html__('Il tema Feesbee usa Secure Custom Fields (o ACF PRO) per blocchi e impostazioni: attiva il plugin.', 'feesbee')
             . '</p></div>';
     }
 }

@@ -4,3 +4,5 @@
  */
 import './modules/ui.js';
 import './modules/toc.js';
+import './modules/theme.js';
+import './modules/style.js';

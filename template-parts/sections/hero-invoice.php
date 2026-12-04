@@ -41,14 +41,14 @@ $cta = View::link($props['cta']) ?? ['url' => Settings::registerUrl(), 'title' =
     </div>
     <div class="relative mx-auto w-full max-w-md py-6" aria-hidden="true">
         <div class="absolute inset-0 translate-x-5 translate-y-4 rotate-3 rounded-md border border-line bg-white"></div>
-        <div class="relative -rotate-2 rounded-md border border-line bg-white p-8 font-mono text-[13px] text-stone-text shadow-[0_30px_60px_rgba(31,29,26,0.10)]">
+        <div data-brut class="relative -rotate-2 rounded-md border border-line bg-white p-8 font-mono text-[13px] text-stone-text shadow-[0_30px_60px_rgba(31,29,26,0.10)]">
             <div class="flex items-start justify-between">
                 <?php View::component('bee-mark'); ?>
                 <div class="text-right"><p class="text-[15px] font-semibold text-ink">FATTURA 47/<?= esc_html(wp_date('Y')) ?></p><p class="mt-1"><?= esc_html(wp_date('d/m/Y')) ?></p></div>
             </div>
             <p class="mt-8 leading-7">Cliente: Rossi Srl<br>P.IVA 01234567890<br>Cod. destinatario <span class="code-chip">KRRH6B9</span></p>
-            <dl class="mt-6 grid grid-cols-[1fr_auto] gap-y-2.5 border-t border-dashed border-[#D3CDC1] pt-4">
-                <dt>Consulenza</dt><dd>800,00</dd>
+            <dl class="mt-6 grid grid-cols-[1fr_auto] gap-y-2.5 border-t border-dashed border-line-strong pt-4">
+                <dt>Consulenza novembre</dt><dd>800,00</dd>
                 <dt>Bollo virtuale</dt><dd>2,00</dd>
                 <dt class="font-semibold text-ink">Totale</dt><dd class="font-semibold text-ink">802,00 €</dd>
             </dl>

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "author": "Filippo Zanardo (https://github.com/filippozanardo)",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/filippozanardo/feesbee-theme.git"

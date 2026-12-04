@@ -13,6 +13,7 @@ $feesbeeVariant = isset($args['variant']) && is_string($args['variant']) ? $args
 ?>
 </main>
 <?php get_template_part('template-parts/layout/footer', $feesbeeVariant === 'minimal' ? 'minimal' : null); ?>
+<?php get_template_part('template-parts/components/style-switcher'); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

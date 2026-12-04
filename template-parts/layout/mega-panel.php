@@ -68,7 +68,7 @@ $gap = match ($layout) {
         <?php foreach ($promo as $card) : ?>
             <a href="<?= esc_url($card->url) ?>" class="flex flex-col justify-between rounded-2xl bg-ink p-6 text-white hover:text-white" data-close-mega<?= $card->linkAttrs() ?>>
                 <div>
-                    <span class="pill bg-honey-500 text-ink"><?php esc_html_e('Nuovo', 'feesbee'); ?></span>
+                    <span class="pill bg-honey-500 text-on-honey"><?php esc_html_e('Nuovo', 'feesbee'); ?></span>
                     <p class="mt-4 text-xl font-bold"><?= esc_html($card->title) ?></p>
                     <?php if ($card->description !== '') : ?>
                         <p class="mt-2 text-sm leading-relaxed text-muted-dark"><?= esc_html($card->description) ?></p>
