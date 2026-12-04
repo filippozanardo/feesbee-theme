@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/hero-invoice",
+  "title": "Hero fattura",
+  "category": "feesbee",
+  "icon": "media-document",
+  "description": "Hero con la fattura \"di carta\" e il timbro CONSEGNATA. Per la home.",
+  "keywords": [
+    "hero",
+    "home",
+    "fattura"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": false,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

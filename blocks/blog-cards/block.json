@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/blog-cards",
+  "title": "Ultimi articoli",
+  "category": "feesbee",
+  "icon": "admin-post",
+  "description": "Tre articoli recenti dal blog.",
+  "keywords": [
+    "blog",
+    "guide",
+    "articoli"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": false,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "palette": [
+        { "slug": "ink", "name": "Antracite", "color": "#1F1D1A" },
+        { "slug": "paper", "name": "Carta", "color": "#FCFBF8" },
+        { "slug": "sand", "name": "Sabbia", "color": "#F5F2EA" },
+        { "slug": "honey-100", "name": "Burro", "color": "#FFF6D6" },
+        { "slug": "honey-500", "name": "Miele (solo CTA e marchio)", "color": "#F5B800" },
+        { "slug": "honey-700", "name": "Miele leggibile", "color": "#7A5600" },
+        { "slug": "white", "name": "Bianco", "color": "#FFFFFF" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "dropCap": false,
+      "fontFamilies": [
+        { "slug": "sans", "name": "Albert Sans", "fontFamily": "\"Albert Sans Variable\", \"Albert Sans\", ui-sans-serif, system-ui, sans-serif" },
+        { "slug": "mono", "name": "JetBrains Mono", "fontFamily": "\"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, monospace" }
+      ]
+    },
+    "spacing": { "customSpacingSize": false, "padding": false, "margin": false },
+    "layout": { "contentSize": "768px", "wideSize": "1280px" },
+    "blocks": {
+      "core/button": { "border": { "radius": false } }
+    }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
+    "typography": { "fontFamily": "var(--wp--preset--font-family--sans)" }
+  }
+}

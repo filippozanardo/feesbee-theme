@@ -1,0 +1,62 @@
+{
+    "key": "group_block_faq",
+    "title": "Blocco: FAQ",
+    "fields": [
+        {
+            "key": "field_e6825884b7aa5",
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "placeholder": "Domande frequenti"
+        },
+        {
+            "key": "field_56332468b985f",
+            "label": "Testo laterale",
+            "name": "text",
+            "type": "wysiwyg",
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0
+        },
+        {
+            "key": "field_0f27a1a287e65",
+            "label": "Categoria",
+            "name": "category",
+            "type": "taxonomy",
+            "taxonomy": "faq_categoria",
+            "field_type": "select",
+            "allow_null": 1,
+            "return_format": "id",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0,
+            "instructions": "Vuoto = tutte le FAQ."
+        },
+        {
+            "key": "field_4cf8ec5d6f6d4",
+            "label": "Quante domande",
+            "name": "limit",
+            "type": "number",
+            "default_value": 6,
+            "min": 1,
+            "max": 30
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/faq"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

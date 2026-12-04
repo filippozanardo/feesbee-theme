@@ -1,0 +1,53 @@
+{
+    "key": "group_block_cta_band",
+    "title": "Blocco: Banda CTA",
+    "fields": [
+        {
+            "key": "field_bf09d1a867c1b",
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
+            "placeholder": "La *prossima fattura*, falla con Feesbee."
+        },
+        {
+            "key": "field_a79a3e492565b",
+            "label": "Testo",
+            "name": "text",
+            "type": "text"
+        },
+        {
+            "key": "field_7a1d755b06d56",
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = registrazione all'app."
+        },
+        {
+            "key": "field_f3e6f8bbae336",
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = pagina Prezzi."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/cta-band"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

@@ -1,0 +1,52 @@
+{
+    "key": "group_block_blog_cards",
+    "title": "Blocco: Ultimi articoli",
+    "fields": [
+        {
+            "key": "field_bfc92edc1bb27",
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "placeholder": "Dalle guide"
+        },
+        {
+            "key": "field_a601e81f1d05f",
+            "label": "Categoria",
+            "name": "category",
+            "type": "taxonomy",
+            "taxonomy": "category",
+            "field_type": "select",
+            "allow_null": 1,
+            "return_format": "id",
+            "add_term": 0,
+            "save_terms": 0,
+            "load_terms": 0
+        },
+        {
+            "key": "field_e37e1de1bff20",
+            "label": "Quanti articoli",
+            "name": "limit",
+            "type": "number",
+            "default_value": 3,
+            "min": 1,
+            "max": 12
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/blog-cards"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

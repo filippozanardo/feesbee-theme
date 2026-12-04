@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<ruleset name="Feesbee">
+  <description>PSR-12 per le classi in src/.</description>
+  <file>src</file>
+  <file>functions.php</file>
+  <arg name="extensions" value="php"/>
+  <arg name="colors"/>
+  <arg value="sp"/>
+  <rule ref="PSR12"/>
+</ruleset>

@@ -1,0 +1,46 @@
+{
+    "key": "group_block_hero_minimal",
+    "title": "Blocco: Hero minimale",
+    "fields": [
+        {
+            "key": "field_d4ee5a015ccba",
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Vuoto = titolo della pagina. Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo."
+        },
+        {
+            "key": "field_2eb1be2a66af9",
+            "label": "Sottotitolo",
+            "name": "subtitle",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_66b8aa7163dd2",
+            "label": "Mostra il percorso",
+            "name": "breadcrumb",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-minimal"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

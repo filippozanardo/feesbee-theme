@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-band",
+  "title": "Banda CTA",
+  "category": "feesbee",
+  "icon": "megaphone",
+  "description": "Banda scura con titolo e due pulsanti. Chiusura standard di ogni pagina.",
+  "keywords": [
+    "cta",
+    "chiusura"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": false,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

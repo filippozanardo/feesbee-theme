@@ -1,0 +1,15 @@
+/*
+Theme Name: Feesbee
+Theme URI: https://www.feesbee.com
+Author: Filippo Zanardo
+Author URI: https://github.com/filippozanardo
+Description: Tema custom del sito Feesbee. PHP 8.3 (PSR-4), Tailwind CSS 4 con Vite, blocchi ACF basati sulla libreria di sezioni Feesbee v4.
+Version: 0.1.0
+Requires at least: 6.8
+Tested up to: 6.9
+Requires PHP: 8.3
+License: Proprietary
+Text Domain: feesbee
+*/
+
+/* Gli stili veri sono in assets/css/app.css e vengono compilati da Vite in dist/. */

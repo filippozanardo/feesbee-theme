@@ -1,0 +1,69 @@
+{
+    "key": "group_block_hero_invoice",
+    "title": "Blocco: Hero fattura",
+    "fields": [
+        {
+            "key": "field_ae7b9d433da97",
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "placeholder": "Per forfettari, professionisti e PMI"
+        },
+        {
+            "key": "field_0c94af9dbcc51",
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
+            "placeholder": "Fatture elettroniche giuste al *primo invio*."
+        },
+        {
+            "key": "field_46e56e3a2a3c5",
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": ""
+        },
+        {
+            "key": "field_05b588cd5fdc7",
+            "label": "Pulsante principale",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = registrazione all'app."
+        },
+        {
+            "key": "field_6a9306d509fc4",
+            "label": "Mostra \"Guarda la demo\"",
+            "name": "show_demo",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1
+        },
+        {
+            "key": "field_3d30cce923671",
+            "label": "Nota sotto i pulsanti",
+            "name": "note",
+            "type": "text",
+            "placeholder": "Da 4,99 € al mese · nessuna carta per la prova"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-invoice"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

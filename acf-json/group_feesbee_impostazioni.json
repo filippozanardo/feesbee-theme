@@ -1,0 +1,71 @@
+{
+    "key": "group_feesbee_impostazioni",
+    "title": "Impostazioni Feesbee",
+    "fields": [
+        {
+            "key": "field_66c40f94757f0",
+            "label": "Applicazione",
+            "name": "tab_app",
+            "type": "tab"
+        },
+        {
+            "key": "field_01c45d2b0ed01",
+            "label": "Link \"Accedi\"",
+            "name": "app_login_url",
+            "type": "url",
+            "placeholder": "https://app.feesbee.com/login"
+        },
+        {
+            "key": "field_d3c5c0c5accdc",
+            "label": "Link \"Prova gratis\"",
+            "name": "app_register_url",
+            "type": "url",
+            "placeholder": "https://app.feesbee.com/register"
+        },
+        {
+            "key": "field_8251a196a4e5c",
+            "label": "Testo del pulsante principale",
+            "name": "cta_label",
+            "type": "text",
+            "placeholder": "Prova gratis"
+        },
+        {
+            "key": "field_73f0133573c37",
+            "label": "Footer",
+            "name": "tab_footer",
+            "type": "tab"
+        },
+        {
+            "key": "field_a062f3863eae3",
+            "label": "Frase sotto il logo",
+            "name": "footer_claim",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": ""
+        },
+        {
+            "key": "field_fef0045c85d0c",
+            "label": "Dati societari",
+            "name": "company_line",
+            "type": "text",
+            "placeholder": "Feesbee — Bee Bee s.r.l. · P.IVA 11800570969"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "feesbee-impostazioni"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

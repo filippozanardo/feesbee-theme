@@ -1,0 +1,5 @@
+/* Stili dell'editor a blocchi: stesso tema del sito, così l'anteprima dei blocchi ACF è fedele.
+   Caricato con add_editor_style() / enqueue_block_editor_assets. */
+@import "./app.css";
+
+.editor-styles-wrapper { @apply bg-paper font-sans text-ink; }

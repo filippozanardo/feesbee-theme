@@ -1,0 +1,100 @@
+{
+    "key": "group_feesbee_piani",
+    "title": "Piani e prezzi",
+    "fields": [
+        {
+            "key": "field_bd08d16f887e7",
+            "label": "Piani",
+            "name": "plans",
+            "type": "repeater",
+            "instructions": "Prezzi reali di feesbee.com: sono riusati da tutte le sezioni pricing-*.",
+            "layout": "block",
+            "button_label": "Aggiungi piano",
+            "collapsed": "field_fabf26c389fd2",
+            "sub_fields": [
+                {
+                    "key": "field_fabf26c389fd2",
+                    "label": "Nome",
+                    "name": "name",
+                    "type": "text",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "40"
+                    }
+                },
+                {
+                    "key": "field_9321b90a6a2e1",
+                    "label": "Prezzo mensile (€)",
+                    "name": "price_month",
+                    "type": "number",
+                    "step": "0.01",
+                    "wrapper": {
+                        "width": "30"
+                    }
+                },
+                {
+                    "key": "field_ccd7715b61979",
+                    "label": "Prezzo annuale (€ al mese)",
+                    "name": "price_year",
+                    "type": "number",
+                    "step": "0.01",
+                    "wrapper": {
+                        "width": "30"
+                    }
+                },
+                {
+                    "key": "field_d7e99fa89ea43",
+                    "label": "Descrizione breve",
+                    "name": "description",
+                    "type": "text"
+                },
+                {
+                    "key": "field_a892f7c41ef2a",
+                    "label": "Cosa include",
+                    "name": "features",
+                    "type": "textarea",
+                    "instructions": "Una voce per riga.",
+                    "rows": 5,
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_21d31fb488483",
+                    "label": "In evidenza",
+                    "name": "highlighted",
+                    "type": "true_false",
+                    "ui": 1,
+                    "wrapper": {
+                        "width": "30"
+                    }
+                },
+                {
+                    "key": "field_9b1e68161063e",
+                    "label": "Pulsante",
+                    "name": "cta",
+                    "type": "link",
+                    "return_format": "array",
+                    "wrapper": {
+                        "width": "70"
+                    }
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "feesbee-piani"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}
