@@ -49,6 +49,14 @@
                     "type": "text"
                 },
                 {
+                    "key": "field_a442c3502b144",
+                    "label": "Fatture incluse",
+                    "name": "invoices",
+                    "type": "text",
+                    "placeholder": "130 fatture",
+                    "parent_repeater": "field_bd08d16f887e7"
+                },
+                {
                     "key": "field_a892f7c41ef2a",
                     "label": "Cosa include",
                     "name": "features",
@@ -96,5 +104,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1796385600
+    "modified": 1797260000
 }

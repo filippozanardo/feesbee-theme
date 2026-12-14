@@ -138,8 +138,10 @@
   box-decoration-break: clone;
 }
 @utility hl-dark {
-  --hl-h: .98em;
-  background-position: 0 62%;
+  /* Tratto pieno alto quanto la riga: copre tutte le lettere (testo antracite su giallo), con qualunque font. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M3 5 C 90 1, 200 8, 397 3 L 395 36 C 250 40, 120 34, 5 38 Z' fill='%23F5B800'/%3E%3C/svg%3E");
+  background-size: var(--hl-w, 100%) 100%;
+  background-position: 0 50%;
   color: var(--color-ink);
 }
 @utility stamp {
@@ -241,6 +243,8 @@
 .dark .hl:not(.hl-dark) { --hl-h: .3em; background-position: 0 100%; }
 .dark img:not([src$=".svg"]) { filter: brightness(.92); }
 html { transition: background-color .2s ease; }
+/* Niente scroll orizzontale se un elemento decorativo sborda (es. pannelli del mega menu, filigrane). */
+html, body { overflow-x: clip; }
 
 /* ===== Stili: normale (default) · neobrutale leggero (.brut-light) · neobrutale pesante (.brut-heavy) =====
    La classe va su <html>, come .dark. Agiscono su: .card, .receipt, [data-brut] (blocchi chiave),

@@ -12,11 +12,11 @@ use Feesbee\Support\Settings;
 use Feesbee\Support\View;
 
 $props = View::props([
-    'title' => 'La *prossima fattura*, falla con Feesbee.',
-    'text' => '30 giorni gratis, nessuna carta richiesta.',
+    'title' => 'La *prossima fattura* falla con Feesbee.',
+    'text' => '30 giorni gratis con tutte le funzioni. Se non rinnovi, i tuoi documenti restano tuoi.',
     'primary' => null,
     'secondary' => null,
-], $args ?? []);
+], $args);
 $primary = View::link($props['primary']) ?? ['url' => Settings::registerUrl(), 'title' => 'Prova gratis 30 giorni', 'target' => ''];
 $secondary = View::link($props['secondary']) ?? ['url' => home_url('/prezzi/'), 'title' => 'Vedi i prezzi', 'target' => ''];
 ?>

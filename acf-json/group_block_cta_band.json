@@ -8,7 +8,7 @@
             "name": "title",
             "type": "text",
             "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
-            "placeholder": "La *prossima fattura*, falla con Feesbee."
+            "placeholder": "La *prossima fattura* falla con Feesbee."
         },
         {
             "key": "field_a79a3e492565b",

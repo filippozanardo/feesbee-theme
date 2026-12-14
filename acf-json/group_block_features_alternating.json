@@ -1,0 +1,100 @@
+{
+    "key": "group_block_features_alternating",
+    "title": "Blocco: Funzionalità alternate",
+    "fields": [
+        {
+            "key": "field_56bb447618b42",
+            "label": "Righe",
+            "name": "rows",
+            "type": "repeater",
+            "instructions": "Da 1 a 4 funzioni. Vuoto = righe di esempio.",
+            "layout": "block",
+            "min": 0,
+            "max": 4,
+            "button_label": "Aggiungi funzione",
+            "collapsed": "field_76fba0b43dd0b",
+            "sub_fields": [
+                {
+                    "label": "Etichetta",
+                    "name": "eyebrow",
+                    "type": "text",
+                    "placeholder": "Fatture passive",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_ad00067114f93",
+                    "parent_repeater": "field_56bb447618b42"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "required": 1,
+                    "instructions": "Metti tra asterischi la parola da evidenziare: *da sole*. Massimo una per titolo.",
+                    "placeholder": "Le fatture dei fornitori arrivano da sole",
+                    "wrapper": {
+                        "width": "60"
+                    },
+                    "key": "field_76fba0b43dd0b",
+                    "parent_repeater": "field_56bb447618b42"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "",
+                    "key": "field_a82d4c39713d7",
+                    "parent_repeater": "field_56bb447618b42"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Facoltativo. Il testo del link diventa \"… →\".",
+                    "key": "field_ecbc87f249665",
+                    "parent_repeater": "field_56bb447618b42"
+                },
+                {
+                    "label": "Immagine",
+                    "name": "image",
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "mime_types": "jpg,jpeg,png,webp,avif",
+                    "instructions": "Screenshot 4:3, ideale 1200×900. Il testo alternativo si imposta nella libreria Media.",
+                    "key": "field_0cf6e16c18c2b",
+                    "parent_repeater": "field_56bb447618b42"
+                }
+            ]
+        },
+        {
+            "key": "field_f5a3333114369",
+            "label": "Prima immagine a sinistra",
+            "name": "image_first",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 0,
+            "instructions": "Spento = la prima riga ha il testo a sinistra; le righe poi si alternano."
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-alternating"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796385600
+}

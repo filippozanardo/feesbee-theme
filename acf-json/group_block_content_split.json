@@ -1,0 +1,115 @@
+{
+    "key": "group_block_content_split",
+    "title": "Blocco: Testo con elenco e immagine",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_a4a6ab1182cb9"
+        },
+        {
+            "label": "Sfondo",
+            "name": "background",
+            "type": "button_group",
+            "choices": {
+                "none": "Carta",
+                "sand": "Sabbia",
+                "dark": "Scuro"
+            },
+            "default_value": "none",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_01999883fdd84"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
+            "key": "field_267a93b2de018"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una riga vuota separa i paragrafi.",
+            "key": "field_8bd4b702295f4"
+        },
+        {
+            "label": "Elenco",
+            "name": "items",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Un punto per riga. Senza immagine l'elenco va in una scheda a destra.",
+            "key": "field_f316eb18b1f4a"
+        },
+        {
+            "label": "Link",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "wrapper": {
+                "width": "60"
+            },
+            "key": "field_940d1da3f9a1d"
+        },
+        {
+            "label": "Stile del link",
+            "name": "link_style",
+            "type": "button_group",
+            "choices": {
+                "text": "Testo",
+                "button": "Pulsante"
+            },
+            "default_value": "text",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_6156097195e4c"
+        },
+        {
+            "label": "Immagine",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif",
+            "instructions": "Facoltativa. 4:3, ideale 1200×900. Il testo alternativo si imposta nella libreria Media.",
+            "key": "field_e45dfc6a4a334"
+        },
+        {
+            "label": "Immagine a sinistra",
+            "name": "image_first",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 0,
+            "key": "field_46dadeade6dc9"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/content-split"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797260000
+}

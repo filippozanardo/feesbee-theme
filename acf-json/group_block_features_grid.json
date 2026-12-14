@@ -1,0 +1,162 @@
+{
+    "key": "group_block_features_grid",
+    "title": "Blocco: Griglia di schede",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_8ddd693556e20"
+        },
+        {
+            "label": "Colonne",
+            "name": "columns",
+            "type": "button_group",
+            "choices": {
+                "2": "2",
+                "3": "3",
+                "4": "4"
+            },
+            "default_value": "3",
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_84d3ceede35c2"
+        },
+        {
+            "label": "Sfondo",
+            "name": "background",
+            "type": "button_group",
+            "choices": {
+                "none": "Carta",
+                "sand": "Sabbia"
+            },
+            "default_value": "none",
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_8cdc4e7bc86c2"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
+            "key": "field_f34d8cf12ab42"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_2fadeb72cdc0e"
+        },
+        {
+            "label": "Link in alto a destra",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "key": "field_d22d467eeded2"
+        },
+        {
+            "label": "Schede",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 12,
+            "button_label": "Aggiungi scheda",
+            "instructions": "Vuoto = schede di esempio.",
+            "sub_fields": [
+                {
+                    "label": "Icona",
+                    "name": "icon",
+                    "type": "select",
+                    "choices": {
+                        "": "Nessuna",
+                        "document": "Documento",
+                        "inbox": "Posta in arrivo",
+                        "files": "Più documenti",
+                        "heart": "Sanità",
+                        "users": "Persone",
+                        "truck": "Trasporto (DDT)",
+                        "box": "Prodotto",
+                        "palette": "Colori",
+                        "chart": "Grafico a barre",
+                        "trend": "Andamento",
+                        "pie": "Grafico a torta",
+                        "percent": "Percentuale / imposte",
+                        "calendar": "Calendario",
+                        "search": "Ricerca",
+                        "wallet": "Wallet",
+                        "send": "Invio",
+                        "clock": "Orologio",
+                        "shield": "Sicurezza",
+                        "chat": "Messaggio",
+                        "briefcase": "Lavoro",
+                        "sparkle": "Novità",
+                        "check": "Spunta"
+                    },
+                    "allow_null": 0,
+                    "default_value": "",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "key": "field_33681100cbd01",
+                    "parent_repeater": "field_f597eca8c533a"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "required": 1,
+                    "wrapper": {
+                        "width": "70"
+                    },
+                    "key": "field_691d0c4a483f8",
+                    "parent_repeater": "field_f597eca8c533a"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_297957c819f92",
+                    "parent_repeater": "field_f597eca8c533a"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Facoltativo: tutta la scheda diventa cliccabile.",
+                    "key": "field_17bfe8163d11f",
+                    "parent_repeater": "field_f597eca8c533a"
+                }
+            ],
+            "key": "field_f597eca8c533a"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-grid"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797260000
+}

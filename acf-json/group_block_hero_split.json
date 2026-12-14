@@ -1,0 +1,98 @@
+{
+    "key": "group_block_hero_split",
+    "title": "Blocco: Hero con immagine",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "placeholder": "Fatturare",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_6321ea98b4af9"
+        },
+        {
+            "label": "Mostra il percorso",
+            "name": "breadcrumb",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "wrapper": {
+                "width": "60"
+            },
+            "key": "field_1de7f2466d126"
+        },
+        {
+            "label": "Titolo (H1)",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo. Vuoto = titolo della pagina.",
+            "key": "field_ba8f14011d469"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_7413f418db280"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_46afa924c5657"
+        },
+        {
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Facoltativo.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_bbfe188cc6dc1"
+        },
+        {
+            "label": "Nota sotto i pulsanti",
+            "name": "note",
+            "type": "text",
+            "key": "field_34241e96053b3"
+        },
+        {
+            "label": "Immagine",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "mime_types": "jpg,jpeg,png,webp,avif",
+            "instructions": "Screenshot, ideale 1600×1200. Il testo alternativo si imposta nella libreria Media.",
+            "key": "field_285829e5f8e55"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-split"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797260000
+}

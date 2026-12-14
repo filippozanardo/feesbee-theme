@@ -1,0 +1,67 @@
+{
+    "key": "group_block_steps",
+    "title": "Blocco: Passi numerati",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "placeholder": "Come funziona",
+            "key": "field_0516975b16df4"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
+            "key": "field_afe4c468269ad"
+        },
+        {
+            "label": "Passi",
+            "name": "steps",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 4,
+            "button_label": "Aggiungi passo",
+            "instructions": "Vuoto = passi di esempio.",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "required": 1,
+                    "key": "field_5cd00528ba8dc",
+                    "parent_repeater": "field_a5c527fda37c1"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_455a31ba96d89",
+                    "parent_repeater": "field_a5c527fda37c1"
+                }
+            ],
+            "key": "field_a5c527fda37c1"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/steps"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797260000
+}

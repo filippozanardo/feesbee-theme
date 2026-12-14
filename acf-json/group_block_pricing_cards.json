@@ -1,0 +1,71 @@
+{
+    "key": "group_block_pricing_cards",
+    "title": "Blocco: Prezzi",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *primo invio*. Massimo una per titolo.",
+            "key": "field_2f88853c34be1"
+        },
+        {
+            "label": "Usa il titolo come H1",
+            "name": "heading_h1",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 0,
+            "instructions": "Accendilo se il blocco apre la pagina (pagina Prezzi).",
+            "key": "field_340b484f4087b"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_cba4c44943455"
+        },
+        {
+            "label": "Titolo elenco comune",
+            "name": "includes_title",
+            "type": "text",
+            "placeholder": "In tutti i piani",
+            "key": "field_e7426302c0813"
+        },
+        {
+            "label": "Funzioni in tutti i piani",
+            "name": "includes",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una per riga. Vuoto = nessun elenco.",
+            "key": "field_4dfa668e3e26a"
+        },
+        {
+            "label": "Nota sotto i piani",
+            "name": "note",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_acf923db36c0b"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/pricing-cards"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797260000
+}
