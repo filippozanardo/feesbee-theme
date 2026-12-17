@@ -103,7 +103,9 @@ function fb_cta(array $values = []): string
 }
 
 /**
- * @param array{title: string, slug: string, parent?: string, order?: int, seo?: array{0: string, 1: string}} $page
+ * @param array{title: string, slug: string, parent?: string, order?: int, seo?: array{0: string, 1: string}, template?: string, noindex?: bool, status?: string} $page
+ *        template: 'landing' = header e footer ridotti (page-templates/landing.php);
+ *        noindex: esclusa dai motori di ricerca (meta _feesbee_noindex, vedi Setup\Robots).
  */
 function fb_page(array $page, string $content): int
 {
@@ -117,7 +119,7 @@ function fb_page(array $page, string $content): int
 
     $postarr = [
         'post_type' => 'page',
-        'post_status' => 'publish',
+        'post_status' => $page['status'] ?? 'publish',
         'post_title' => $page['title'],
         'post_name' => $page['slug'],
         'post_parent' => $parentId,
@@ -135,6 +137,13 @@ function fb_page(array $page, string $content): int
         WP_CLI::error($page['title'] . ': ' . $id->get_error_message());
     }
 
+    update_post_meta($id, '_wp_page_template', ($page['template'] ?? '') === 'landing' ? 'page-templates/landing.php' : 'default');
+    if (!empty($page['noindex'])) {
+        update_post_meta($id, '_feesbee_noindex', '1');
+    } else {
+        delete_post_meta($id, '_feesbee_noindex');
+    }
+
     // Title e meta description per Yoast o Rank Math, se attivi.
     if (isset($page['seo'])) {
         [$seoTitle, $seoDesc] = $page['seo'];
@@ -145,6 +154,14 @@ function fb_page(array $page, string $content): int
         if (class_exists('RankMath')) {
             update_post_meta($id, 'rank_math_title', $seoTitle);
             update_post_meta($id, 'rank_math_description', $seoDesc);
+        }
+    }
+    // Rank Math: noindex anche nel suo meta, così la pagina esce dalla sitemap.
+    if (class_exists('RankMath')) {
+        if (!empty($page['noindex'])) {
+            update_post_meta($id, 'rank_math_robots', ['noindex', 'follow']);
+        } else {
+            delete_post_meta($id, 'rank_math_robots');
         }
     }
 
@@ -167,16 +184,117 @@ WP_CLI::log('Opzioni: footer, piani e prezzi');
 
 /* ------------------------------------------------------------------ FAQ */
 
-$faqTerms = [];
-foreach (['Generali' => 'generali', 'Fatturazione' => 'fatturazione', 'Prezzi' => 'prezzi'] as $name => $slug) {
-    $term = get_term_by('slug', $slug, 'faq_categoria');
-    if (!$term) {
-        $created = wp_insert_term($name, 'faq_categoria', ['slug' => $slug]);
-        $faqTerms[$slug] = is_wp_error($created) ? 0 : (int) $created['term_id'];
-    } else {
-        $faqTerms[$slug] = (int) $term->term_id;
+/**
+ * Crea o aggiorna le FAQ (CPT faq) per categoria; restituisce gli id dei termini per slug.
+ *
+ * @param array<string, string> $names slug => nome della categoria
+ * @param array<string, list<array{0: string, 1: string}>> $faqs slug => [domanda, risposta]
+ * @return array<string, int>
+ */
+function fb_faqs(array $names, array $faqs): array
+{
+    $terms = [];
+    foreach ($names as $slug => $name) {
+        $term = get_term_by('slug', $slug, 'faq_categoria');
+        if (!$term) {
+            $created = wp_insert_term($name, 'faq_categoria', ['slug' => $slug]);
+            $terms[$slug] = is_wp_error($created) ? 0 : (int) $created['term_id'];
+        } else {
+            $terms[$slug] = (int) $term->term_id;
+        }
     }
+    foreach ($faqs as $slug => $items) {
+        foreach ($items as $order => [$question, $answer]) {
+            $existing = get_posts([
+                'post_type' => 'faq',
+                'title' => $question,
+                'post_status' => 'any',
+                'numberposts' => -1,
+                'tax_query' => [['taxonomy' => 'faq_categoria', 'terms' => $terms[$slug]]],
+            ]);
+            $id = wp_insert_post(wp_slash([
+                'ID' => $existing ? $existing[0]->ID : 0,
+                'post_type' => 'faq',
+                'post_status' => 'publish',
+                'post_title' => $question,
+                'post_content' => "<!-- wp:paragraph -->\n<p>" . esc_html($answer) . "</p>\n<!-- /wp:paragraph -->",
+                'menu_order' => $order,
+            ]));
+            wp_set_object_terms((int) $id, [$terms[$slug]], 'faq_categoria');
+        }
+    }
+    WP_CLI::log('FAQ: ' . array_sum(array_map('count', $faqs)) . ' domande in ' . count($faqs) . ' categorie');
+
+    return $terms;
 }
+
+/**
+ * Crea o aggiorna un contenuto (articolo o CPT) cercandolo per slug.
+ *
+ * @param array{type: string, title: string, slug: string, excerpt?: string, content: string, categories?: list<int>, date?: string, sticky?: bool, status?: string} $post
+ */
+function fb_post(array $post): int
+{
+    $existing = get_posts(['post_type' => $post['type'], 'name' => $post['slug'], 'post_status' => 'any', 'numberposts' => 1]);
+    $postarr = [
+        'ID' => $existing ? $existing[0]->ID : 0,
+        'post_type' => $post['type'],
+        'post_status' => $post['status'] ?? 'publish',
+        'post_title' => $post['title'],
+        'post_name' => $post['slug'],
+        'post_excerpt' => $post['excerpt'] ?? '',
+        'post_content' => $post['content'],
+    ];
+    if (isset($post['date'])) {
+        $postarr['post_date'] = $post['date'];
+        $postarr['post_date_gmt'] = get_gmt_from_date($post['date']);
+    }
+    $id = wp_insert_post(wp_slash($postarr), true);
+    if (is_wp_error($id)) {
+        WP_CLI::error($post['title'] . ': ' . $id->get_error_message());
+    }
+    if (isset($post['categories'])) {
+        wp_set_post_categories($id, $post['categories']);
+    }
+    if (isset($post['sticky'])) {
+        $post['sticky'] ? stick_post($id) : unstick_post($id);
+    }
+
+    return (int) $id;
+}
+
+/** Paragrafi e titoli in blocchi core, da testo semplice: righe "## Titolo", "- voce", il resto paragrafi. */
+function fb_prose(string $text): string
+{
+    $out = '';
+    $list = [];
+    $flush = static function () use (&$list, &$out): void {
+        if ($list !== []) {
+            $out .= "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . implode('', array_map(static fn (string $li): string => "<!-- wp:list-item -->\n<li>{$li}</li>\n<!-- /wp:list-item -->", $list)) . "</ul>\n<!-- /wp:list -->\n\n";
+            $list = [];
+        }
+    };
+    foreach (preg_split('/\n\s*\n|\n(?=## |- )/', trim($text)) ?: [] as $chunk) {
+        $chunk = trim($chunk);
+        if ($chunk === '') {
+            continue;
+        }
+        if (str_starts_with($chunk, '- ')) {
+            $list[] = wp_kses_post(substr($chunk, 2));
+            continue;
+        }
+        $flush();
+        if (str_starts_with($chunk, '## ')) {
+            $out .= "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html(substr($chunk, 3)) . "</h2>\n<!-- /wp:heading -->\n\n";
+        } else {
+            $out .= "<!-- wp:paragraph -->\n<p>" . wp_kses_post($chunk) . "</p>\n<!-- /wp:paragraph -->\n\n";
+        }
+    }
+    $flush();
+
+    return $out;
+}
+
 $faqs = [
     'generali' => [
         ['Quanto dura la prova gratuita?', '30 giorni, con tutte le funzioni attive.'],
@@ -206,27 +324,116 @@ $faqs = [
         ['Uso già un altro software. Come passo a Feesbee?', 'Registrati e richiedi la migrazione: importiamo noi clienti, fatture e catalogo.'],
     ],
 ];
-foreach ($faqs as $slug => $items) {
-    foreach ($items as $order => [$question, $answer]) {
-        $existing = get_posts([
-            'post_type' => 'faq',
-            'title' => $question,
-            'post_status' => 'any',
-            'numberposts' => -1,
-            'tax_query' => [['taxonomy' => 'faq_categoria', 'terms' => $faqTerms[$slug]]],
-        ]);
-        $id = wp_insert_post(wp_slash([
-            'ID' => $existing ? $existing[0]->ID : 0,
-            'post_type' => 'faq',
-            'post_status' => 'publish',
-            'post_title' => $question,
-            'post_content' => "<!-- wp:paragraph -->\n<p>" . esc_html($answer) . "</p>\n<!-- /wp:paragraph -->",
-            'menu_order' => $order,
-        ]));
-        wp_set_object_terms((int) $id, [$faqTerms[$slug]], 'faq_categoria');
-    }
+$faqTerms = fb_faqs(['generali' => 'Generali', 'fatturazione' => 'Fatturazione', 'prezzi' => 'Prezzi'], $faqs);
+
+/* ------------------------------------------------------------------ blocchi ricorrenti */
+
+// Solo fatti già nei copy approvati; quello che non è verificato resta tra parentesi quadre.
+const FB_TRUST = "Invio allo SdI incluso in ogni piano\nNessuna installazione: funziona dal browser\nPagamenti dei servizi con Stripe\nAssistenza in italiano, da persone\n[Dati su server in UE: da verificare]";
+
+function fb_trust(): string
+{
+    return fb_block('trust-strip', ['items' => FB_TRUST]);
 }
-WP_CLI::log('FAQ: ' . array_sum(array_map('count', $faqs)) . ' domande in 3 categorie');
+
+function fb_guarantee(): string
+{
+    return fb_block('guarantee', [
+        'title' => 'Provi senza rischi',
+        'text' => '30 giorni gratis con tutte le funzioni attive. Se poi non rinnovi, i documenti che hai caricato restano tuoi.',
+    ]);
+}
+
+/**
+ * Righe della tabella di confronto: fatture incluse dalle opzioni "Piani e prezzi", poi le funzioni comuni.
+ *
+ * @return list<array{feature: string, plan1: string, plan2: string, plan3: string}>
+ */
+function fb_plan_rows(): array
+{
+    $plans = array_values((array) get_field('plans', 'option'));
+    $col = static fn (int $i, string $key): string => (string) ($plans[$i][$key] ?? '');
+
+    return [
+        ['feature' => 'Fatture incluse', 'plan1' => $col(0, 'invoices'), 'plan2' => $col(1, 'invoices'), 'plan3' => $col(2, 'invoices')],
+        ['feature' => 'Fatture attive e passive, invio allo SdI', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Preventivi, ordini, proforma, DDT', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Clienti, fornitori, catalogo', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Report e previsione imposte', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Personalizzazione documenti', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Visure e bilanci', 'plan1' => 'a consumo', 'plan2' => 'a consumo', 'plan3' => 'a consumo'],
+    ];
+}
+
+/** @return array<string, mixed> campi del modulo demo, uguali in /richiedi-demo/ e nelle varianti */
+function fb_demo_form(): array
+{
+    return [
+        'title' => 'Ti mostriamo Feesbee *sul tuo caso*.',
+        'text' => 'Una videochiamata con una persona del team: guardiamo insieme come faresti le tue fatture. [Durata: da definire]',
+        'points' => "Nessun impegno
+Risposte sul tuo regime fiscale
+Se arrivi da un altro gestionale, parliamo anche di migrazione",
+        'activities' => "Libero professionista o forfettario
+PMI o startup
+Operatore sanitario
+Studio commercialista
+Altro",
+        'slots' => "Mattina
+Pomeriggio
+[Sera]",
+        'button' => 'Prenota la demo',
+        'success' => 'Grazie! Ti scriviamo per fissare il giorno.',
+    ];
+}
+
+/** @return array<string, mixed> calcolatore del forfettario: esempio di un professionista (coefficiente 78%) */
+function fb_calculator_fields(): array
+{
+    return [
+        'revenue' => 30000,
+        'coefficient' => 78,
+        'rate' => '15',
+        'inps' => 26.07,
+        'ateco_note' => 'Dipende dal codice ATECO: 78% per le attività professionali. Vedi la tabella dei coefficienti.',
+        'inps_note' => "Gestione separata INPS [aliquota 2026 da verificare]. Artigiani, commercianti e casse professionali hanno regole diverse.",
+        'disclaimer' => 'Stima indicativa, non sostituisce il commercialista. In Feesbee la previsione si aggiorna da sola con le tue fatture.',
+        'cta' => fb_link('Prova Feesbee gratis', FB_REGISTER),
+    ];
+}
+
+/** @return array<string, mixed> roadmap: solo quello che è già nei copy approvati, il resto da compilare */
+function fb_roadmap_fields(): array
+{
+    return [
+        'title' => 'A cosa stiamo lavorando',
+        'released' => "Migrazione dati fatta dal nostro team
+Invio al Sistema Tessera Sanitaria
+[Altra funzione rilasciata]",
+        'progress' => "Area per gli studi commercialisti (programma Early Adopter)
+[Funzione]",
+        'planned' => "[Funzione]
+[Funzione]",
+        'note' => "Hai un'idea? Molte funzioni nascono da una richiesta.",
+        'note_link' => fb_link('Scrivici', '/contatti/'),
+    ];
+}
+
+/** @return array<string, mixed> programma Early Adopter: le quattro aree in sviluppo dei copy approvati */
+function fb_early_adopter_fields(): array
+{
+    return [
+        'badge' => 'Programma Early Adopter',
+        'title' => 'Costruiamo gli strumenti per gli studi, *insieme a voi*.',
+        'items' => [
+            ['status' => 'In sviluppo', 'title' => 'Documenti dei clienti', 'text' => 'Fatture e documenti consultabili senza email o chiavette.'],
+            ['status' => 'In sviluppo', 'title' => 'Report pronti', 'text' => 'La situazione economica del cliente in una schermata.'],
+            ['status' => 'In sviluppo', 'title' => 'Dati in ordine', 'text' => 'Fatture, documenti e report organizzati per cliente.'],
+            ['status' => 'In sviluppo', 'title' => 'Collaborazione', 'text' => 'Meno scambi di file, più informazioni condivise.'],
+        ],
+        'cta' => fb_link('Candida il tuo studio', '/programma-early-adopter/#candidatura-early-adopter'),
+    ];
+}
 
 /* ------------------------------------------------------------------ home */
 
@@ -239,6 +446,7 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
         'show_demo' => true,
         'note' => 'Da 4,99 € al mese + IVA · Funziona dal browser, niente da installare',
     ])
+    . fb_trust()
     . fb_block('steps', [
         'eyebrow' => '',
         'title' => "Dalla bozza all'incasso, in un *posto solo*.",
@@ -288,6 +496,18 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
         'link' => fb_link('Confronta i piani', '/prezzi/'),
         'link_style' => 'button',
     ])
+    . fb_guarantee()
+    . fb_block('stats', [
+        'items' => [
+            ['label' => 'Fatture inviate al mese [dato reale da verificare]', 'value' => '[0.000]'],
+            ['label' => 'Fatture ricevute al mese [dato reale da verificare]', 'value' => '[0.000]'],
+            ['label' => 'Attività che usano Feesbee [dato reale da verificare]', 'value' => '[000]'],
+            ['label' => 'Prova gratuita, tutte le funzioni', 'value' => '30 giorni'],
+        ],
+        'last_dark' => true,
+    ])
+    . fb_block('faq', ['title' => 'Domande prima di iniziare', 'category' => $faqTerms['generali'], 'limit' => 6])
+    . fb_block('blog-cards', ['title' => 'Dalle guide', 'limit' => 3])
     . fb_cta());
 
 /* ------------------------------------------------------------------ funzionalità */
@@ -415,8 +635,73 @@ foreach ($groups as $groupName => $features) {
     }
     $indexContent .= fb_block('features-grid', ['eyebrow' => $groupName, 'title' => '', 'columns' => '4', 'cards' => $cards]);
 }
+$indexContent .= fb_block('integrations', [
+    'eyebrow' => 'Collegamenti',
+    'title' => 'Collegato ai servizi che *contano*.',
+    'items' => [
+        ['title' => 'Sistema di Interscambio', 'text' => 'Invio e ricezione delle fatture elettroniche. [Tramite intermediario accreditato: da verificare]'],
+        ['title' => 'Sistema Tessera Sanitaria', 'text' => 'Invio delle spese sanitarie, in tempo reale o una volta al giorno.'],
+        ['title' => 'Camera di Commercio', 'text' => 'Dati aziendali per le anagrafiche, visure e bilanci.'],
+        ['title' => 'Stripe', 'text' => 'Ricariche del wallet per i servizi a consumo.'],
+    ],
+])
+    . fb_trust();
 fb_page(['title' => 'Funzionalità', 'slug' => 'funzionalita', 'order' => 1, 'seo' => ['Funzionalità del software di fatturazione elettronica – Feesbee', 'Fatture attive e passive, documenti, Tessera Sanitaria, report, previsione imposte, visure e bilanci: tutte le funzioni di Feesbee in una pagina.']],
     $indexContent . fb_cta());
+
+// Sezioni in più su alcune funzionalità, perché le pagine non sembrino tutte uguali.
+$featureExtras = [
+    'fatture-attive' => fb_block('how-it-works-path', [
+        'title' => 'Ogni fattura fa lo stesso viaggio. *Lo segui da qui.*',
+        'steps' => [
+            ['label' => '01 · scrivi', 'title' => 'Cliente, righe, fatto', 'text' => 'Dati dalla Camera di Commercio, prezzi dal tuo catalogo.'],
+            ['label' => '02 · controlla', 'title' => 'IVA e totali', 'text' => 'Imponibile, IVA e totale calcolati mentre compili. [Bollo e ritenute automatici: da verificare]'],
+            ['label' => '03 · sdi', 'title' => 'Parte in un clic', 'text' => 'La fattura va allo SdI e ne segui lo stato dalla dashboard.'],
+            ['label' => '04 · archivio', 'title' => 'Resta in archivio', 'text' => 'La ritrovi filtrando per periodo, anche tra un anno.'],
+        ],
+    ])
+        . fb_block('sdi-error-codes', [
+            'title' => 'Fattura scartata? *Ecco i codici più frequenti.*',
+            'text' => "Quando lo SdI scarta una fattura risponde con un codice. Questi sono tra i più comuni e cosa vogliono dire. [Spiegazione dei codici dentro Feesbee: da verificare]",
+            'codes' => [
+                ['code' => '00404', 'title' => 'Fattura duplicata', 'text' => 'Lo SdI ha già ricevuto una fattura con lo stesso numero, data e partita IVA. Controlla di non averla già inviata.'],
+                ['code' => '00305', 'title' => 'Partita IVA del cliente non valida', 'text' => "La partita IVA del cliente non risulta in Anagrafe tributaria. Verifica il numero e correggi l'anagrafica."],
+                ['code' => '00311', 'title' => 'Codice destinatario non valido', 'text' => 'Il codice destinatario non è registrato. Chiedi al cliente il codice corretto o usa 0000000 con la PEC.'],
+                ['code' => '00400', 'title' => 'Natura IVA mancante', 'text' => "Una riga ha aliquota zero ma manca il codice Natura (N1–N7) che spiega perché l'IVA non c'è."],
+            ],
+            'note' => 'Fonte: specifiche tecniche del Sistema di Interscambio. Una fattura scartata va riemessa entro 5 giorni dalla notifica. [Verifica con il commercialista]',
+        ]),
+    'previsione-imposte' => fb_block('cta-inline', [
+        'title' => 'Vuoi solo fare due conti?',
+        'text' => 'Il calcolatore del forfettario ti dà una stima in 30 secondi, senza registrarti.',
+        'cta' => fb_link('Apri il calcolatore', '/risorse/calcolatore-forfettario/'),
+    ]),
+    'sistema-tessera-sanitaria' => fb_block('steps-vertical', [
+        'title' => 'Come funziona l\'invio',
+        'items' => [
+            ['title' => 'Registri la prestazione', 'text' => 'Una volta sola: la stessa registrazione serve per la fattura e per il Sistema TS.'],
+            ['title' => 'Scegli quando inviare', 'text' => 'In tempo reale o tutti insieme una volta al giorno.'],
+            ['title' => 'Controlli lo storico', 'text' => 'Ogni trasmissione resta in archivio, con data e contenuto.'],
+        ],
+    ]),
+    'dashboard' => fb_block('features-screenshot-callouts', [
+        'title' => 'Cosa vedi appena entri',
+        'points' => [
+            ['title' => 'Fatturato del periodo', 'text' => 'Il totale delle fatture emesse, filtrabile per periodo.', 'x' => 18, 'y' => 22],
+            ['title' => 'Andamento mensile', 'text' => 'Il grafico mese per mese.', 'x' => 62, 'y' => 48],
+            ['title' => 'Codice destinatario', 'text' => 'Sempre a portata di mano, da dare ai fornitori.', 'x' => 80, 'y' => 16],
+        ],
+    ]),
+    'visure-e-bilanci' => fb_block('pricing-addons', [
+        'title' => 'Paghi solo quello che scarichi',
+        'text' => 'Con il credito del wallet, ricaricabile con Stripe. Nessun abbonamento in più.',
+        'items' => [
+            ['title' => 'Visura camerale', 'text' => 'Ordinaria, in PDF', 'price' => '[x,xx €]'],
+            ['title' => 'Visura camerale storica', 'text' => 'Con le variazioni nel tempo', 'price' => '[x,xx €]'],
+            ['title' => 'Bilancio aziendale', 'text' => 'Ultimo bilancio depositato', 'price' => '[x,xx €]'],
+        ],
+    ]),
+];
 
 $order = 0;
 foreach ($groups as $groupName => $features) {
@@ -440,13 +725,14 @@ foreach ($groups as $groupName => $features) {
             . fb_block('features-alternating', [
                 'rows' => [['eyebrow' => 'Il dettaglio che conta', 'title' => $detail[0], 'text' => $detail[1], 'image' => '']],
             ])
+            . ($featureExtras[$slug] ?? '')
             . fb_cta());
     }
 }
 
 /* ------------------------------------------------------------------ per chi è */
 
-fb_page(['title' => 'Per chi è', 'slug' => 'per-chi-e', 'order' => 2],
+fb_page(['title' => 'Per chi è', 'slug' => 'per-chi-e', 'order' => 2, 'seo' => ['Per chi è Feesbee: forfettari, PMI, sanitari e studi', 'Feesbee si adatta al tuo regime e al tuo lavoro: professionisti e forfettari, PMI e startup, operatori sanitari e studi commercialisti. Scopri cosa fa per te.']],
     fb_block('hero-minimal', [
         'title' => 'Fatto per chi fattura, non per chi fa il *contabile*.',
         'subtitle' => 'Feesbee si adatta al tuo regime e al tuo lavoro.',
@@ -500,6 +786,12 @@ fb_page(['title' => 'Professionisti e forfettari', 'slug' => 'professionisti-e-f
         'link' => fb_link('Inizia la prova gratuita', FB_REGISTER),
         'link_style' => 'button',
     ])
+    . fb_block('cta-inline', [
+        'title' => 'Quante tasse paghi da forfettario?',
+        'text' => 'Fai una stima in 30 secondi con il calcolatore gratuito.',
+        'cta' => fb_link('Apri il calcolatore', '/risorse/calcolatore-forfettario/'),
+    ])
+    . fb_guarantee()
     . fb_cta());
 
 fb_page(['title' => 'PMI e startup', 'slug' => 'pmi-e-startup', 'parent' => 'per-chi-e', 'order' => 2, 'seo' => ['Fatturazione elettronica per PMI e startup – Feesbee', 'Fatture attive e passive, preventivi, DDT, clienti, fornitori e report su costi e ricavi per la tua azienda. Prova Feesbee 30 giorni gratis.']],
@@ -527,6 +819,15 @@ fb_page(['title' => 'PMI e startup', 'slug' => 'pmi-e-startup', 'parent' => 'per
         'link' => fb_link('Confronta i piani', '/prezzi/'),
         'link_style' => 'button',
     ])
+    . fb_block('cta-two-paths', [
+        'left_title' => 'Parti da zero',
+        'left_text' => 'Ti registri, imposti i dati aziendali e fai la prima fattura oggi.',
+        'left_cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
+        'right_title' => 'Arrivi da un altro gestionale',
+        'right_text' => 'Ci mandi i dati, li importiamo noi: clienti, fatture e catalogo.',
+        'right_cta' => fb_link('Richiedi la migrazione', '/migrazione-dati/'),
+    ])
+    . fb_trust()
     . fb_cta());
 
 fb_page(['title' => 'Operatori sanitari', 'slug' => 'operatori-sanitari', 'parent' => 'per-chi-e', 'order' => 3, 'seo' => ['Fatture e invio al Sistema Tessera Sanitaria – Feesbee', 'Per medici, dentisti, psicologi e fisioterapisti: fatture e invio delle spese al Sistema Tessera Sanitaria dallo stesso software.']],
@@ -547,6 +848,12 @@ fb_page(['title' => 'Operatori sanitari', 'slug' => 'operatori-sanitari', 'paren
         'text' => '',
         'background' => 'sand',
     ])
+    . fb_block('cta-inline', [
+        'title' => 'Ti interessa solo il Sistema TS?',
+        'text' => 'Abbiamo una pagina dedicata a come funziona l\'invio delle spese sanitarie.',
+        'cta' => fb_link('Come funziona l\'invio', '/funzionalita/sistema-tessera-sanitaria/'),
+    ])
+    . fb_guarantee()
     . fb_cta(['title' => "Prova l'invio al *Sistema TS* gratis per 30 giorni."]));
 
 fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent' => 'per-chi-e', 'order' => 4, 'seo' => ['Feesbee per commercialisti: programma Early Adopter', "Stiamo costruendo gli strumenti per gli studi: accesso ai documenti dei clienti e report pronti. Entra nel programma Early Adopter."]],
@@ -554,7 +861,7 @@ fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent'
         'eyebrow' => 'In sviluppo',
         'title' => 'I documenti dei tuoi clienti, *senza rincorrerli*.',
         'text' => "Stiamo costruendo l'area studio di Feesbee: fatture e report dei clienti consultabili quando ti servono. Cerchiamo studi che la provino per primi.",
-        'primary' => fb_link('Candida il tuo studio', 'mailto:' . FB_MAIL . '?subject=Early%20Adopter%20studi'),
+        'primary' => fb_link('Candida il tuo studio', '#candidatura-studio'),
     ])
     . fb_points('Cosa stiamo costruendo', [
         ['files', 'Documenti dei clienti', 'Fatture e documenti consultabili senza email o chiavette.'],
@@ -567,13 +874,16 @@ fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent'
         'text' => '',
         'items' => "accesso in anteprima alle funzioni per gli studi\nun canale diretto con chi sviluppa il prodotto\nvoce in capitolo su cosa costruiamo prima",
         'background' => 'sand',
+        'link' => fb_link('Vuoi consigliare Feesbee ai clienti? Programma partner', '/partner-commercialisti/'),
     ])
-    . fb_block('content-split', [
+    . fb_block('form-contact', [
+        'anchor' => 'candidatura-studio',
         'title' => 'Feesbee è nato da un commercialista e da uno sviluppatore.',
-        'text' => "Per questo vogliamo costruire l'area studio insieme a chi la userà ogni giorno.\n\n[Modulo da collegare] Nome e cognome · Studio · Email · Telefono (facoltativo) · Quanti clienti seguite? · Cosa vorresti da Feesbee?",
-        'link' => fb_link('Candida il tuo studio', 'mailto:' . FB_MAIL . '?subject=Early%20Adopter%20studi'),
-        'link_style' => 'button',
-        'background' => 'dark',
+        'text' => "Per questo vogliamo costruire l'area studio insieme a chi la userà ogni giorno. Scrivici il nome dello studio, quanti clienti seguite e cosa vorresti da Feesbee.",
+        'form_name' => 'early adopter studi',
+        'show_topics' => false,
+        'button' => 'Candida il tuo studio',
+        'success' => 'Grazie! Ti scriviamo per i prossimi passi del programma.',
     ]));
 
 /* ------------------------------------------------------------------ prezzi e migrazione */
@@ -587,6 +897,19 @@ fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezz
         'includes' => "Fatture elettroniche attive e passive\nPreventivi, ordini, proforma e DDT\nClienti e fornitori\nProdotti e servizi\nReport e statistiche\nPrevisione imposte\nPersonalizzazione dei documenti",
         'note' => 'Visure e bilanci si pagano a consumo con il wallet. Migrazione dati dal tuo vecchio gestionale: la facciamo noi.',
     ])
+    . fb_trust()
+    . fb_block('pricing-table', [
+        'title' => 'Confronta i piani',
+        'rows' => fb_plan_rows(),
+        'note' => 'Prezzi IVA esclusa. Visure e bilanci si pagano a consumo con il wallet.',
+    ])
+    . fb_guarantee()
+    . fb_block('pricing-studio', [
+        'title' => 'Gestisci molti clienti o molte fatture?',
+        'text' => 'Per studi professionali e volumi alti stiamo preparando un piano su misura. [Condizioni da definire]',
+        'primary' => fb_link('Scrivici', '/contatti/'),
+        'secondary' => fb_link('Programma per gli studi', '/programma-early-adopter/'),
+    ])
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
     . fb_block('content-split', [
         'title' => 'Hai un dubbio sui piani?',
@@ -597,7 +920,7 @@ fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezz
     ])
     . fb_cta());
 
-$migrationMail = 'mailto:' . FB_MAIL . '?subject=Richiesta%20migrazione';
+$migrationMail = '#richiesta-migrazione';
 fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4, 'seo' => ['Cambia software di fatturazione senza perdere i dati – Feesbee', 'Passa a Feesbee dal tuo gestionale attuale: importiamo noi clienti, storico fatture e catalogo prodotti. Richiedi la migrazione.']],
     fb_block('hero-split', [
         'title' => 'Cambia gestionale senza ricominciare *da zero*.',
@@ -625,11 +948,14 @@ fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4
         'text' => "Ogni migrazione la segue il nostro team, a mano. È più lento di un import automatico, ma controlliamo che ogni dato arrivi al posto giusto.",
         'background' => 'dark',
     ])
-    . fb_block('content-split', [
+    . fb_block('form-contact', [
+        'anchor' => 'richiesta-migrazione',
         'title' => 'Richiedi la migrazione',
-        'text' => "Ti rispondiamo con cosa possiamo importare e i tempi.\n\n[Modulo da collegare: per ora il pulsante apre una mail.]",
-        'link' => fb_link('Richiedi la migrazione', $migrationMail),
-        'link_style' => 'button',
+        'text' => 'Dicci quale software usi oggi: ti rispondiamo con cosa possiamo importare e i tempi.',
+        'form_name' => 'migrazione',
+        'show_topics' => false,
+        'button' => 'Richiedi la migrazione',
+        'success' => 'Grazie! Ti scriviamo con cosa possiamo importare e i tempi.',
     ])
     . fb_cta());
 
@@ -646,10 +972,46 @@ fb_page(['title' => 'Chi siamo', 'slug' => 'chi-siamo', 'order' => 5, 'seo' => [
         'title' => 'Due punti di vista sullo stesso problema.',
         'text' => "Uno di noi progetta prodotti digitali. L'altro lavora ogni giorno con le fatture dei suoi clienti, e vede gli stessi errori ripetersi. Confrontando i software che c'erano, li abbiamo trovati complicati e lontani da chi li usa davvero. Così abbiamo deciso di costruirne uno diverso.",
     ])
-    . fb_block('content-split', [
-        'title' => "Chi c'è dietro",
-        'text' => '[Nome Cognome, ruolo] e [Nome Cognome, ruolo]. Feesbee è un prodotto di Bee Bee s.r.l. [foto]',
-        'background' => 'sand',
+    . fb_block('founder', [
+        'eyebrow' => "Chi c'è dietro",
+        'title' => 'Dietro Feesbee ci sono *persone vere*.',
+        'text' => "[Due o tre frasi del fondatore: chi è, perché ha creato Feesbee, cosa gli sta a cuore. Testo da scrivere con lui.]",
+        'name' => '[Nome Cognome]',
+        'role' => '[Ruolo], Bee Bee s.r.l.',
+        'cta' => fb_link('Scrivici', '/contatti/'),
+    ])
+    . fb_block('team-grid', [
+        'title' => 'Le persone di Feesbee',
+        'people' => [
+            ['name' => '[Nome Cognome]', 'role' => '[Commercialista, cofondatore]'],
+            ['name' => '[Nome Cognome]', 'role' => '[Sviluppatore, cofondatore]'],
+        ],
+    ])
+    . fb_block('timeline', [
+        'title' => 'La nostra storia',
+        'items' => [
+            ['year' => '[Anno]', 'title' => "L'idea", 'text' => '[Il problema visto ogni giorno in studio: fatture sbagliate, software complicati.]'],
+            ['year' => '[Anno]', 'title' => 'Il lancio', 'text' => '[Prima versione e primi clienti.]'],
+            ['year' => '[Anno]', 'title' => 'Oggi', 'text' => '[Dove siamo e cosa arriva: per esempio l\'area per gli studi.]'],
+        ],
+    ])
+    . fb_block('values', [
+        'title' => 'Come prendiamo le decisioni',
+        'items' => [
+            ['title' => 'Semplice prima di tutto', 'text' => 'Se una funzione serve a pochi e complica la vita a tutti, non la facciamo.'],
+            ['title' => 'Una persona risponde', 'text' => 'Ai messaggi rispondiamo noi, non un bot.'],
+            ['title' => 'I tuoi dati sono tuoi', 'text' => 'Se non rinnovi, i documenti che hai caricato restano tuoi.'],
+            ['title' => 'Costruito con chi lo usa', 'text' => 'Molte funzioni nascono da una richiesta di un utente.'],
+        ],
+    ])
+    . fb_block('stats', [
+        'items' => [
+            ['label' => 'Anno di fondazione', 'value' => '[0000]'],
+            ['label' => 'Persone nel team', 'value' => '[0]'],
+            ['label' => 'Attività che usano Feesbee', 'value' => '[000]'],
+            ['label' => 'Sede', 'value' => '[Città]'],
+        ],
+        'last_dark' => false,
     ])
     . fb_block('content-split', [
         'eyebrow' => 'Come lavoriamo',
@@ -665,12 +1027,28 @@ fb_page(['title' => 'Lavora con noi', 'slug' => 'lavora-con-noi', 'order' => 6, 
         'subtitle' => 'Feesbee è un progetto piccolo e in crescita. Quando cerchiamo qualcuno, partiamo da chi ci ha già scritto. Raccontaci cosa sai fare e cosa ti piacerebbe costruire.',
         'breadcrumb' => true,
     ])
-    . fb_block('content-split', [
+    . fb_block('careers', [
+        'title' => 'Posizioni aperte',
+        'show_jobs' => false,
+        'jobs' => [],
+        'empty_text' => 'Nessuna posizione aperta in questo momento. Candidature spontanee a',
+        'email' => FB_MAIL,
+    ])
+    . fb_block('values', [
+        'title' => 'Come si lavora qui',
+        'items' => [
+            ['title' => 'Team piccolo', 'text' => 'Ognuno vede il prodotto intero, non un pezzo.'],
+            ['title' => 'Vicino a chi lo usa', 'text' => 'Le richieste degli utenti arrivano a chi sviluppa.'],
+            ['title' => '[Remoto / sede]', 'text' => '[Come e dove lavoriamo: da completare.]'],
+        ],
+    ])
+    . fb_block('form-contact', [
         'title' => 'Invia candidatura',
-        'text' => '[Modulo da collegare: per ora il pulsante apre una mail.]',
-        'link' => fb_link('Invia candidatura', 'mailto:' . FB_MAIL . '?subject=Candidatura'),
-        'link_style' => 'button',
-        'background' => 'sand',
+        'text' => 'Raccontaci chi sei, cosa sai fare e cosa ti piacerebbe costruire. Aggiungi il link al tuo CV o profilo.',
+        'form_name' => 'candidatura',
+        'topics' => "Sviluppo\nDesign\nFisco e contabilità\nAltro",
+        'button' => 'Invia candidatura',
+        'success' => 'Grazie! Leggiamo ogni candidatura e ti rispondiamo.',
     ]));
 
 fb_page(['title' => 'Contatti', 'slug' => 'contatti', 'order' => 7, 'seo' => ['Contatti – Feesbee', 'Scrivi a info@feesbee.com o usa il modulo: ti rispondiamo entro [X] giorni lavorativi. Per assistenza sull\'uso, vai alla pagina Supporto.']],
@@ -679,13 +1057,25 @@ fb_page(['title' => 'Contatti', 'slug' => 'contatti', 'order' => 7, 'seo' => ['C
         'subtitle' => 'Domande sul prodotto, sui prezzi o sulla migrazione: ti rispondiamo entro [X] giorni lavorativi.',
         'breadcrumb' => true,
     ])
-    . fb_block('features-grid', [
-        'title' => '',
-        'columns' => '2',
-        'cards' => [
-            ['icon' => 'chat', 'title' => FB_MAIL, 'text' => 'Scrivici per domande su prodotto, prezzi e migrazione.', 'link' => fb_link(FB_MAIL, 'mailto:' . FB_MAIL)],
-            ['icon' => 'shield', 'title' => 'Sei già cliente e hai un problema?', 'text' => 'Vai al supporto →', 'link' => fb_link('Supporto', '/supporto/')],
+    . fb_block('contact-cards', [
+        'items' => [
+            ['title' => 'Informazioni', 'text' => 'Prima di iniziare, per capire se Feesbee fa per te.', 'link' => fb_link(FB_MAIL, 'mailto:' . FB_MAIL)],
+            ['title' => 'Supporto', 'text' => 'Se usi già Feesbee e ti serve aiuto.', 'link' => fb_link('Apri una richiesta', '/supporto/')],
+            ['title' => 'Migrazione', 'text' => 'Arrivi da un altro software.', 'link' => fb_link('Richiedi la migrazione', '/migrazione-dati/')],
         ],
+    ])
+    . fb_block('form-contact', [
+        'title' => 'Scrivici',
+        'text' => 'Sei già cliente e hai un problema? Vai al supporto: è più veloce.',
+        'email' => FB_MAIL,
+        'company' => 'Bee Bee s.r.l. · P. IVA 11800570969',
+        'address' => '[Indirizzo della sede legale]',
+        'form_name' => 'contatti',
+    ])
+    . fb_block('cta-inline', [
+        'title' => 'Preferisci vederlo dal vivo?',
+        'text' => 'Prenota una demo: ti mostriamo Feesbee sul tuo caso.',
+        'cta' => fb_link('Richiedi una demo', '/richiedi-demo/'),
     ]));
 
 fb_page(['title' => 'Supporto', 'slug' => 'supporto', 'order' => 8, 'seo' => ['Assistenza e supporto – Feesbee', "Aiuto sull'uso di Feesbee, sulla fatturazione elettronica, sulla migrazione dati e sull'apertura della partita IVA. Scrivici dal modulo."]],
@@ -699,12 +1089,13 @@ fb_page(['title' => 'Supporto', 'slug' => 'supporto', 'order' => 8, 'seo' => ['A
         'text' => '',
         'items' => "l'uso della piattaforma\ndubbi sulla fatturazione elettronica e sulle fatture scartate\nla migrazione dei dati dal tuo vecchio gestionale\nl'apertura della partita IVA [verificare se è un servizio offerto e a quali condizioni]",
     ])
-    . fb_block('content-split', [
+    . fb_block('form-contact', [
         'title' => 'Raccontaci di cosa hai bisogno',
         'text' => "Scegli l'argomento e scrivi due righe. Ti ricontattiamo con la risposta o con i passi da fare.",
-        'link' => fb_link('Scrivi al supporto', 'mailto:' . FB_MAIL . '?subject=Supporto'),
-        'link_style' => 'button',
-        'background' => 'sand',
+        'email' => FB_MAIL,
+        'form_name' => 'supporto',
+        'topics' => "Uso della piattaforma\nFatture scartate o dubbi sulla fatturazione elettronica\nMigrazione dati\nApertura partita IVA\nAltro",
+        'button' => 'Scrivi al supporto',
     ]));
 
 fb_page(['title' => 'Domande frequenti', 'slug' => 'faq', 'order' => 9, 'seo' => ['Domande frequenti su Feesbee e fatturazione elettronica', 'Prova gratuita, prezzi, SdI, fatture passive, Sistema Tessera Sanitaria e migrazione: le risposte alle domande più comuni su Feesbee.']],
@@ -723,7 +1114,8 @@ fb_page(['title' => 'Domande frequenti', 'slug' => 'faq', 'order' => 9, 'seo' =>
         'background' => 'sand',
     ]));
 
-fb_page(['title' => "Guide all'uso", 'slug' => 'guide-all-uso', 'order' => 10],
+// noindex finché le guide sono "in arrivo".
+fb_page(['title' => "Guide all'uso", 'slug' => 'guide-all-uso', 'order' => 10, 'noindex' => true, 'seo' => ["Guide all'uso di Feesbee", "Le guide passo passo per usare Feesbee: la prima fattura, i clienti dalla partita IVA, dashboard e report, logo e template. Se ti blocchi, scrivici."]],
     fb_block('hero-minimal', [
         'title' => "Guide all'uso",
         'subtitle' => 'Stiamo scrivendo le guide passo passo. Intanto, se ti blocchi, scrivici: ti rispondiamo noi.',
@@ -738,6 +1130,16 @@ fb_page(['title' => "Guide all'uso", 'slug' => 'guide-all-uso', 'order' => 10],
     ]));
 
 $blog = fb_page(['title' => 'Guide sulla fatturazione elettronica', 'slug' => 'guide', 'order' => 11, 'seo' => ['Guide sulla fatturazione elettronica – Feesbee', 'Guide pratiche su fatturazione elettronica, scarti SdI, note di credito, reverse charge e fatture senza IVA, oltre alle novità di Feesbee.']], '');
+
+/* ------------------------------------------------------------------ altre pagine (bin/seed/) */
+
+require __DIR__ . '/seed/landing.php';
+require __DIR__ . '/seed/confronti.php';
+require __DIR__ . '/seed/risorse.php';
+require __DIR__ . '/seed/azienda.php';
+require __DIR__ . '/seed/varianti.php';
+require __DIR__ . '/seed/partner.php';
+require __DIR__ . '/seed/seo.php';
 
 update_option('show_on_front', 'page');
 update_option('page_on_front', $home);
@@ -798,39 +1200,77 @@ $audiences = [
 
 fb_menu('Feesbee · Principale', 'primary', [
     ['Funzionalità', 'funzionalita', 'mega-columns', $featureColumns],
-    ['Per chi è', 'per-chi-e', 'mega-cards', $audiences],
+    ['Per chi è', 'per-chi-e', 'mega-cards', array_merge($audiences, [
+        ['Arrivi da un altro software?', 'migrazione-dati', 'mega-footer', [], 'Il trasloco di clienti, fatture e catalogo lo facciamo noi.'],
+    ])],
     ['Prezzi', 'prezzi'],
     ['Cambia gestionale', 'migrazione-dati'],
-    ['Risorse', '#', 'mega-links', [
-        ['Guide', 'guide'],
-        ["Guide all'uso", 'guide-all-uso'],
-        ['Domande frequenti', 'faq'],
-        ['Supporto', 'supporto'],
+    ['Risorse', 'risorse', 'mega-columns', [
+        ['Impara', '#', '', [
+            ['Guide', 'guide', '', [], 'Fatture e fisco, spiegati semplice'],
+            ['Glossario', 'risorse/glossario', '', [], 'I termini in due righe'],
+            ['Scadenzario fiscale', 'risorse/scadenzario-fiscale', '', [], 'Le date da segnare'],
+            ['Calcolatore forfettario', 'risorse/calcolatore-forfettario', '', [], 'Le tasse in 30 secondi'],
+            ['Guida gratuita al forfettario', 'risorse/guida-forfettario', '', [], 'In PDF'],
+        ]],
+        ['Aiuto', '#', '', [
+            ['Domande frequenti', 'faq'],
+            ['Supporto', 'supporto'],
+            ["Guide all'uso", 'guide-all-uso'],
+            ['Richiedi una demo', 'richiedi-demo'],
+            ['Webinar ed eventi', 'risorse/webinar'],
+        ]],
+        ['Azienda', '#', '', [
+            ['Chi siamo', 'chi-siamo'],
+            ['Sicurezza e dati', 'sicurezza'],
+            ['Integrazioni', 'integrazioni'],
+            ['Novità e roadmap', 'risorse/novita'],
+            ['Lavora con noi', 'lavora-con-noi'],
+            ['Programma partner', 'partner-commercialisti'],
+        ]],
+        ['Programma Early Adopter', 'programma-early-adopter', 'mega-promo', [], "Per gli studi commercialisti: prova per primo l'area studio."],
+        ['Confronti', 'confronti', 'mega-footer', [], 'Feesbee o Fatture in Cloud? O Aruba, il portale AdE, Excel?'],
     ]],
 ]);
 fb_menu('Feesbee · Footer', 'footer', [
-    ['Prodotto', '#', '', [
+    ['Software', '#', '', [
         ['Funzionalità', 'funzionalita'],
         ['Prezzi', 'prezzi'],
         ['Cambia gestionale', 'migrazione-dati'],
-        ['Guide', 'guide'],
+        ['Integrazioni', 'integrazioni'],
+        ['Sicurezza e dati', 'sicurezza'],
+        ['Novità', 'risorse/novita'],
+        ['Roadmap', 'roadmap'],
     ]],
-    ['Per chi è', '#', '', array_map(static fn (array $a): array => [$a[0], $a[1]], $audiences)],
-    ['Aiuto', '#', '', [
+    ['Per chi è', '#', '', array_merge(
+        array_map(static fn (array $a): array => [$a[0], $a[1]], $audiences),
+        [['Programma Early Adopter', 'programma-early-adopter'], ['Programma partner', 'partner-commercialisti']],
+    )],
+    ['Risorse', '#', '', [
+        ['Guide', 'guide'],
+        ['Glossario', 'risorse/glossario'],
+        ['Scadenzario fiscale', 'risorse/scadenzario-fiscale'],
+        ['Calcolatore forfettario', 'risorse/calcolatore-forfettario'],
+        ['Confronti', 'confronti'],
+        ['Casi di studio', 'casi-di-studio'],
         ['Domande frequenti', 'faq'],
         ['Supporto', 'supporto'],
-        ['Contatti', 'contatti'],
     ]],
-    ['Feesbee', '#', '', [
+    ['Azienda', '#', '', [
         ['Chi siamo', 'chi-siamo'],
         ['Lavora con noi', 'lavora-con-noi'],
+        ['Richiedi una demo', 'richiedi-demo'],
+        ['Contatti', 'contatti'],
     ]],
 ]);
-$privacy = (int) get_option('wp_page_for_privacy_policy');
-fb_menu('Feesbee · Note legali', 'legal', array_values(array_filter([
-    $privacy ? ['Privacy policy', get_page_uri($privacy)] : null,
-    get_page_by_path('cookie-policy') ? ['Cookie policy', 'cookie-policy'] : null,
-])));
+fb_menu('Feesbee · Note legali', 'legal', [
+    ['Privacy policy', 'privacy-policy'],
+    ['Cookie policy', 'cookie-policy'],
+    ['Termini e condizioni', 'termini-e-condizioni'],
+]);
+
+update_field('footer_style', 'cta', 'option');
+WP_CLI::log('Impostazioni: footer con CTA');
 
 flush_rewrite_rules(false);
 WP_CLI::success('Sito creato. Le parti tra [parentesi quadre] sono da verificare.');
