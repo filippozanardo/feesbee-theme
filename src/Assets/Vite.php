@@ -46,6 +46,21 @@ final class Vite
     }
 
     /**
+     * URL di un file statico compilato (font, immagini) dal suo percorso sorgente, o null.
+     * In sviluppo null: i file li serve Vite.
+     */
+    public function assetUrl(string $source): ?string
+    {
+        if ($this->isHot()) {
+            return null;
+        }
+
+        $chunk = $this->manifest()[$source] ?? null;
+
+        return $chunk ? Config::uri(self::DIST . '/' . $chunk['file']) : null;
+    }
+
+    /**
      * CSS importati da un entry JS (in produzione Vite li estrae in file separati).
      *
      * @return list<string>

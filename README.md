@@ -82,6 +82,46 @@ In `primary`, a top-level item with children opens a panel. Its CSS class sets t
 
 In `footer`, top-level items are column titles and their children are links.
 
+## Forms and Turnstile
+
+Form blocks (`form-contact`, `form-demo`, `cta-email`, `cta-newsletter-dark`, `lead-magnet`) post to `admin-post.php` (action `feesbee_form`, `src/Forms/Forms.php`): nonce and honeypot check, then an email to **Feesbee → Impostazioni → Moduli → Email** (admin email if empty), and a redirect back with `?modulo=inviato|errore`.
+
+[Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) is optional. Set the keys in **Impostazioni → Moduli**, or in `wp-config.php` (constants win over the options):
+
+```php
+define('FEESBEE_TURNSTILE_SITE_KEY', '0x4AAAA...');
+define('FEESBEE_TURNSTILE_SECRET_KEY', '0x4AAAA...');
+```
+
+- Site key set: `Forms::captcha()` prints the widget container (`data-turnstile`) before the submit button; `ui.js` loads the Cloudflare script only on pages that have one.
+- Secret key set: the token is verified server-side (`siteverify`); a missing or invalid token, or a network error, redirects with `modulo=errore` and no email is sent.
+- No keys: no widget, no check; only the honeypot.
+
+For local testing use Cloudflare's always-pass test keys (`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`), never in production.
+
+## Landing pages and noindex
+
+Pages using the **Landing (header e footer ridotti)** template (`page-templates/landing.php`) get the minimal header and footer. Pages with the meta `_feesbee_noindex` = `1` get `noindex` (`src/Setup/Robots.php`); the seed sets it on page variants.
+
+SEO is handled by **Rank Math** (free): the theme prints no meta description, Open Graph or JSON-LD of its own. With the plugin active, `src/Seo/RankMath.php` passes `_feesbee_noindex` to Rank Math's robots, adds a `SoftwareApplication` (plans from *Piani e prezzi*) on the home and `/prezzi/`, and one `FAQPage` built from the `faq` / `faq-categories` blocks of the page. `bin/seed/seo.php` sets Rank Math's options, focus keywords and the meta of posts, glossary entries and categories; page titles and descriptions come from the `seo` key of `fb_page()`.
+
+## Seeding a local site
+
+```bash
+ddev wp eval-file wp-content/themes/feesbee-theme/bin/seed-site.php
+ddev wp eval-file wp-content/themes/feesbee-theme/bin/seed-catalog.php
+```
+
+`bin/seed-site.php` (with the parts in `bin/seed/`) creates or updates every page, menu, FAQ, glossary entry, update and blog post. It is idempotent. Text in [square brackets] must be verified or replaced before going live.
+
+Competitor comparisons (`bin/seed/confronti.php`) use only facts read on the competitors' official pages, with the verification date in `FB_COMPARE_DATE`; anything not confirmed stays in [square brackets]. Re-check the sources before publishing and update the date. Case studies (`bin/seed/partner.php`) are placeholders and stay `noindex` until real stories, published with the customer's consent, replace them.
+
+## Performance
+
+- Images: `src/Setup/Images.php` makes every theme image `loading="lazy"` and `decoding="async"`, except the first image inside a `hero-*` section, which gets `fetchpriority="high"` (sections announce themselves through `View::section()`). `wp_get_attachment_image()` already prints `width` and `height`.
+- WebP: JPEG and PNG uploads are saved as WebP when the server's image editor supports it (`image_editor_output_format`). Turn it off with `add_filter('feesbee/webp_uploads', '__return_false')`. For existing media run `ddev wp media regenerate --yes`.
+- Fonts are self-hosted with Fontsource (`font-display: swap`); the Albert Sans latin file is preloaded. JS is a single ES module (deferred by default).
+
 ## JavaScript
 
 `assets/js/modules/ui.js` initialises components only when their `data-*` attribute is present on the page, e.g. `data-mega`, `data-mobile-toggle`, `data-tab`, `data-carousel`, `data-faq-search`, `data-calc`, `data-plan-estimator`, `data-dismissible`, `data-toc`. See the file for the full list. The light/dark toggle is in `modules/theme.js`.
