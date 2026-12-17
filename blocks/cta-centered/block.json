@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-centered",
+  "title": "CTA centrata",
+  "category": "feesbee-cta",
+  "icon": "align-center",
+  "description": "CTA minimale centrata, solo titolo e pulsante, senza sfondo.",
+  "keywords": [
+    "cta",
+    "chiusura"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+    "key": "group_block_cta_floating_card",
+    "title": "Blocco: Scheda CTA fluttuante",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "key": "field_6ad37698180dc"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_ec8414be89e09"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_483f7643858d8"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/cta-floating-card"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

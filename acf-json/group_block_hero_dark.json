@@ -1,0 +1,76 @@
+{
+    "key": "group_block_hero_dark",
+    "title": "Blocco: Hero scuro",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "key": "field_f060e8159846d"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_542e9a7a16fb9"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_133eb2f3adf4a"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_5d92da74882c9"
+        },
+        {
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_688875554f35f"
+        },
+        {
+            "label": "Screenshot",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "2400×1200. Dalla libreria Media.",
+            "key": "field_83719108516dc"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-dark"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

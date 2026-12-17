@@ -1,0 +1,80 @@
+{
+    "key": "group_block_thank_you",
+    "title": "Blocco: Grazie",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_af06623870138"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_2caf2068bba4e"
+        },
+        {
+            "label": "Prossimi passi",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 3,
+            "button_label": "Aggiungi passo",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "key": "field_3cfd6881bff97",
+                    "parent_repeater": "field_02c2c6eff6162"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "",
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "key": "field_57ddd6b9ef6a6",
+                    "parent_repeater": "field_02c2c6eff6162"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "text",
+                    "key": "field_11f87281f6f7f",
+                    "parent_repeater": "field_02c2c6eff6162"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_02c2c6eff6162"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/thank-you"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

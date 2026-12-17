@@ -1,0 +1,64 @@
+{
+    "key": "group_block_cta_contact",
+    "title": "Blocco: CTA contatti",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "key": "field_a0d4ad0bc0bfd"
+        },
+        {
+            "label": "Testo prima dell'email",
+            "name": "before",
+            "type": "text",
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_8367739ca2b88"
+        },
+        {
+            "label": "Email",
+            "name": "email",
+            "type": "email",
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_23f23372e9a4a"
+        },
+        {
+            "label": "Testo dopo l'email",
+            "name": "after",
+            "type": "text",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_a5c6a7dfb42f9"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_105db67a21fa6"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/cta-contact"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

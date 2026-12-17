@@ -1,0 +1,50 @@
+{
+    "key": "group_block_announcement_bar",
+    "title": "Blocco: Barra annuncio",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "label",
+            "type": "text",
+            "wrapper": {
+                "width": "30"
+            },
+            "placeholder": "Novità",
+            "key": "field_c138f86454935"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "text",
+            "wrapper": {
+                "width": "70"
+            },
+            "key": "field_94b9bea09ba57"
+        },
+        {
+            "label": "Link",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_66bd63057ffa4"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/announcement-bar"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/manifesto",
+  "title": "Manifesto",
+  "category": "feesbee-distintivi",
+  "icon": "editor-quote",
+  "description": "Testo grande, editoriale, con due frasi evidenziate.",
+  "keywords": [
+    "manifesto",
+    "testo"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

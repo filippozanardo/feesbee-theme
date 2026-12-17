@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-email",
+  "title": "Iscrizione email",
+  "category": "feesbee-cta",
+  "icon": "email-alt",
+  "description": "Iscrizione con sola email (newsletter o aggiornamenti). Arriva via email all'indirizzo dei moduli.",
+  "keywords": [
+    "newsletter",
+    "email",
+    "iscrizione"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

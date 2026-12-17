@@ -1,0 +1,61 @@
+{
+    "key": "group_block_problem_solution",
+    "title": "Blocco: Problemi e soluzioni",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_50fb2505375b4"
+        },
+        {
+            "label": "Righe",
+            "name": "rows",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi riga",
+            "sub_fields": [
+                {
+                    "label": "Problema",
+                    "name": "problem",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_32d057404402a",
+                    "parent_repeater": "field_9f8583b54d378"
+                },
+                {
+                    "label": "Soluzione",
+                    "name": "solution",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_ab390012c15b1",
+                    "parent_repeater": "field_9f8583b54d378"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_9f8583b54d378"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/problem-solution"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

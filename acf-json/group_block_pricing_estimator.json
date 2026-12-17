@@ -1,0 +1,65 @@
+{
+    "key": "group_block_pricing_estimator",
+    "title": "Blocco: Quale piano fa per me",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_d1ed11f88ac54"
+        },
+        {
+            "label": "Domanda sullo slider",
+            "name": "label",
+            "type": "text",
+            "key": "field_307013adaf21f"
+        },
+        {
+            "label": "Valore iniziale",
+            "name": "start",
+            "type": "number",
+            "default_value": 100,
+            "min": 0,
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_904e57ea003f9"
+        },
+        {
+            "label": "Testo oltre l'ultimo piano",
+            "name": "over_text",
+            "type": "text",
+            "instructions": "%s diventa il numero di fatture dell'ultimo piano.",
+            "wrapper": {
+                "width": "70"
+            },
+            "key": "field_ebd5cf7aebdda"
+        },
+        {
+            "label": "Link oltre l'ultimo piano",
+            "name": "over_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_d5aa8a27898a3"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/pricing-estimator"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

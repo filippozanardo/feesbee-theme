@@ -1,0 +1,99 @@
+{
+    "key": "group_block_changelog",
+    "title": "Blocco: Novità del prodotto",
+    "fields": [
+        {
+            "label": "Voci",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi voce",
+            "sub_fields": [
+                {
+                    "label": "Data",
+                    "name": "date",
+                    "type": "date_picker",
+                    "display_format": "d/m/Y",
+                    "return_format": "Ymd",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "key": "field_bc01f63cda287",
+                    "parent_repeater": "field_be88907500441"
+                },
+                {
+                    "label": "Etichetta",
+                    "name": "label",
+                    "type": "button_group",
+                    "choices": {
+                        "nuovo": "Nuovo",
+                        "migliorato": "Migliorato",
+                        "corretto": "Corretto"
+                    },
+                    "wrapper": {
+                        "width": "70"
+                    },
+                    "default_value": "nuovo",
+                    "key": "field_b95dfc737a40d",
+                    "parent_repeater": "field_be88907500441"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_f688ae471393e",
+                    "parent_repeater": "field_be88907500441"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_ffe0b0a91f973",
+                    "parent_repeater": "field_be88907500441"
+                },
+                {
+                    "label": "Screenshot",
+                    "name": "image",
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+                    "key": "field_9d7ae0e13d421",
+                    "parent_repeater": "field_be88907500441"
+                }
+            ],
+            "instructions": "Vuoto = voci da Novità, poi esempi della libreria.",
+            "key": "field_be88907500441"
+        },
+        {
+            "label": "Quante novità (dal CPT)",
+            "name": "limit",
+            "type": "number",
+            "default_value": 10,
+            "min": 1,
+            "key": "field_9561871b45cfb"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/changelog"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-inline",
+  "title": "CTA nel testo",
+  "category": "feesbee-cta",
+  "icon": "format-aside",
+  "description": "Riquadro CTA da inserire dentro un articolo o una pagina lunga.",
+  "keywords": [
+    "cta",
+    "articolo"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

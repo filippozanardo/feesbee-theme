@@ -1,0 +1,63 @@
+{
+    "key": "group_block_rating_badge",
+    "title": "Blocco: Punteggio recensioni",
+    "fields": [
+        {
+            "label": "Punteggio",
+            "name": "score",
+            "type": "text",
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_bf8bbe96fcb69"
+        },
+        {
+            "label": "Testo sotto le stelle",
+            "name": "count_text",
+            "type": "text",
+            "wrapper": {
+                "width": "70"
+            },
+            "key": "field_2e741eb8d9da3"
+        },
+        {
+            "label": "Link leggi",
+            "name": "read_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_047311c2c592f"
+        },
+        {
+            "label": "Link recensisci",
+            "name": "write_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_b4fbd10b0f526"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/rating-badge"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

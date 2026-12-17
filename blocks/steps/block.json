@@ -1,31 +1,31 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "feesbee/steps",
-  "title": "Passi numerati",
-  "category": "feesbee",
-  "icon": "editor-ol",
-  "description": "Passi numerati (3 o 4). Per come funziona, migrazione, onboarding.",
-  "keywords": [
-    "passi",
-    "come funziona"
-  ],
-  "supports": {
-    "align": false,
-    "html": false,
-    "anchor": false,
-    "mode": false,
-    "jsx": false
-  },
-  "acf": {
-    "blockVersion": 3,
-    "mode": "preview",
-    "renderTemplate": "render.php"
-  },
-  "example": {
-    "attributes": {
-      "mode": "preview",
-      "data": {}
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "feesbee/steps",
+    "title": "Passi numerati",
+    "category": "feesbee-contenuti",
+    "icon": "editor-ol",
+    "description": "Passi numerati (3 o 4). Per come funziona, migrazione, onboarding.",
+    "keywords": [
+        "passi",
+        "come funziona"
+    ],
+    "supports": {
+        "align": false,
+        "html": false,
+        "anchor": false,
+        "mode": false,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderTemplate": "render.php"
+    },
+    "example": {
+        "attributes": {
+            "mode": "preview",
+            "data": {}
+        }
     }
-  }
 }

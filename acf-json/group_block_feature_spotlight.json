@@ -1,0 +1,72 @@
+{
+    "key": "group_block_feature_spotlight",
+    "title": "Blocco: Funzione in evidenza",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "placeholder": "In evidenza",
+            "key": "field_070922c3c4aec"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_10c4746d64b68"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_c6ffce72d5090"
+        },
+        {
+            "label": "Punti",
+            "name": "points",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_23f3b433e3205"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_b15afc4672aca"
+        },
+        {
+            "label": "Screenshot",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_ed5de227368c3"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/feature-spotlight"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

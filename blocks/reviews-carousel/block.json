@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/reviews-carousel",
+  "title": "Carosello recensioni",
+  "category": "feesbee-fiducia",
+  "icon": "slides",
+  "description": "Recensioni in un carosello con frecce. Solo recensioni reali.",
+  "keywords": [
+    "recensioni",
+    "carosello",
+    "slider"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

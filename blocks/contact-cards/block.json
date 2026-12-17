@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/contact-cards",
+  "title": "Canali di contatto",
+  "category": "feesbee-strumenti",
+  "icon": "phone",
+  "description": "Canali di contatto in schede (informazioni, supporto, migrazione).",
+  "keywords": [
+    "contatti",
+    "canali"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

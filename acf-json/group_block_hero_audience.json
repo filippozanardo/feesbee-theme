@@ -1,0 +1,84 @@
+{
+    "key": "group_block_hero_audience",
+    "title": "Blocco: Hero per pubblico",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "H1. Asterischi per evidenziare una parola.",
+            "key": "field_91f3b09c5f308"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_db8fdcd264c67"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_92602010783a1"
+        },
+        {
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_f199b01c4f84f"
+        },
+        {
+            "label": "Titolo del riquadro",
+            "name": "audience_label",
+            "type": "text",
+            "placeholder": "Pensato per",
+            "key": "field_502c6036309eb"
+        },
+        {
+            "label": "Persone",
+            "name": "audience",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_9679c98125260"
+        },
+        {
+            "label": "Mostra il percorso",
+            "name": "breadcrumb",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "key": "field_17e8cc330c8a1"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-audience"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

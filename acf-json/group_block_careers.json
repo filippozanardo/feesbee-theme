@@ -1,0 +1,102 @@
+{
+    "key": "group_block_careers",
+    "title": "Blocco: Posizioni aperte",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_c792a1b951928"
+        },
+        {
+            "label": "Mostra le posizioni",
+            "name": "show_jobs",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "instructions": "Spento = solo la riga per la candidatura spontanea.",
+            "key": "field_dc1e1d5d739d0"
+        },
+        {
+            "label": "Posizioni",
+            "name": "jobs",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi posizione",
+            "sub_fields": [
+                {
+                    "label": "Ruolo",
+                    "name": "role",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "35"
+                    },
+                    "key": "field_76bc9009d6a04",
+                    "parent_repeater": "field_bc37e1861a8d6"
+                },
+                {
+                    "label": "Dettagli",
+                    "name": "meta",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "key": "field_a2e872f2a6ced",
+                    "parent_repeater": "field_bc37e1861a8d6"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "",
+                    "wrapper": {
+                        "width": "35"
+                    },
+                    "key": "field_e2727f357d6ff",
+                    "parent_repeater": "field_bc37e1861a8d6"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_bc37e1861a8d6"
+        },
+        {
+            "label": "Testo candidatura spontanea",
+            "name": "empty_text",
+            "type": "text",
+            "wrapper": {
+                "width": "60"
+            },
+            "key": "field_0d4ae79178c3c"
+        },
+        {
+            "label": "Email",
+            "name": "email",
+            "type": "email",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_6982b8a411b86"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/careers"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

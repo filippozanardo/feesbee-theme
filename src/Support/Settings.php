@@ -76,6 +76,37 @@ final class Settings
         return in_array($style, ['brut-light', 'brut-heavy'], true) ? $style : '';
     }
 
+    /**
+     * Piani di Feesbee → Piani e prezzi, con i piani della libreria come riserva.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function plans(): array
+    {
+        $plans = self::get('plans', []);
+        if (is_array($plans) && $plans !== []) {
+            return array_values(array_filter($plans, 'is_array'));
+        }
+
+        return [
+            ['name' => 'Basic', 'invoices' => '130 fatture', 'price_month' => 4.99, 'description' => 'Per freelance e professionisti', 'highlighted' => false],
+            ['name' => 'Premium', 'invoices' => '260 fatture', 'price_month' => 12.99, 'description' => 'Anche costi e ricavi', 'highlighted' => true],
+            ['name' => 'Advanced', 'invoices' => '800 fatture', 'price_month' => 21.99, 'description' => 'Gestione completa', 'highlighted' => false],
+        ];
+    }
+
+    /** Prezzo in formato italiano, es. "4,99 €". */
+    public static function price(mixed $value): string
+    {
+        return number_format((float) $value, 2, ',', '.') . ' €';
+    }
+
+    /** Stile del footer: 'default' o 'cta' (footer scuro con CTA). */
+    public static function footerStyle(): string
+    {
+        return self::get('footer_style', 'default') === 'cta' ? 'cta' : 'default';
+    }
+
     public static function footerClaim(): string
     {
         return (string) self::get(

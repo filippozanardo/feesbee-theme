@@ -1,0 +1,99 @@
+{
+    "key": "group_block_hero_form",
+    "title": "Blocco: Hero con registrazione",
+    "fields": [
+        {
+            "label": "Etichetta offerta",
+            "name": "badge",
+            "type": "text",
+            "key": "field_d1f44278ec2b0"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_ee75768c21e89"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_94713908daa4d"
+        },
+        {
+            "label": "Punti con spunta",
+            "name": "points",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_5972d8bd73ca8"
+        },
+        {
+            "label": "Titolo del modulo",
+            "name": "form_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_7b79f3eaecafd"
+        },
+        {
+            "label": "Testo del modulo",
+            "name": "form_text",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_2632611aa8d72"
+        },
+        {
+            "label": "Testo del pulsante",
+            "name": "button",
+            "type": "text",
+            "key": "field_00de0f861309f"
+        },
+        {
+            "label": "Link ai termini",
+            "name": "terms",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = /termini/.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_795a8499c1b78"
+        },
+        {
+            "label": "Link alla privacy",
+            "name": "privacy",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = pagina privacy di WordPress.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_ef4285cff1369"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-form"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

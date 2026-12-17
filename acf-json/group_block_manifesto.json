@@ -1,0 +1,32 @@
+{
+    "key": "group_block_manifesto",
+    "title": "Blocco: Manifesto",
+    "fields": [
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 5,
+            "new_lines": "",
+            "instructions": "Metti tra asterischi le frasi da evidenziare: *così*. Al massimo due.",
+            "key": "field_4b0255b45fda4"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/manifesto"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

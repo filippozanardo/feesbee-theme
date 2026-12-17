@@ -1,0 +1,87 @@
+{
+    "key": "group_block_features_cards_image",
+    "title": "Blocco: Schede con immagine",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_5a7f6bb0b9b78"
+        },
+        {
+            "label": "Testo del link nelle schede",
+            "name": "more",
+            "type": "text",
+            "instructions": "Usato se il link della scheda non ha un testo.",
+            "placeholder": "Scopri →",
+            "key": "field_3caf2bb1df1d1"
+        },
+        {
+            "label": "Schede",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 3,
+            "button_label": "Aggiungi scheda",
+            "sub_fields": [
+                {
+                    "label": "Immagine",
+                    "name": "image",
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "800×600. Dalla libreria Media.",
+                    "key": "field_55e101064fe6e",
+                    "parent_repeater": "field_63f388d2365f6"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_1d505f1ba5f80",
+                    "parent_repeater": "field_63f388d2365f6"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_6895a4a908e08",
+                    "parent_repeater": "field_63f388d2365f6"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Facoltativo: tutta la scheda diventa cliccabile.",
+                    "key": "field_320e6c8a7dda9",
+                    "parent_repeater": "field_63f388d2365f6"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_63f388d2365f6"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-cards-image"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

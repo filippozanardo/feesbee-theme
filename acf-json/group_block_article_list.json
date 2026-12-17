@@ -1,0 +1,56 @@
+{
+    "key": "group_block_article_list",
+    "title": "Blocco: Elenco articoli",
+    "fields": [
+        {
+            "label": "Articoli per pagina",
+            "name": "per_page",
+            "type": "number",
+            "default_value": 9,
+            "min": 1,
+            "wrapper": {
+                "width": "34"
+            },
+            "key": "field_9f8762b16d27a"
+        },
+        {
+            "label": "Filtro per categoria",
+            "name": "show_filter",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "wrapper": {
+                "width": "33"
+            },
+            "key": "field_75e6854ae0b4f"
+        },
+        {
+            "label": "Escludi quelli in evidenza",
+            "name": "exclude_sticky",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "wrapper": {
+                "width": "33"
+            },
+            "key": "field_f340e9d34fd10"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/article-list"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

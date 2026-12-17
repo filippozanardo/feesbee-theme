@@ -1,0 +1,93 @@
+{
+    "key": "group_block_reviews",
+    "title": "Blocco: Recensioni",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_e05dfdc8863ed"
+        },
+        {
+            "label": "Link a tutte le recensioni",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_923543320974f"
+        },
+        {
+            "label": "Recensioni",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi recensione",
+            "sub_fields": [
+                {
+                    "label": "Recensione",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "",
+                    "key": "field_b57f11e3bea30",
+                    "parent_repeater": "field_2d688518eec8c"
+                },
+                {
+                    "label": "Nome",
+                    "name": "name",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_babe3bc2d2f7c",
+                    "parent_repeater": "field_2d688518eec8c"
+                },
+                {
+                    "label": "Professione, città",
+                    "name": "role",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_fe6ac6f7b8e1d",
+                    "parent_repeater": "field_2d688518eec8c"
+                },
+                {
+                    "label": "Stelle",
+                    "name": "stars",
+                    "type": "number",
+                    "default_value": 5,
+                    "min": 1,
+                    "max": 5,
+                    "wrapper": {
+                        "width": "20"
+                    },
+                    "key": "field_dc8a3cef391da",
+                    "parent_repeater": "field_2d688518eec8c"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_2d688518eec8c"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/reviews"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

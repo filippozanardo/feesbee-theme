@@ -1,0 +1,73 @@
+{
+    "key": "group_block_event_card",
+    "title": "Blocco: Evento o webinar",
+    "fields": [
+        {
+            "label": "Data",
+            "name": "date",
+            "type": "date_picker",
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_0e4f984f29fd6"
+        },
+        {
+            "label": "Ora",
+            "name": "time",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "ore 18:00",
+            "key": "field_d866211ab3730"
+        },
+        {
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "key": "field_7350ab7c9500e"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_b2669fc639aea"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_76fccbd9323af"
+        },
+        {
+            "label": "Pulsante iscrizione",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_0e6958d2ab290"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/event-card"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,73 @@
+{
+    "key": "group_block_glossary",
+    "title": "Blocco: Glossario",
+    "fields": [
+        {
+            "label": "Voci",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi voce",
+            "sub_fields": [
+                {
+                    "label": "Termine",
+                    "name": "term",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_5915237c4953b",
+                    "parent_repeater": "field_9622ea84395d9"
+                },
+                {
+                    "label": "Approfondisci",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "",
+                    "wrapper": {
+                        "width": "60"
+                    },
+                    "key": "field_65842f6a0531f",
+                    "parent_repeater": "field_9622ea84395d9"
+                },
+                {
+                    "label": "Definizione",
+                    "name": "definition",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_4573097c45ffc",
+                    "parent_repeater": "field_9622ea84395d9"
+                }
+            ],
+            "instructions": "Vuoto = voci da Glossario, poi esempi della libreria.",
+            "key": "field_9622ea84395d9"
+        },
+        {
+            "label": "Testo del link",
+            "name": "link_label",
+            "type": "text",
+            "key": "field_11ca507b9b058"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/glossary"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,49 @@
+{
+    "key": "group_block_pricing_rows",
+    "title": "Blocco: Piani in righe",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_2e2b646029117"
+        },
+        {
+            "label": "Testo pulsante",
+            "name": "button",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Prova",
+            "key": "field_5af231338b95b"
+        },
+        {
+            "label": "Nota sotto",
+            "name": "note",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_8522da7ab605d"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/pricing-rows"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

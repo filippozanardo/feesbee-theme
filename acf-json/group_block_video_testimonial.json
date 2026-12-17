@@ -1,0 +1,76 @@
+{
+    "key": "group_block_video_testimonial",
+    "title": "Blocco: Testimonianza video",
+    "fields": [
+        {
+            "label": "Video (mp4)",
+            "name": "video_url",
+            "type": "file",
+            "return_format": "url",
+            "library": "all",
+            "mime_types": "mp4,webm",
+            "key": "field_350413ab010bb"
+        },
+        {
+            "label": "Copertina del video",
+            "name": "poster",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_efb987c6e59fe"
+        },
+        {
+            "label": "Frase chiave",
+            "name": "quote",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_67736103a870a"
+        },
+        {
+            "label": "Nome",
+            "name": "name",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_797b6ea1ec99d"
+        },
+        {
+            "label": "Professione, città",
+            "name": "role",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_0a4721a6d811e"
+        },
+        {
+            "label": "Trascrizione",
+            "name": "transcript",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "key": "field_0132feb5abf36"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/video-testimonial"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

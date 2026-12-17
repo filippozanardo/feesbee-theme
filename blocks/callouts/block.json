@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/callouts",
+  "title": "Riquadri informativi",
+  "category": "feesbee-contenuti",
+  "icon": "info",
+  "description": "Nota, consiglio, attenzione, da evitare. Per articoli e guide.",
+  "keywords": [
+    "nota",
+    "avviso",
+    "consiglio"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

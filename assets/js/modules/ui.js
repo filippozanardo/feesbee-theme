@@ -222,4 +222,24 @@
     document.querySelectorAll('[data-price-monthly]').forEach(p => p.textContent = yearly ? p.dataset.priceYearly : p.dataset.priceMonthly);
     document.querySelectorAll('[data-period]').forEach(p => p.textContent = yearly ? '/ anno' : '/ mese');
   }));
+
+  // Cloudflare Turnstile: lo script si carica solo se nella pagina c'è un modulo con data-turnstile
+  const turnstileBoxes = [...document.querySelectorAll('[data-turnstile]')];
+  if (turnstileBoxes.length) {
+    window.feesbeeTurnstile = () => turnstileBoxes.forEach(el => {
+      if (el.dataset.rendered) return;
+      el.dataset.rendered = '1';
+      window.turnstile.render(el, {
+        sitekey: el.dataset.sitekey,
+        language: 'it',
+        size: 'flexible',
+        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+      });
+    });
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=feesbeeTurnstile';
+    s.async = true;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
 })();

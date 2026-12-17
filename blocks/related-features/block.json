@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/related-features",
+  "title": "Funzioni collegate",
+  "category": "feesbee-funzionalita",
+  "icon": "networking",
+  "description": "Funzioni collegate, da mettere in fondo alle pagine funzionalità.",
+  "keywords": [
+    "collegate",
+    "correlate"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

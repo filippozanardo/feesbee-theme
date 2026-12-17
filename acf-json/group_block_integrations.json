@@ -1,0 +1,76 @@
+{
+    "key": "group_block_integrations",
+    "title": "Blocco: Integrazioni",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "key": "field_fcfd3362b5694"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_fe617bc3e6c9d"
+        },
+        {
+            "label": "Servizi",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi servizio",
+            "sub_fields": [
+                {
+                    "label": "Logo",
+                    "name": "logo",
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "Quadrato, dalla libreria Media.",
+                    "key": "field_d3452c82df35d",
+                    "parent_repeater": "field_44b64e5799e67"
+                },
+                {
+                    "label": "Nome",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_2267fd915341d",
+                    "parent_repeater": "field_44b64e5799e67"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_ea77fe8d78591",
+                    "parent_repeater": "field_44b64e5799e67"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_44b64e5799e67"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/integrations"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,81 @@
+{
+    "key": "group_block_pricing_addons",
+    "title": "Blocco: Servizi a consumo",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_bb964cdc37387"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_9d498ac90501d"
+        },
+        {
+            "label": "Servizi",
+            "name": "items",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi servizio",
+            "sub_fields": [
+                {
+                    "label": "Nome",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "35"
+                    },
+                    "key": "field_ef6370e985b98",
+                    "parent_repeater": "field_737a8d6991dc7"
+                },
+                {
+                    "label": "Descrizione",
+                    "name": "text",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_0287e8e87d2ef",
+                    "parent_repeater": "field_737a8d6991dc7"
+                },
+                {
+                    "label": "Prezzo",
+                    "name": "price",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "25"
+                    },
+                    "key": "field_46bd83861d08d",
+                    "parent_repeater": "field_737a8d6991dc7"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_737a8d6991dc7"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/pricing-addons"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

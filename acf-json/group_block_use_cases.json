@@ -1,0 +1,74 @@
+{
+    "key": "group_block_use_cases",
+    "title": "Blocco: Casi d'uso",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "key": "field_e4320800a334d"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_f4920667a233b"
+        },
+        {
+            "label": "Schede",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi scheda",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_1b24a8f5c4e4c",
+                    "parent_repeater": "field_f17e8d4e1113d"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_36600485ceae8",
+                    "parent_repeater": "field_f17e8d4e1113d"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "Facoltativo: tutta la scheda diventa cliccabile.",
+                    "key": "field_f2e03bce4d448",
+                    "parent_repeater": "field_f17e8d4e1113d"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_f17e8d4e1113d"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/use-cases"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,67 @@
+{
+    "key": "group_block_callouts",
+    "title": "Blocco: Riquadri informativi",
+    "fields": [
+        {
+            "label": "Riquadri",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi riquadro",
+            "sub_fields": [
+                {
+                    "label": "Tipo",
+                    "name": "type",
+                    "type": "button_group",
+                    "choices": {
+                        "nota": "Nota",
+                        "consiglio": "Consiglio",
+                        "attenzione": "Attenzione",
+                        "errore": "Da evitare"
+                    },
+                    "default_value": "nota",
+                    "key": "field_01cd04bca90a2",
+                    "parent_repeater": "field_2a6e63f73f9bb"
+                },
+                {
+                    "label": "Titolo breve",
+                    "name": "title",
+                    "type": "text",
+                    "placeholder": "Nota.",
+                    "key": "field_104dea09b78e1",
+                    "parent_repeater": "field_2a6e63f73f9bb"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_a0544499edaad",
+                    "parent_repeater": "field_2a6e63f73f9bb"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_2a6e63f73f9bb"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/callouts"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

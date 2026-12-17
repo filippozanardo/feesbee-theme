@@ -1,0 +1,50 @@
+{
+    "key": "group_block_status_banner",
+    "title": "Blocco: Avviso di servizio",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "label",
+            "type": "text",
+            "wrapper": {
+                "width": "30"
+            },
+            "placeholder": "Avviso",
+            "key": "field_2643e231605ec"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "text",
+            "wrapper": {
+                "width": "70"
+            },
+            "key": "field_e081f18a16f02"
+        },
+        {
+            "label": "Link",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Facoltativo.",
+            "key": "field_00c0bf31c08c3"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/status-banner"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

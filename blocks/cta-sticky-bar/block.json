@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-sticky-bar",
+  "title": "Barra CTA fissa",
+  "category": "feesbee-cta",
+  "icon": "arrow-down-alt",
+  "description": "Barra fissa in fondo allo schermo, chiudibile. Una per pagina.",
+  "keywords": [
+    "cta",
+    "barra",
+    "fissa"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

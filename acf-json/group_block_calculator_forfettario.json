@@ -1,0 +1,101 @@
+{
+    "key": "group_block_calculator_forfettario",
+    "title": "Blocco: Calcolatore forfettario",
+    "fields": [
+        {
+            "label": "Ricavi iniziali (€)",
+            "name": "revenue",
+            "type": "number",
+            "default_value": 30000,
+            "min": 0,
+            "wrapper": {
+                "width": "25"
+            },
+            "key": "field_0fc9dddba7509"
+        },
+        {
+            "label": "Coefficiente (%)",
+            "name": "coefficient",
+            "type": "number",
+            "default_value": 78,
+            "min": 0,
+            "max": 100,
+            "wrapper": {
+                "width": "25"
+            },
+            "key": "field_0dd6816091076"
+        },
+        {
+            "label": "Aliquota iniziale",
+            "name": "rate",
+            "type": "button_group",
+            "choices": {
+                "15": "15%",
+                "5": "5% (start-up)"
+            },
+            "wrapper": {
+                "width": "25"
+            },
+            "default_value": "15",
+            "key": "field_37fd3007fec6b"
+        },
+        {
+            "label": "Contributi (%)",
+            "name": "inps",
+            "type": "number",
+            "default_value": 26.07,
+            "min": 0,
+            "max": 50,
+            "step": 0.01,
+            "wrapper": {
+                "width": "25"
+            },
+            "key": "field_c957518d848f0"
+        },
+        {
+            "label": "Nota sotto il coefficiente",
+            "name": "ateco_note",
+            "type": "text",
+            "key": "field_fc23a67734f72"
+        },
+        {
+            "label": "Nota sotto i contributi",
+            "name": "inps_note",
+            "type": "text",
+            "key": "field_f77bbe6109520"
+        },
+        {
+            "label": "Avvertenza",
+            "name": "disclaimer",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_36959525d9199"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_89fc565fa140c"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/calculator-forfettario"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

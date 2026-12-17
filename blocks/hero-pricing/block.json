@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/hero-pricing",
+  "title": "Hero prezzi",
+  "category": "feesbee-hero",
+  "icon": "money-alt",
+  "description": "Hero centrato e compatto per la pagina prezzi, con garanzie in riga.",
+  "keywords": [
+    "hero",
+    "prezzi"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

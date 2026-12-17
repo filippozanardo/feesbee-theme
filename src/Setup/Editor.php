@@ -35,6 +35,12 @@ final class Editor implements Service
         'feesbee-strumenti' => 'Feesbee · Strumenti e moduli',
     ];
 
+    /** Categorie dei blocchi nell'inseritore, nell'ordine della libreria. */
+    private const array BLOCK_CATEGORIES = [
+        'feesbee-distintivi', 'feesbee-struttura', 'feesbee-hero', 'feesbee-funzionalita', 'feesbee-cta',
+        'feesbee-prezzi', 'feesbee-fiducia', 'feesbee-contenuti', 'feesbee-strumenti',
+    ];
+
     public function register(): void
     {
         add_action('init', $this->patternCategories(...), 9);
@@ -56,13 +62,13 @@ final class Editor implements Service
      */
     private function categories(array $categories): array
     {
-        array_unshift($categories, [
-            'slug' => Config::BLOCK_NAMESPACE,
-            'title' => 'Feesbee',
-            'icon' => null,
-        ]);
+        // Blocchi divisi come le sezioni della libreria (stessi slug delle categorie dei pattern).
+        $feesbee = [['slug' => Config::BLOCK_NAMESPACE, 'title' => 'Feesbee', 'icon' => null]];
+        foreach (self::BLOCK_CATEGORIES as $slug) {
+            $feesbee[] = ['slug' => $slug, 'title' => self::PATTERN_CATEGORIES[$slug], 'icon' => null];
+        }
 
-        return $categories;
+        return [...$feesbee, ...$categories];
     }
 
     /**

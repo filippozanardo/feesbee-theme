@@ -1,0 +1,65 @@
+{
+    "key": "group_block_features_checklist_dark",
+    "title": "Blocco: Due liste su fondo scuro",
+    "fields": [
+        {
+            "label": "Colonna sinistra: titolo",
+            "name": "left_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_d99d9c10626db"
+        },
+        {
+            "label": "Colonna destra: titolo",
+            "name": "right_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_2b1634034a77c"
+        },
+        {
+            "label": "Colonna sinistra",
+            "name": "left",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_635488e2a4532"
+        },
+        {
+            "label": "Colonna destra",
+            "name": "right",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_611ad77b9741e"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-checklist-dark"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

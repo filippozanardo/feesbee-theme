@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/hero-form",
+  "title": "Hero con registrazione",
+  "category": "feesbee-hero",
+  "icon": "feedback",
+  "description": "Hero con modulo di registrazione a destra (porta all'app). Per landing di campagna.",
+  "keywords": [
+    "hero",
+    "landing",
+    "registrazione"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/prose-article",
+  "title": "Testo articolo con indice",
+  "category": "feesbee-contenuti",
+  "icon": "media-document",
+  "description": "Corpo di una guida con indice laterale (dai titoli H2) e autore.",
+  "keywords": [
+    "articolo",
+    "guida",
+    "testo",
+    "indice"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

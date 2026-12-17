@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/hero-versus",
+  "title": "Hero alternativa a…",
+  "category": "feesbee-hero",
+  "icon": "leftright",
+  "description": "Hero per pagine alternativa a: due nomi a confronto e il motivo per cambiare.",
+  "keywords": [
+    "hero",
+    "confronto",
+    "alternativa"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

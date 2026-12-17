@@ -1,0 +1,87 @@
+{
+    "key": "group_block_roadmap",
+    "title": "Blocco: Roadmap",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_d8202783f8565"
+        },
+        {
+            "label": "Rilasciato",
+            "name": "released",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "33"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_7460b00bd03b7"
+        },
+        {
+            "label": "In sviluppo",
+            "name": "progress",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "33"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_696f4bab1330e"
+        },
+        {
+            "label": "In programma",
+            "name": "planned",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "34"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_f4e0d2be719a0"
+        },
+        {
+            "label": "Frase in fondo",
+            "name": "note",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Hai un'idea?",
+            "key": "field_232228f73c57d"
+        },
+        {
+            "label": "Link in fondo",
+            "name": "note_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_2a87f7f03d0ad"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/roadmap"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

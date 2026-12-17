@@ -1,0 +1,68 @@
+{
+    "key": "group_block_features_tabs_vertical",
+    "title": "Blocco: Schede verticali",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_247aa118fe0ae"
+        },
+        {
+            "label": "Schede",
+            "name": "tabs",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 6,
+            "button_label": "Aggiungi scheda",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_d64a18fefdef5",
+                    "parent_repeater": "field_bd0eab9127976"
+                },
+                {
+                    "label": "Sottotitolo",
+                    "name": "text",
+                    "type": "text",
+                    "key": "field_fdb353cbea4bf",
+                    "parent_repeater": "field_bd0eab9127976"
+                },
+                {
+                    "label": "Screenshot",
+                    "name": "image",
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+                    "key": "field_83c5953ef45f6",
+                    "parent_repeater": "field_bd0eab9127976"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_bd0eab9127976"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-tabs-vertical"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

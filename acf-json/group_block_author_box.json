@@ -1,0 +1,61 @@
+{
+    "key": "group_block_author_box",
+    "title": "Blocco: Riquadro autore",
+    "fields": [
+        {
+            "label": "Foto",
+            "name": "photo",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_7e3c730352513"
+        },
+        {
+            "label": "Nome",
+            "name": "name",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_215e3ce87c3e7"
+        },
+        {
+            "label": "Link",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = archivio dell'autore.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_8c99195d71b6c"
+        },
+        {
+            "label": "Ruolo e competenza",
+            "name": "bio",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_1382553abbf64"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/author-box"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

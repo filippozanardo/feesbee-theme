@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/hero-video",
+  "title": "Hero con video",
+  "category": "feesbee-hero",
+  "icon": "video-alt3",
+  "description": "Hero centrato con video demo in loop e pulsante Guarda la demo (apre il video con audio). Per la home.",
+  "keywords": [
+    "hero",
+    "video",
+    "home"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+    "key": "group_block_faq_categories",
+    "title": "Blocco: FAQ con categorie",
+    "fields": [
+        {
+            "label": "Testo nel campo di ricerca",
+            "name": "placeholder",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_ad7c7ab9417d5"
+        },
+        {
+            "label": "Testo se non trova nulla",
+            "name": "empty_text",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_f1adb3f038139"
+        },
+        {
+            "label": "Link se non trova nulla",
+            "name": "empty_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_849620fb41fc6"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/faq-categories"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

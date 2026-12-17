@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/feature-spotlight",
+  "title": "Funzione in evidenza",
+  "category": "feesbee-funzionalita",
+  "icon": "star-half",
+  "description": "Una sola funzione grande su fondo scuro, con punti e immagine. Per dare risalto a una novità.",
+  "keywords": [
+    "evidenza",
+    "novità",
+    "spotlight"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}
