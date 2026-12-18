@@ -145,8 +145,8 @@ $variant(['title' => 'Prezzi · scontrino e stima', 'slug' => 'prezzi-scontrino'
         'title' => 'Quale piano fa per te?',
         'label' => "Quante fatture emetti all'anno?",
         'start' => 100,
-        'over_text' => 'Oltre %s fatture?',
-        'over_link' => fb_link('Scrivici', '/contatti/'),
+        'over_text' => 'Oltre %s fatture? Aggiungi pacchetti da 10, 50 o 100 invii.',
+        'over_link' => fb_link('Vedi i prezzi', '/prezzi/'),
     ])
     . fb_guarantee()
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
@@ -179,17 +179,16 @@ $variant(['title' => 'Prezzi · tabella e confronto', 'slug' => 'prezzi-tabella'
         'title' => 'Servizi a consumo',
         'text' => 'Li paghi solo quando ti servono, con il credito del wallet (ricarica tramite Stripe).',
         'items' => [
-            ['title' => 'Visura camerale', 'text' => 'Ordinaria, in PDF', 'price' => '[x,xx €]'],
-            ['title' => 'Visura camerale storica', 'text' => 'Con le variazioni nel tempo', 'price' => '[x,xx €]'],
-            ['title' => 'Bilancio aziendale', 'text' => 'Ultimo bilancio depositato', 'price' => '[x,xx €]'],
+            ['title' => 'Visura camerale', 'text' => 'Ordinaria o storica, in PDF', 'price' => 'a consumo'],
+            ['title' => 'Bilancio aziendale', 'text' => 'Ultimo bilancio depositato', 'price' => 'a consumo'],
             ['title' => 'Migrazione dati', 'text' => 'Fatta a mano dal nostro team', 'price' => '[Gratis / x €]'],
         ],
     ])
     . fb_block('pricing-studio', [
-        'title' => 'Gestisci molti clienti o molte fatture?',
-        'text' => "Per volumi alti stiamo preparando un piano su misura. [Condizioni da definire] Sei un commercialista? L'area Studio per seguire i tuoi clienti è gratuita.",
-        'primary' => fb_link('Scrivici', '/contatti/'),
-        'secondary' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
+        'title' => 'Sei un *commercialista*?',
+        'text' => "L'area Studio per seguire i tuoi clienti è gratuita: il cliente ti invita e tu vedi fatture e documenti.",
+        'primary' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
+        'secondary' => fb_link('Scrivici', '/contatti/'),
     ])
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
     . fb_block('cta-two-paths', [
@@ -254,31 +253,6 @@ $variant(['title' => 'Funzionalità · tab e bento', 'slug' => 'funzionalita-tab
     ])
     . fb_cta(),
     'Hero split, bento, tab verticali, sezione sticky, funzioni correlate.');
-
-/* ------------------------------------------------------------------ contatti */
-
-$variant(['title' => 'Contatti · schede e demo', 'slug' => 'contatti-demo', 'order' => 6],
-    fb_block('hero-minimal', [
-        'title' => 'Scrivici, ti risponde *una persona*.',
-        'subtitle' => 'Scegli il canale giusto: ti rispondiamo entro [X] giorni lavorativi.',
-        'breadcrumb' => false,
-    ])
-    . fb_block('contact-cards', [
-        'items' => [
-            ['title' => 'Informazioni', 'text' => 'Prima di iniziare, per capire se Feesbee fa per te.', 'link' => fb_link(FB_MAIL, 'mailto:' . FB_MAIL)],
-            ['title' => 'Supporto', 'text' => 'Se usi già Feesbee e ti serve aiuto.', 'link' => fb_link('Apri una richiesta', '/supporto/')],
-            ['title' => 'Migrazione', 'text' => 'Arrivi da un altro software.', 'link' => fb_link('Richiedi la migrazione', '/migrazione-dati/')],
-        ],
-    ])
-    . fb_block('form-demo', fb_demo_form())
-    . fb_block('cta-contact', [
-        'title' => 'Preferisci la mail?',
-        'before' => 'Scrivi a',
-        'email' => FB_MAIL,
-        'after' => 'e ti rispondiamo noi.',
-        'cta' => fb_link('Vai al supporto', '/supporto/'),
-    ]),
-    'Schede contatto, modulo demo, contatto via email.');
 
 /* ------------------------------------------------------------------ elenco */
 

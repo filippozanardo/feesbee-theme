@@ -43,6 +43,6 @@ $over = View::link($p['over_link'], 'Scrivici') ?? ['url' => home_url('/contatti
             <p class="text-right"><span class="text-4xl font-extrabold tracking-tightest" data-plan-price><?= esc_html($first['price']) ?></span><span class="block text-sm text-muted"><?php esc_html_e('al mese + IVA', 'feesbee'); ?></span></p>
         </div>
         <script type="application/json" data-plan-table><?= wp_json_encode($table) ?></script>
-        <p class="mt-4 text-sm text-muted" data-plan-over hidden><?= esc_html(sprintf((string) $p['over_text'], (string) $top)) ?> <a href="<?= esc_url($over['url']) ?>"<?= View::linkAttrs($over) ?> class="font-semibold text-ink underline"><?= esc_html($over['title']) ?></a> <?php esc_html_e('per un piano su misura.', 'feesbee'); ?></p>
+        <p class="mt-4 text-sm text-muted" data-plan-over hidden><?= esc_html(sprintf((string) $p['over_text'], (string) $top)) ?> <a href="<?= esc_url($over['url']) ?>"<?= View::linkAttrs($over) ?> class="font-semibold text-ink underline"><?= esc_html($over['title']) ?></a></p>
     </div>
 </section>

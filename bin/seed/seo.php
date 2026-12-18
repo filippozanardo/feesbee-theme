@@ -166,7 +166,6 @@ $keywords = [
     'sicurezza' => 'sicurezza dei dati',
     'integrazioni' => 'integrazioni',
     'roadmap' => 'roadmap',
-    'richiedi-demo' => 'demo software fatturazione',
     'confronti' => 'alternative software fatturazione',
     'confronti/feesbee-vs-portale-agenzia-entrate' => 'fatture e corrispettivi agenzia entrate',
     'confronti/feesbee-vs-excel' => 'fatture con excel',

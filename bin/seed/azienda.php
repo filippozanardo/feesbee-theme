@@ -21,7 +21,7 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
         'title' => 'Come proteggiamo *i tuoi dati*.',
         'text' => '[Ogni voce va compilata con dati verificati dal team tecnico prima di pubblicare.]',
         'items' => [
-            ['title' => 'Server', 'text' => '[Dove sono ospitati i dati: provider e paese]'],
+            ['title' => 'Server', 'text' => 'I dati sono su server Hetzner in Europa [Germania o Finlandia, da confermare].'],
             ['title' => 'Backup', 'text' => '[Frequenza e durata dei backup]'],
             ['title' => 'Connessione cifrata', 'text' => "[HTTPS/TLS su tutto il sito e l'app: da confermare]"],
             ['title' => 'Verifica in due passaggi', 'text' => "Facoltativa per ogni utente, con app di autenticazione o codice via email, e codici di recupero."],
@@ -36,6 +36,7 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
         'title' => 'I tuoi documenti restano tuoi',
         'items' => [
             ['title' => 'Se non rinnovi', 'text' => 'Non puoi più usare i servizi, ma i documenti che hai caricato restano tuoi.'],
+            ['title' => 'Conservazione a norma', 'text' => "Le fatture sono conservate a norma tramite A-Cube, per 10 anni anche se non rinnovi. Non c'è un'area per consultarle: se ti serve una copia, ce la chiedi."],
             ['title' => 'Esportazione', 'text' => "Dal profilo chiedi l'esportazione dei tuoi dati. [Formato e tempi: da confermare]"],
             ['title' => 'Chiusura', 'text' => "Il titolare può chiudere l'azienda: l'abbonamento si ferma e i dati restano per un periodo di attesa prima della rimozione. [Durate: da confermare con la privacy policy]"],
         ],
@@ -125,30 +126,12 @@ fb_page(['title' => 'Recensioni', 'slug' => 'opinioni', 'order' => 16, 'noindex'
     ])
     . fb_cta());
 
-/* ------------------------------------------------------------------ demo */
-
-fb_page(['title' => 'Richiedi una demo', 'slug' => 'richiedi-demo', 'order' => 18, 'seo' => ['Richiedi una demo di Feesbee', 'Una videochiamata con una persona del team: ti mostriamo Feesbee sul tuo caso, senza impegno.']],
-    fb_block('hero-minimal', [
-        'title' => 'Vedi Feesbee *sul tuo caso*.',
-        'subtitle' => 'Preferisci provare da solo? La prova gratuita dura 30 giorni, senza carta.',
-        'breadcrumb' => true,
-    ])
-    . fb_block('form-demo', fb_demo_form())
-    . fb_block('steps', [
-        'eyebrow' => 'Dopo la richiesta',
-        'title' => 'Cosa succede *dopo*.',
-        'steps' => [
-            ['title' => 'Ti scriviamo', 'text' => 'Per fissare giorno e ora. [Entro quanto: da definire]'],
-            ['title' => 'Ci colleghiamo', 'text' => 'Ti mostriamo Feesbee partendo dal tuo lavoro.'],
-            ['title' => 'Decidi tu', 'text' => 'Se vuoi provarlo, attivi i 30 giorni gratis.'],
-        ],
-    ])
-    . fb_block('faq', ['title' => 'Domande prima di iniziare', 'category' => $faqTerms['generali'], 'limit' => 5]));
+/* ------------------------------------------------------------------ grazie */
 
 fb_page(['title' => 'Grazie', 'slug' => 'grazie', 'order' => 19, 'noindex' => true],
     fb_block('thank-you', [
         'title' => 'Grazie, *ci siamo*.',
-        'text' => 'Abbiamo ricevuto la tua richiesta e ti rispondiamo entro [X] giorni lavorativi. Nel frattempo:',
+        'text' => 'Abbiamo ricevuto la tua richiesta e ti rispondiamo il prima possibile. Nel frattempo:',
         'items' => [
             ['title' => 'Leggi le guide', 'text' => 'Fatturazione elettronica spiegata semplice', 'link' => fb_link('Guide', '/guide/')],
             ['title' => 'Domande frequenti', 'text' => 'Le risposte più rapide', 'link' => fb_link('Domande frequenti', '/faq/')],

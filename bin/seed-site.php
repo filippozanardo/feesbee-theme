@@ -324,7 +324,7 @@ $faqs = [
         ['Posso fare note di credito?', 'Sì: da una fattura accettata dallo SdI crei la nota di credito in un clic, totale o parziale.'],
         ['Posso far pagare le fatture online?', 'Sì, con il tuo account Stripe: il cliente paga dal link della fattura o dal QR nel PDF, e il pagamento si registra da solo. Nel PDF puoi mettere anche il QR per il bonifico.'],
         ['Feesbee manda i solleciti di pagamento?', 'Sì, a mano o in automatico a 7, 15 e 30 giorni dalla scadenza. Si fermano da soli quando la fattura è pagata.'],
-        ['Le fatture sono conservate a norma?', "[Da confermare: la conservazione a norma passa dall'intermediario SdI. Durata e condizioni da confermare prima di pubblicare.]"],
+        ['Le fatture sono conservate a norma?', "Sì, la conservazione a norma è fatta tramite A-Cube. Se non rinnovi l'abbonamento le fatture restano conservate per 10 anni: non c'è un'area per consultarle, ma puoi chiederci una copia quando ti serve."],
         ['Posso mettere il mio logo sulle fatture?', 'Sì: logo, colore e tre modelli tra cui scegliere.'],
     ],
     'prezzi' => [
@@ -333,7 +333,7 @@ $faqs = [
         ['Cosa succede se supero le fatture del mio piano?', 'Compri un pacchetto da 10, 50 o 100 invii, oppure passi al piano superiore. Hai anche 5 invii di tolleranza. I pacchetti valgono fino alla fine del periodo di abbonamento.'],
         ['Posso cambiare piano?', 'Sì. Gli invii già accreditati restano; la quota del nuovo piano vale dal periodo successivo.'],
         ['Il commercialista paga qualcosa?', "No. L'accesso dello studio è gratuito, è incluso in ogni piano e non occupa un posto utente."],
-        ["Cos'è l'add-on AI?", "Un componente aggiuntivo, mensile o annuale, valido su qualsiasi piano: l'assistente risponde sui tuoi numeri, prepara bozze di fattura da testo o dalla voce e registra le spese da una foto. [Prezzo da definire]"],
+        ["Cos'è l'add-on AI?", "Un componente aggiuntivo da 50 € l'anno + IVA, valido su qualsiasi piano: l'assistente risponde sui tuoi numeri, prepara bozze di fattura da testo o dalla voce e registra le spese da una foto."],
         ['Dopo la prova sono vincolato?', 'No. Se non rinnovi non puoi più usare i servizi, ma i documenti che hai caricato restano tuoi.'],
     ],
 ];
@@ -342,7 +342,7 @@ $faqTerms = fb_faqs(['generali' => 'Generali', 'fatturazione' => 'Fatturazione',
 /* ------------------------------------------------------------------ blocchi ricorrenti */
 
 // Solo fatti già nei copy approvati; quello che non è verificato resta tra parentesi quadre.
-const FB_TRUST = "Invio allo SdI incluso in ogni piano\nNessuna installazione: funziona dal browser\nPagamenti dei servizi con Stripe\nAssistenza in italiano, da persone\n[Dati su server in UE: da verificare]";
+const FB_TRUST = "Invio allo SdI incluso in ogni piano\nNessuna installazione: funziona dal browser\nPagamenti dei servizi con Stripe\nAssistenza in italiano, da persone\nDati su server Hetzner in Europa [Germania o Finlandia, da confermare]";
 
 function fb_trust(): string
 {
@@ -382,28 +382,6 @@ function fb_plan_rows(): array
         ['feature' => 'Pacchetti di invii in più', 'plan1' => '10, 50 o 100', 'plan2' => '10, 50 o 100', 'plan3' => '10, 50 o 100'],
         ['feature' => 'Assistente AI', 'plan1' => 'add-on', 'plan2' => 'add-on', 'plan3' => 'add-on'],
         ['feature' => 'Visure, bilanci, affidabilità clienti', 'plan1' => 'a consumo', 'plan2' => 'a consumo', 'plan3' => 'a consumo'],
-    ];
-}
-
-/** @return array<string, mixed> campi del modulo demo, uguali in /richiedi-demo/ e nelle varianti */
-function fb_demo_form(): array
-{
-    return [
-        'title' => 'Ti mostriamo Feesbee *sul tuo caso*.',
-        'text' => 'Una videochiamata con una persona del team: guardiamo insieme come faresti le tue fatture. [Durata: da definire]',
-        'points' => "Nessun impegno
-Risposte sul tuo regime fiscale
-Se arrivi da un altro gestionale, parliamo anche di migrazione",
-        'activities' => "Libero professionista o forfettario
-PMI o startup
-Operatore sanitario
-Studio commercialista
-Altro",
-        'slots' => "Mattina
-Pomeriggio
-[Sera]",
-        'button' => 'Prenota la demo',
-        'success' => 'Grazie! Ti scriviamo per fissare il giorno.',
     ];
 }
 
@@ -507,15 +485,6 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
         'link_style' => 'button',
     ])
     . fb_guarantee()
-    . fb_block('stats', [
-        'items' => [
-            ['label' => 'Fatture inviate al mese [dato reale da verificare]', 'value' => '[0.000]'],
-            ['label' => 'Fatture ricevute al mese [dato reale da verificare]', 'value' => '[0.000]'],
-            ['label' => 'Attività che usano Feesbee [dato reale da verificare]', 'value' => '[000]'],
-            ['label' => 'Di prova gratuita, senza carta', 'value' => '30 giorni'],
-        ],
-        'last_dark' => true,
-    ])
     . fb_block('faq', ['title' => 'Domande prima di iniziare', 'category' => $faqTerms['generali'], 'limit' => 6])
     . fb_block('blog-cards', ['title' => 'Dalle guide', 'limit' => 3])
     . fb_cta());
@@ -554,7 +523,7 @@ $groups = [
             'Il Sistema TS su Feesbee è *in arrivo*.',
             "Stiamo lavorando all'invio delle spese sanitarie al Sistema Tessera Sanitaria, dallo stesso posto in cui fatturi. Lascia la tua email e ti avvisiamo quando è attivo.",
             ['Prestazione registrata una volta, per la fattura e per il Sistema TS', 'Invio senza un secondo software', 'Storico delle comunicazioni'],
-            ['Quando arriva?', "[Data da definire.] Oggi Feesbee non invia ancora i dati al Sistema TS: se sei un operatore sanitario e fatturi a persone fisiche, aspetta l'attivazione."]],
+            ['Quando arriva?', "Ti avvisiamo quando è disponibile. Oggi Feesbee non invia ancora i dati al Sistema TS: se sei un operatore sanitario e fatturi a persone fisiche, aspetta l'attivazione."]],
     ],
     'Incassare' => [
         ['incasso-online', 'Incasso online', 'Il cliente paga con un clic', 'wallet',
@@ -663,7 +632,7 @@ $groups = [
             'Chiedi a Feesbee. *Risponde con i tuoi numeri.*',
             "Quanto ho fatturato a marzo? Chi mi deve ancora pagare? L'assistente legge i tuoi dati e risponde. E prepara bozze di fattura da un messaggio o dalla voce.",
             ['Domande su fatture, scadenze, spese e incassi, con grafici', 'Bozza di fattura da testo o dettatura, con anteprima', 'Spesa registrata dalla foto dello scontrino'],
-            ['Niente parte senza il tuo ok.', "L'assistente prepara, tu approvi: nessuna fattura viene creata o inviata da sola. È un add-on mensile o annuale. [Prezzo da definire]"]],
+            ['Niente parte senza il tuo ok.', "L'assistente prepara, tu approvi: nessuna fattura viene creata o inviata da sola. È un add-on da 50 € l'anno + IVA."]],
     ],
     'Servizi extra' => [
         ['visure-e-bilanci', 'Visure e bilanci', 'Documenti camerali on demand', 'search',
@@ -677,7 +646,7 @@ $groups = [
             'Prima di lavorare con un cliente, *guarda il semaforo*.',
             'Dalla scheda del cliente richiedi il credit score: verde, giallo o rosso. Se è a rischio, te lo ricordiamo quando prepari preventivo o fattura.',
             ['Semaforo di affidabilità nella scheda del cliente', 'Avviso in preventivi, proforma, ordini e fatture', 'Monitoraggio annuale, con avviso se il semaforo cambia'],
-            ['Paghi solo quando lo chiedi.', 'Il prezzo lo vedi prima di confermare. Il monitoraggio dura 12 mesi, senza rinnovo automatico. [Prezzi: da indicare]']],
+            ['Paghi solo quando lo chiedi.', 'Il prezzo lo vedi prima di confermare. Il monitoraggio dura 12 mesi, senza rinnovo automatico.']],
         ['wallet', 'Wallet', 'Credito prepagato per i servizi', 'wallet',
             ['Wallet prepagato per i servizi – Feesbee', 'Ricarica il credito con Stripe e usalo per visure, bilanci, affidabilità clienti e pacchetti di invii. Saldo e movimenti sempre visibili.'],
             'Un credito prepagato per i *servizi a consumo*.',
@@ -693,8 +662,8 @@ $featureNotes = [
     'report-clienti' => 'Nei piani Pro e Business',
     'report-fornitori' => 'Nei piani Pro e Business',
     'previsione-imposte' => 'Nei piani Pro e Business',
-    'assistente-ai' => 'Add-on mensile o annuale, su qualsiasi piano',
-    'sistema-tessera-sanitaria' => 'In arrivo · [data da definire]',
+    'assistente-ai' => "Add-on da 50 € l'anno + IVA, su qualsiasi piano",
+    'sistema-tessera-sanitaria' => 'In arrivo · ti avvisiamo quando è disponibile',
 ];
 /** Funzioni non ancora disponibili: niente "Prova gratis", c'è la lista d'attesa. */
 $comingSoon = ['sistema-tessera-sanitaria'];
@@ -799,15 +768,6 @@ $featureExtras = [
         'title' => 'E il commercialista?',
         'text' => "Ha un'area tutta sua, gratuita: vede fatture e documenti senza occupare un posto utente.",
         'cta' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
-    ]),
-    'visure-e-bilanci' => fb_block('pricing-addons', [
-        'title' => 'Paghi solo quello che scarichi',
-        'text' => 'Con il credito del wallet o con la carta. Nessun abbonamento in più.',
-        'items' => [
-            ['title' => 'Visura camerale', 'text' => 'Ordinaria, in PDF', 'price' => '[x,xx €]'],
-            ['title' => 'Visura camerale storica', 'text' => 'Con le variazioni nel tempo', 'price' => '[x,xx €]'],
-            ['title' => 'Bilancio aziendale', 'text' => 'Ultimo bilancio depositato', 'price' => '[x,xx €]'],
-        ],
     ]),
 ];
 
@@ -950,7 +910,7 @@ fb_page(['title' => 'Operatori sanitari', 'slug' => 'operatori-sanitari', 'paren
         'text' => "Stiamo lavorando all'invio delle spese sanitarie al Sistema TS da Feesbee. Oggi non è ancora attivo: lasciaci l'email e ti avvisiamo appena puoi usarlo.",
         'primary' => fb_link('Avvisami', '#avvisami'),
         'secondary' => fb_link('Cosa fa già Feesbee', '/funzionalita/'),
-        'note' => '[Data di attivazione: da definire]',
+        'note' => 'In arrivo: ti avvisiamo quando è disponibile.',
     ])
     . fb_points('Cosa stiamo costruendo', [
         ['files', 'Una registrazione sola', 'La prestazione serve per la fattura e per il Sistema TS.'],
@@ -1038,9 +998,10 @@ fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent'
 
 /*
  * Programma partner ed Early Adopter: non esistono più (niente commissioni, l'area Studio c'è già).
+ * Niente demo: Feesbee si prova gratis, senza chiamata; /richiedi-demo/ e la variante con il modulo demo escono.
  * Le pagine e le FAQ già create vanno nel cestino (recuperabili); rilanciare non fa nulla.
  */
-foreach (['partner-commercialisti', 'programma-early-adopter'] as $fbOldPath) {
+foreach (['partner-commercialisti', 'programma-early-adopter', 'richiedi-demo', 'varianti/contatti-demo'] as $fbOldPath) {
     $fbOld = get_page_by_path($fbOldPath);
     if ($fbOld && $fbOld->post_status !== 'trash') {
         wp_trash_post($fbOld->ID);
@@ -1063,7 +1024,7 @@ fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezz
         'text' => "Provi gratis per 30 giorni, senza carta, poi scegli. Le fatture incluse sono all'anno. Annuale: risparmi fino al 15%.",
         'includes_title' => 'In tutti i piani',
         'includes' => "Fatture elettroniche attive e passive\nNote di credito e autofatture\nPreventivi, ordini, proforma e DDT\nFatture ricorrenti, solleciti e incasso online\nClienti, fornitori, catalogo e registro spese\nAccesso gratuito del commercialista\nPersonalizzazione dei documenti",
-        'note' => "Ti servono più fatture? Pacchetti da 10, 50 o 100 invii. Visure, bilanci e affidabilità clienti si pagano a consumo. L'assistente AI è un add-on.",
+        'note' => "Ti servono più fatture? Pacchetti da 10, 50 o 100 invii. Visure, bilanci e affidabilità clienti si pagano a consumo. L'assistente AI è un add-on da 50 € l'anno + IVA.",
     ])
     . fb_trust()
     . fb_block('pricing-table', [
@@ -1073,10 +1034,10 @@ fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezz
     ])
     . fb_guarantee()
     . fb_block('pricing-studio', [
-        'title' => 'Gestisci molti clienti o molte fatture?',
-        'text' => "Per volumi alti stiamo preparando un piano su misura. [Condizioni da definire] Sei un commercialista? L'area Studio per seguire i tuoi clienti è gratuita.",
-        'primary' => fb_link('Scrivici', '/contatti/'),
-        'secondary' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
+        'title' => 'Sei un *commercialista*?',
+        'text' => "L'area Studio per seguire i tuoi clienti è gratuita: il cliente ti invita e tu vedi fatture e documenti.",
+        'primary' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
+        'secondary' => fb_link('Scrivici', '/contatti/'),
     ])
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
     . fb_block('content-split', [
@@ -1175,15 +1136,6 @@ fb_page(['title' => 'Chi siamo', 'slug' => 'chi-siamo', 'order' => 5, 'seo' => [
             ['title' => 'Costruito con chi lo usa', 'text' => 'Molte funzioni nascono da una richiesta di un utente.'],
         ],
     ])
-    . fb_block('stats', [
-        'items' => [
-            ['label' => 'Anno di fondazione', 'value' => '[0000]'],
-            ['label' => 'Persone nel team', 'value' => '[0]'],
-            ['label' => 'Attività che usano Feesbee', 'value' => '[000]'],
-            ['label' => 'Sede', 'value' => '[Città]'],
-        ],
-        'last_dark' => false,
-    ])
     . fb_block('content-split', [
         'eyebrow' => 'Come lavoriamo',
         'title' => 'Costruito con chi lo usa.',
@@ -1222,10 +1174,10 @@ fb_page(['title' => 'Lavora con noi', 'slug' => 'lavora-con-noi', 'order' => 6, 
         'success' => 'Grazie! Leggiamo ogni candidatura e ti rispondiamo.',
     ]));
 
-fb_page(['title' => 'Contatti', 'slug' => 'contatti', 'order' => 7, 'seo' => ['Contatti – Feesbee', 'Scrivi a info@feesbee.com o usa il modulo: ti rispondiamo entro [X] giorni lavorativi. Per assistenza sull\'uso, vai alla pagina Supporto.']],
+fb_page(['title' => 'Contatti', 'slug' => 'contatti', 'order' => 7, 'seo' => ['Contatti – Feesbee', 'Scrivi a info@feesbee.com o usa il modulo: ti rispondiamo il prima possibile. Per assistenza sull\'uso, vai alla pagina Supporto.']],
     fb_block('hero-minimal', [
         'title' => 'Scrivici, ti risponde *una persona*.',
-        'subtitle' => 'Domande sul prodotto, sui prezzi o sulla migrazione: ti rispondiamo entro [X] giorni lavorativi.',
+        'subtitle' => 'Domande sul prodotto, sui prezzi o sulla migrazione: ti rispondiamo il prima possibile.',
         'breadcrumb' => true,
     ])
     . fb_block('contact-cards', [
@@ -1244,9 +1196,9 @@ fb_page(['title' => 'Contatti', 'slug' => 'contatti', 'order' => 7, 'seo' => ['C
         'form_name' => 'contatti',
     ])
     . fb_block('cta-inline', [
-        'title' => 'Preferisci vederlo dal vivo?',
-        'text' => 'Prenota una demo: ti mostriamo Feesbee sul tuo caso.',
-        'cta' => fb_link('Richiedi una demo', '/richiedi-demo/'),
+        'title' => 'Vuoi vederlo con i tuoi dati?',
+        'text' => 'Provalo gratis per 30 giorni, senza carta: fai la prima fattura oggi.',
+        'cta' => fb_link('Prova gratis', FB_REGISTER),
     ]));
 
 fb_page(['title' => 'Supporto', 'slug' => 'supporto', 'order' => 8, 'seo' => ['Assistenza e supporto – Feesbee', "Aiuto sull'uso di Feesbee, sulla fatturazione elettronica, sulla migrazione dati e sull'apertura della partita IVA. Scrivici dal modulo."]],
@@ -1398,7 +1350,7 @@ fb_menu('Feesbee · Principale', 'primary', [
             ['Domande frequenti', 'faq'],
             ['Supporto', 'supporto'],
             ["Guide all'uso", 'guide-all-uso'],
-            ['Richiedi una demo', 'richiedi-demo'],
+            ['Prova gratis', FB_REGISTER],
             ['Webinar ed eventi', 'risorse/webinar'],
         ]],
         ['Azienda', '#', '', [
@@ -1436,7 +1388,7 @@ fb_menu('Feesbee · Footer', 'footer', [
     ['Azienda', '#', '', [
         ['Chi siamo', 'chi-siamo'],
         ['Lavora con noi', 'lavora-con-noi'],
-        ['Richiedi una demo', 'richiedi-demo'],
+        ['Prova gratis', FB_REGISTER],
         ['Contatti', 'contatti'],
     ]],
 ]);
