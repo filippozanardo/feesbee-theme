@@ -13,7 +13,7 @@ use Feesbee\Support\View;
 
 $props = View::props([
     'title' => 'La *prossima fattura* falla con Feesbee.',
-    'text' => '30 giorni gratis con tutte le funzioni. Se non rinnovi, i tuoi documenti restano tuoi.',
+    'text' => '30 giorni gratis, senza carta. Se non rinnovi, i tuoi documenti restano tuoi.',
     'primary' => null,
     'secondary' => null,
 ], $args);

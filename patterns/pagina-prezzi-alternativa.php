@@ -29,7 +29,7 @@
       <p class="text-right"><span class="text-4xl font-extrabold tracking-tightest" data-plan-price>4,99 €</span><span class="block text-sm text-muted">al mese + IVA</span></p>
     </div>
     <!-- Piani letti da JS: modifica qui -->
-    <script type="application/json" data-plan-table>[{"name":"Basic","max":130,"price":"4,99 €"},{"name":"Premium","max":260,"price":"12,99 €"},{"name":"Advanced","max":800,"price":"21,99 €"}]</script>
+    <script type="application/json" data-plan-table>[{"name":"Basic","max":130,"price":"4,99 €"},{"name":"Pro","max":260,"price":"12,99 €"},{"name":"Business","max":800,"price":"21,99 €"}]</script>
     <p class="mt-4 text-sm text-muted" data-plan-over hidden>Oltre 800 fatture? <a href="/contatti/" class="font-semibold text-ink underline">Scrivici</a> per un piano su misura.</p>
   </div>
 </section>
@@ -40,8 +40,8 @@
   <h2 class="text-3xl font-bold md:text-4xl">I piani</h2>
   <ul class="mt-8 divide-y divide-line rounded-2xl border border-line bg-white">
     <li class="grid gap-3 p-6 sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p class="text-lg font-bold">Basic</p><p class="text-sm text-muted">130 fatture · per freelance e professionisti</p></div><p class="font-semibold whitespace-nowrap">4,99 € / mese</p><a href="https://app.feesbee.com/register" class="btn-outline min-h-11">Prova</a></li>
-    <li class="grid gap-3 bg-honey-50 p-6 sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p class="text-lg font-bold">Premium</p><p class="text-sm text-muted">260 fatture · anche costi e ricavi</p></div><p class="font-semibold whitespace-nowrap">12,99 € / mese</p><a href="https://app.feesbee.com/register" class="btn-primary min-h-11">Prova</a></li>
-    <li class="grid gap-3 p-6 sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p class="text-lg font-bold">Advanced</p><p class="text-sm text-muted">800 fatture · gestione completa</p></div><p class="font-semibold whitespace-nowrap">21,99 € / mese</p><a href="https://app.feesbee.com/register" class="btn-outline min-h-11">Prova</a></li>
+    <li class="grid gap-3 bg-honey-50 p-6 sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p class="text-lg font-bold">Pro</p><p class="text-sm text-muted">260 fatture · anche costi e ricavi</p></div><p class="font-semibold whitespace-nowrap">12,99 € / mese</p><a href="https://app.feesbee.com/register" class="btn-primary min-h-11">Prova</a></li>
+    <li class="grid gap-3 p-6 sm:grid-cols-[1fr_auto_auto] sm:items-center"><div><p class="text-lg font-bold">Business</p><p class="text-sm text-muted">800 fatture · gestione completa</p></div><p class="font-semibold whitespace-nowrap">21,99 € / mese</p><a href="https://app.feesbee.com/register" class="btn-outline min-h-11">Prova</a></li>
   </ul>
   <p class="mt-3 text-sm text-muted">Prezzi IVA esclusa. 30 giorni gratis.</p>
 </section>

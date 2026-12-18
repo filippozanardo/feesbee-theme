@@ -20,7 +20,7 @@
         <tr><th scope="row">Prova gratuita</th><td class="bg-honey-50">30 giorni</td><td>[…]</td></tr>
         <tr><th scope="row">Fatture passive automatiche</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
         <tr><th scope="row">Previsione imposte</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
-        <tr><th scope="row">Sistema Tessera Sanitaria</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
+        <tr><th scope="row">Sistema Tessera Sanitaria</th><td class="bg-honey-50">in arrivo</td><td>[…]</td></tr>
         <tr><th scope="row">Migrazione dati fatta da noi</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
       </tbody>
     </table>

@@ -36,7 +36,7 @@
       <div class="mt-8 flex aspect-[16/10] items-center justify-center rounded-xl border border-honey-300 bg-white text-center text-muted">[Screenshot grande]</div>
     </div>
     <div class="card p-6 md:col-span-2"><h3 class="text-xl font-bold">Previsione imposte</h3><p class="mt-2 text-stone-text">Forfettario, ordinario e società di capitali.</p></div>
-    <div class="rounded-2xl bg-ink p-6 text-paper"><h3 class="text-xl font-bold">Tessera Sanitaria</h3><p class="mt-2 text-muted-dark">Invii in tempo reale o giornalieri.</p></div>
+    <div class="rounded-2xl bg-ink p-6 text-paper"><h3 class="text-xl font-bold">Tessera Sanitaria</h3><p class="mt-2 text-muted-dark">In arrivo.</p></div>
     <div class="card p-6"><h3 class="text-xl font-bold">Visure e bilanci</h3><p class="mt-2 text-stone-text">A consumo, con il wallet.</p></div>
   </div>
 </section>
@@ -65,7 +65,7 @@
   <h2 class="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">Collegato ai servizi che contano</h2>
   <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     <div class="card p-7"><div class="flex size-12 items-center justify-center rounded-xl bg-sand text-xs font-bold text-muted">[logo]</div><h3 class="mt-5 text-lg font-bold">Sistema di Interscambio</h3><p class="mt-2 text-stone-text">Invio e ricezione delle fatture elettroniche, tramite intermediario accreditato.</p></div>
-    <div class="card p-7"><div class="flex size-12 items-center justify-center rounded-xl bg-sand text-xs font-bold text-muted">[logo]</div><h3 class="mt-5 text-lg font-bold">Sistema Tessera Sanitaria</h3><p class="mt-2 text-stone-text">Invio delle spese sanitarie, in tempo reale o giornaliero.</p></div>
+    <div class="card p-7"><div class="flex size-12 items-center justify-center rounded-xl bg-sand text-xs font-bold text-muted">[logo]</div><h3 class="mt-5 text-lg font-bold">Sistema Tessera Sanitaria</h3><p class="mt-2 text-stone-text">In arrivo: invio delle spese sanitarie.</p></div>
     <div class="card p-7"><div class="flex size-12 items-center justify-center rounded-xl bg-sand text-xs font-bold text-muted">[logo]</div><h3 class="mt-5 text-lg font-bold">Camera di Commercio</h3><p class="mt-2 text-stone-text">Dati aziendali per le anagrafiche, visure e bilanci.</p></div>
     <div class="card p-7"><div class="flex size-12 items-center justify-center rounded-xl bg-sand text-xs font-bold text-muted">[logo]</div><h3 class="mt-5 text-lg font-bold">Stripe</h3><p class="mt-2 text-stone-text">Ricariche del wallet e pagamenti sicuri.</p></div>
   </div>
@@ -103,16 +103,16 @@
       </div>
       <div data-brut class="relative flex flex-col rounded-2xl bg-ink p-8 text-paper">
         <span class="pill absolute -top-3 left-8 bg-honey-500 text-on-honey">[Il più scelto]</span>
-        <h3 class="text-xl font-bold">Premium</h3><p class="mt-2 text-muted-dark">Per chi vuole controllare anche costi e ricavi.</p>
+        <h3 class="text-xl font-bold">Pro</h3><p class="mt-2 text-muted-dark">Per chi vuole controllare anche costi e ricavi.</p>
         <p class="mt-6"><span class="text-5xl font-extrabold tracking-tightest" data-price-monthly="12,99 €" data-price-yearly="136,99 €">12,99 €</span> <span class="text-muted-dark" data-period>/ mese</span></p>
         <a href="https://app.feesbee.com/register" class="btn-primary mt-6">Prova gratis</a>
         <ul class="mt-7 space-y-2.5 text-[15px]"><li class="font-semibold">260 fatture</li><li>Tutto quello che c'è in Basic</li><li>[Cosa aggiunge]</li></ul>
       </div>
       <div class="card flex flex-col p-8">
-        <h3 class="text-xl font-bold">Advanced</h3><p class="mt-2 text-stone-text">Per aziende che vogliono strumenti avanzati.</p>
+        <h3 class="text-xl font-bold">Business</h3><p class="mt-2 text-stone-text">Per aziende che vogliono strumenti avanzati.</p>
         <p class="mt-6"><span class="text-5xl font-extrabold tracking-tightest" data-price-monthly="21,99 €" data-price-yearly="223,99 €">21,99 €</span> <span class="text-muted" data-period>/ mese</span></p>
         <a href="https://app.feesbee.com/register" class="btn-dark mt-6">Prova gratis</a>
-        <ul class="mt-7 space-y-2.5 text-[15px]"><li class="font-semibold">800 fatture</li><li>Tutto quello che c'è in Premium</li><li>[Cosa aggiunge]</li></ul>
+        <ul class="mt-7 space-y-2.5 text-[15px]"><li class="font-semibold">800 fatture</li><li>Tutto quello che c’è in Pro</li><li>[Cosa aggiunge]</li></ul>
       </div>
     </div>
   </div>

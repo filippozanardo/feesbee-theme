@@ -18,7 +18,7 @@ $p = View::props([
             $f('fatture-attive', 'Fatture attive', 'Crea e invia fatture elettroniche'),
             $f('fatture-passive', 'Fatture passive', 'Ricevi le fatture dei fornitori'),
             $f('documenti', 'Documenti', 'Preventivi, proforma, DDT, ordini'),
-            $f('sistema-tessera-sanitaria', 'Sistema Tessera Sanitaria', 'Invio dei dati sanitari'),
+            $f('sistema-tessera-sanitaria', 'Sistema Tessera Sanitaria', 'In arrivo'),
             $f('personalizzazione', 'Personalizzazione', 'Il design dei tuoi documenti'),
         ]],
         ['title' => 'Anagrafiche e incassi', 'links' => [

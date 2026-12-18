@@ -25,7 +25,7 @@ $p = View::props([
     'note' => 'Prezzi IVA esclusa. Visure e bilanci si pagano a consumo con il wallet.',
 ], $args);
 $plans = Settings::get('plans', []);
-$names = ['Basic', 'Premium', 'Advanced'];
+$names = ['Basic', 'Pro', 'Business'];
 $featured = 1;
 if (is_array($plans) && $plans !== []) {
     foreach (array_slice(array_values($plans), 0, 3) as $i => $plan) {

@@ -90,8 +90,8 @@ final class Settings
 
         return [
             ['name' => 'Basic', 'invoices' => '130 fatture', 'price_month' => 4.99, 'description' => 'Per freelance e professionisti', 'highlighted' => false],
-            ['name' => 'Premium', 'invoices' => '260 fatture', 'price_month' => 12.99, 'description' => 'Anche costi e ricavi', 'highlighted' => true],
-            ['name' => 'Advanced', 'invoices' => '800 fatture', 'price_month' => 21.99, 'description' => 'Gestione completa', 'highlighted' => false],
+            ['name' => 'Pro', 'invoices' => '260 fatture', 'price_month' => 12.99, 'description' => 'Report e previsione imposte', 'highlighted' => true],
+            ['name' => 'Business', 'invoices' => '800 fatture', 'price_month' => 21.99, 'description' => 'Fino a 10 membri del team', 'highlighted' => false],
         ];
     }
 

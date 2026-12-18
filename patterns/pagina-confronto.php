@@ -29,7 +29,7 @@
         <tr><th scope="row">Prova gratuita</th><td class="bg-honey-50">30 giorni</td><td>[…]</td></tr>
         <tr><th scope="row">Fatture passive automatiche</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
         <tr><th scope="row">Previsione imposte</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
-        <tr><th scope="row">Sistema Tessera Sanitaria</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
+        <tr><th scope="row">Sistema Tessera Sanitaria</th><td class="bg-honey-50">in arrivo</td><td>[…]</td></tr>
         <tr><th scope="row">Migrazione dati fatta da noi</th><td class="bg-honey-50">✓</td><td>[…]</td></tr>
       </tbody>
     </table>
@@ -46,7 +46,7 @@
       <div class="mt-8 flex aspect-[16/10] items-center justify-center rounded-xl border border-honey-300 bg-white text-center text-muted">[Screenshot grande]</div>
     </div>
     <div class="card p-6 md:col-span-2"><h3 class="text-xl font-bold">Previsione imposte</h3><p class="mt-2 text-stone-text">Forfettario, ordinario e società di capitali.</p></div>
-    <div class="rounded-2xl bg-ink p-6 text-paper"><h3 class="text-xl font-bold">Tessera Sanitaria</h3><p class="mt-2 text-muted-dark">Invii in tempo reale o giornalieri.</p></div>
+    <div class="rounded-2xl bg-ink p-6 text-paper"><h3 class="text-xl font-bold">Tessera Sanitaria</h3><p class="mt-2 text-muted-dark">In arrivo.</p></div>
     <div class="card p-6"><h3 class="text-xl font-bold">Visure e bilanci</h3><p class="mt-2 text-stone-text">A consumo, con il wallet.</p></div>
   </div>
 </section>

@@ -118,7 +118,7 @@ final class RankMath implements Service
             '@id' => home_url('/#software'),
             'name' => 'Feesbee',
             'description' => 'Software online per la fatturazione elettronica: fatture attive e passive allo SdI, '
-                . 'Sistema Tessera Sanitaria, report e stima delle imposte.',
+                . 'incasso online, solleciti, report e stima delle imposte.',
             'url' => home_url('/'),
             'applicationCategory' => 'BusinessApplication',
             'operatingSystem' => 'Web',

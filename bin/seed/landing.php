@@ -14,21 +14,21 @@ $faqTerms += fb_faqs(['forfettari' => 'Forfettari', 'sanitari' => 'Operatori san
         ['Il forfettario deve fare la fattura elettronica?', "Sì: dal 1° gennaio 2024 l'obbligo vale per tutti i forfettari, senza soglie di ricavi. Verifica con il commercialista eventuali eccezioni (per esempio le prestazioni sanitarie verso persone fisiche)."],
         ['Che natura IVA metto in fattura da forfettario?', 'Di norma N2.2 (operazioni non soggette), con il riferimento alla legge 190/2014. Verifica con il commercialista il tuo caso.'],
         ['Devo mettere la marca da bollo?', "Sì, 2 € sulle fatture senza IVA sopra 77,47 €. Sulla fattura elettronica si indica il bollo virtuale e si paga con F24 ogni trimestre."],
-        ['Feesbee calcola le tasse del forfettario?', 'Sì: la previsione imposte stima reddito, imposta sostitutiva e contributi dai tuoi dati. È una stima, non sostituisce il commercialista.'],
-        ['Quanto costa?', 'Da 4,99 € al mese + IVA, con 30 giorni di prova gratuita.'],
+        ['Feesbee calcola le tasse del forfettario?', 'Sì, nei piani Pro e Business: la previsione imposte stima reddito, imposta sostitutiva e contributi dai tuoi dati. È una stima, non sostituisce il commercialista.'],
+        ['Quanto costa?', 'Da 4,99 € al mese + IVA (Basic), 12,99 € con report e previsione imposte (Pro). 30 giorni di prova gratuita, senza carta.'],
     ],
     'sanitari' => [
-        ['Posso inviare i dati al Sistema Tessera Sanitaria?', 'Sì, da Feesbee, in tempo reale o una volta al giorno.'],
-        ['Mi serve un secondo software per il Sistema TS?', 'No: registri la prestazione una volta e Feesbee la usa per la fattura e per l\'invio.'],
+        ['Posso già inviare i dati al Sistema Tessera Sanitaria?', "Non ancora: l'invio al Sistema TS è in arrivo. Lasciaci l'email e ti avvisiamo appena è attivo."],
+        ['Mi servirà un secondo software per il Sistema TS?', "No: l'idea è registrare la prestazione una volta e usarla per la fattura e per l'invio."],
         ['Le fatture ai pazienti vanno allo SdI?', '[Da verificare con il commercialista: per le prestazioni sanitarie a persone fisiche i dati inviati al Sistema TS non vanno anche allo SdI. Le regole sono state prorogate più volte.]'],
-        ['Ritrovo gli invii fatti?', 'Sì: ogni trasmissione resta nello storico, con data e contenuto.'],
+        ['Intanto posso usare Feesbee?', 'Sì, per le fatture elettroniche verso aziende, enti e altri professionisti: invio allo SdI, incassi e solleciti funzionano già.'],
     ],
     'migrazione' => [
         ['Quanto costa la migrazione?', '[Da confermare: gratuita / inclusa nei piani.]'],
         ['Quanto tempo serve?', '[Tempo medio: X giorni lavorativi.] Ti avvisiamo quando i dati sono pronti.'],
-        ['Da quali software importate?', 'Dipende da cosa permette di esportare il tuo gestionale. Scrivici il nome e verifichiamo.'],
+        ['Da quali software importate?', 'Da qualsiasi software che esporti le fatture in XML (anche ZIP o .p7m) e le anagrafiche in CSV o Excel: puoi farlo da solo. Per il resto scrivici il nome e verifichiamo.'],
         ['Cosa portate in Feesbee?', 'Clienti, storico fatture e catalogo prodotti. Altri dati dipendono dal gestionale di partenza.'],
-        ['Posso usare Feesbee mentre migrate i dati?', '[Da confermare: sì, puoi iniziare a fatturare subito.]'],
+        ['Posso usare Feesbee mentre migrate i dati?', 'Sì: le fatture importate entrano come archivio o come bozze, e intanto puoi fatturare.'],
     ],
 ]);
 
@@ -45,19 +45,19 @@ fb_page(['title' => 'Landing', 'slug' => 'lp', 'order' => 91, 'noindex' => true]
         'cards' => [
             ['title' => 'Prova gratis', 'text' => 'Generica, per le campagne di brand.', 'link' => fb_link('Apri', '/lp/prova-gratis/')],
             ['title' => 'Forfettari', 'text' => 'Fatture e tasse del regime forfettario.', 'link' => fb_link('Apri', '/lp/forfettari/')],
-            ['title' => 'Operatori sanitari', 'text' => 'Fatture e Sistema Tessera Sanitaria.', 'link' => fb_link('Apri', '/lp/operatori-sanitari/')],
+            ['title' => 'Operatori sanitari', 'text' => 'Lista d\'attesa per il Sistema Tessera Sanitaria.', 'link' => fb_link('Apri', '/lp/operatori-sanitari/')],
             ['title' => 'Passa a Feesbee', 'text' => 'Migrazione dal vecchio gestionale.', 'link' => fb_link('Apri', '/lp/passa-a-feesbee/')],
         ],
     ]));
 
 fb_page(['title' => 'Prova Feesbee gratis', 'slug' => 'prova-gratis', 'parent' => 'lp', 'noindex' => true, 'order' => 1, 'template' => 'landing', 'seo' => ['Prova Feesbee gratis per 30 giorni – Fatturazione elettronica', 'Fatture elettroniche allo SdI, fatture dei fornitori, report e previsione imposte. 30 giorni gratis con tutte le funzioni, da 4,99 € al mese.']],
     fb_block('hero-form', [
-        'badge' => '30 giorni gratis, tutte le funzioni',
+        'badge' => '30 giorni gratis, senza carta',
         'title' => 'La tua prima fattura elettronica, *oggi*.',
         'text' => 'Crei la fattura, Feesbee calcola IVA e totali e la invia allo SdI. Le fatture dei fornitori arrivano da sole.',
         'points' => "Funziona dal browser, niente da installare\nNon serve la firma digitale\nSe non rinnovi, i documenti restano tuoi",
         'form_title' => 'Inizia la prova gratuita',
-        'form_text' => '30 giorni, tutte le funzioni. [Senza carta: da confermare]',
+        'form_text' => '30 giorni gratis, senza carta. Fino a 30 fatture allo SdI durante la prova.',
         'button' => 'Crea il tuo account',
         'terms' => fb_link('Termini e condizioni', '/termini-e-condizioni/'),
         'privacy' => fb_link('Privacy', '/privacy-policy/'),
@@ -78,11 +78,11 @@ fb_page(['title' => 'Prova Feesbee gratis', 'slug' => 'prova-gratis', 'parent' =
         'items' => [
             ['title' => 'Fatture attive e passive', 'text' => 'Invii allo SdI e ricevi dai fornitori.'],
             ['title' => 'Preventivi e documenti', 'text' => 'Proforma, DDT e ordini con gli stessi dati.'],
-            ['title' => 'Report', 'text' => 'Costi, ricavi, clienti e fornitori.'],
-            ['title' => 'Previsione imposte', 'text' => 'Per forfettario, ordinario e società.'],
+            ['title' => 'Incassi', 'text' => 'Pagamento online, QR per il bonifico e solleciti automatici.'],
+            ['title' => 'Report e previsione imposte', 'text' => 'Nei piani Pro e Business, per forfettario, ordinario e società.'],
         ],
     ])
-    . fb_block('pricing-rows', ['title' => 'Dopo la prova, scegli il piano', 'button' => 'Prova gratis', 'note' => 'Prezzi al mese, IVA esclusa. Tutte le funzioni in ogni piano.'])
+    . fb_block('pricing-rows', ['title' => 'Dopo la prova, scegli il piano', 'button' => 'Prova gratis', 'note' => "Prezzi al mese, IVA esclusa. Fatture incluse all'anno. Report e previsione imposte da Pro."])
     . fb_guarantee()
     . fb_block('faq', ['title' => 'Domande prima di iniziare', 'category' => $faqTerms['generali'], 'limit' => 6])
     . fb_block('cta-sticky-bar', [
@@ -102,9 +102,9 @@ fb_page(['title' => 'Fatturazione elettronica per forfettari', 'slug' => 'forfet
     . fb_block('problem-solution', [
         'title' => 'Le cose che ti fanno perdere tempo, *risolte*.',
         'rows' => [
-            ['problem' => 'Non sai quanto mettere da parte per le tasse.', 'solution' => 'La previsione imposte stima imposta sostitutiva e contributi dai tuoi incassi.'],
-            ['problem' => "Ti chiedi ogni volta che natura IVA mettere e se serve il bollo.", 'solution' => '[Natura IVA e bollo impostati in base al regime: da verificare]'],
-            ['problem' => 'Le fatture dei fornitori arrivano per PEC, in XML illeggibile.', 'solution' => 'Arrivano in Feesbee da sole, con il PDF ministeriale.'],
+            ['problem' => 'Non sai quanto mettere da parte per le tasse.', 'solution' => 'La previsione imposte (piani Pro e Business) stima imposta sostitutiva e contributi dai tuoi incassi.'],
+            ['problem' => "Ti chiedi ogni volta che natura IVA mettere e se serve il bollo.", 'solution' => 'Natura IVA e bollo si impostano una volta nelle impostazioni e valgono per ogni nuova fattura. Il bollo lo calcola Feesbee.'],
+            ['problem' => 'Le fatture dei fornitori arrivano per PEC, in XML illeggibile.', 'solution' => 'Arrivano in Feesbee da sole, leggibili e con il PDF.'],
         ],
     ])
     . fb_block('calculator-forfettario', fb_calculator_fields())
@@ -121,38 +121,27 @@ fb_page(['title' => 'Fatturazione elettronica per forfettari', 'slug' => 'forfet
         'cta' => fb_link('Inizia la prova gratuita', FB_REGISTER),
     ]));
 
-fb_page(['title' => 'Fatture e Sistema TS per operatori sanitari', 'slug' => 'operatori-sanitari', 'parent' => 'lp', 'noindex' => true, 'order' => 3, 'template' => 'landing', 'seo' => ['Fatture e invio al Sistema Tessera Sanitaria – Feesbee', 'Per medici, dentisti, psicologi e fisioterapisti: registri la prestazione una volta, Feesbee fa la fattura e la invia al Sistema TS.']],
+// Il Sistema TS è in arrivo (TASK-017): la landing raccoglie i contatti, non manda alla prova.
+fb_page(['title' => 'Sistema TS per operatori sanitari: in arrivo', 'slug' => 'operatori-sanitari', 'parent' => 'lp', 'noindex' => true, 'order' => 3, 'template' => 'landing', 'seo' => ['Fatture e Sistema Tessera Sanitaria: in arrivo – Feesbee', "Per medici, dentisti, psicologi e fisioterapisti: l'invio al Sistema TS da Feesbee è in arrivo. Lascia l'email, ti avvisiamo."]],
     fb_block('hero-audience', [
-        'title' => 'Fatture e Sistema Tessera Sanitaria, in *un solo software*.',
-        'text' => "Registri la prestazione una volta. Feesbee la usa per la fattura e per l'invio al Sistema TS, in tempo reale o a fine giornata.",
-        'primary' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
-        'secondary' => fb_link('Come funziona', '#come-funziona'),
+        'title' => 'Fatture e Sistema Tessera Sanitaria, presto in *un solo software*.',
+        'text' => "Stiamo lavorando all'invio delle spese sanitarie al Sistema TS da Feesbee. Non è ancora attivo: lasciaci l'email e ti avvisiamo per primo.",
+        'primary' => fb_link('Avvisami', '#avvisami'),
+        'secondary' => fb_link('Cosa stiamo costruendo', '#come-funzionera'),
         'audience_label' => 'Per',
         'audience' => "Medici\nDentisti\nPsicologi\nFisioterapisti\nAltri operatori sanitari",
         'breadcrumb' => false,
     ])
     . fb_block('steps-vertical', [
-        'title' => 'Come funziona',
+        'title' => 'Come funzionerà',
         'items' => [
             ['title' => 'Registri la prestazione', 'text' => 'Una volta sola, per la fattura e per il Sistema TS.'],
-            ['title' => 'Scegli quando inviare', 'text' => 'In tempo reale o tutti insieme una volta al giorno.'],
+            ['title' => 'Feesbee invia i dati', 'text' => 'Senza un secondo programma. [Modalità e tempi di invio: da definire]'],
             ['title' => 'Controlli lo storico', 'text' => 'Sai cosa hai trasmesso e quando, se il paziente o il commercialista te lo chiedono.'],
         ],
     ])
-    . fb_block('before-after', [
-        'title' => 'Prima e dopo',
-        'before_label' => 'Prima',
-        'after_label' => 'Con Feesbee',
-        'before' => "Fattura in un programma\nInvio al Sistema TS in un altro\nDati scritti due volte\nUno storico per ogni software",
-        'after' => "Una registrazione\nFattura e invio dallo stesso posto\nNiente doppio inserimento\nUno storico solo",
-    ])
     . fb_block('faq', ['title' => 'Domande frequenti', 'category' => $faqTerms['sanitari'], 'limit' => 6])
-    . fb_guarantee()
-    . fb_block('cta-centered', [
-        'title' => "Prova l'invio al *Sistema TS* gratis.",
-        'text' => '30 giorni con tutte le funzioni, poi da 4,99 € al mese + IVA.',
-        'cta' => fb_link('Inizia la prova gratuita', FB_REGISTER),
-    ]));
+    . fb_sts_waitlist());
 
 fb_page(['title' => 'Passa a Feesbee', 'slug' => 'passa-a-feesbee', 'parent' => 'lp', 'noindex' => true, 'order' => 4, 'template' => 'landing', 'seo' => ['Cambia software di fatturazione: la migrazione la facciamo noi – Feesbee', 'Clienti, storico fatture e catalogo importati a mano dal nostro team. Ritrovi tutto al primo accesso.']],
     fb_block('hero-split', [

@@ -17,7 +17,7 @@ $p = View::props([
     'image' => 0,
     'cards' => [
         ['title' => 'Previsione imposte', 'text' => 'Forfettario, ordinario e società di capitali.'],
-        ['title' => 'Tessera Sanitaria', 'text' => 'Invii in tempo reale o giornalieri.'],
+        ['title' => 'Tessera Sanitaria', 'text' => 'In arrivo.'],
         ['title' => 'Visure e bilanci', 'text' => 'A consumo, con il wallet.'],
     ],
 ], $args);

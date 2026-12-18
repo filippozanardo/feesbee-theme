@@ -37,16 +37,16 @@
       </div>
       <div data-brut class="relative flex flex-col rounded-2xl bg-ink p-8 text-paper">
         <span class="pill absolute -top-3 left-8 bg-honey-500 text-on-honey">[Il più scelto]</span>
-        <h3 class="text-xl font-bold">Premium</h3><p class="mt-2 text-muted-dark">Per chi vuole controllare anche costi e ricavi.</p>
+        <h3 class="text-xl font-bold">Pro</h3><p class="mt-2 text-muted-dark">Per chi vuole controllare anche costi e ricavi.</p>
         <p class="mt-6"><span class="text-5xl font-extrabold tracking-tightest" data-price-monthly="12,99 €" data-price-yearly="136,99 €">12,99 €</span> <span class="text-muted-dark" data-period>/ mese</span></p>
         <a href="https://app.feesbee.com/register" class="btn-primary mt-6">Prova gratis</a>
         <ul class="mt-7 space-y-2.5 text-[15px]"><li class="font-semibold">260 fatture</li><li>Tutto quello che c'è in Basic</li><li>[Cosa aggiunge]</li></ul>
       </div>
       <div class="card flex flex-col p-8">
-        <h3 class="text-xl font-bold">Advanced</h3><p class="mt-2 text-stone-text">Per aziende che vogliono strumenti avanzati.</p>
+        <h3 class="text-xl font-bold">Business</h3><p class="mt-2 text-stone-text">Per aziende che vogliono strumenti avanzati.</p>
         <p class="mt-6"><span class="text-5xl font-extrabold tracking-tightest" data-price-monthly="21,99 €" data-price-yearly="223,99 €">21,99 €</span> <span class="text-muted" data-period>/ mese</span></p>
         <a href="https://app.feesbee.com/register" class="btn-dark mt-6">Prova gratis</a>
-        <ul class="mt-7 space-y-2.5 text-[15px]"><li class="font-semibold">800 fatture</li><li>Tutto quello che c'è in Premium</li><li>[Cosa aggiunge]</li></ul>
+        <ul class="mt-7 space-y-2.5 text-[15px]"><li class="font-semibold">800 fatture</li><li>Tutto quello che c’è in Pro</li><li>[Cosa aggiunge]</li></ul>
       </div>
     </div>
   </div>
@@ -74,7 +74,7 @@
   <h2 class="text-3xl font-bold md:text-4xl">Confronta i piani</h2>
   <div class="mt-8 overflow-x-auto rounded-2xl border border-line bg-white">
     <table class="w-full min-w-[560px] text-left">
-      <thead><tr class="border-b border-line"><th scope="col" class="p-4 font-semibold">Cosa include</th><th scope="col" class="p-4 text-center font-bold">Basic</th><th scope="col" class="border-b-4 border-honey-500 bg-honey-50 p-4 text-center font-bold">Premium</th><th scope="col" class="p-4 text-center font-bold">Advanced</th></tr></thead>
+      <thead><tr class="border-b border-line"><th scope="col" class="p-4 font-semibold">Cosa include</th><th scope="col" class="p-4 text-center font-bold">Basic</th><th scope="col" class="border-b-4 border-honey-500 bg-honey-50 p-4 text-center font-bold">Pro</th><th scope="col" class="p-4 text-center font-bold">Business</th></tr></thead>
       <tbody class="[&_td]:p-4 [&_td]:text-center [&_th]:p-4 [&_th]:font-medium [&_tr]:border-b [&_tr]:border-sand-2">
         <tr><th scope="row">Fatture incluse</th><td class="font-semibold">130</td><td class="bg-honey-50 font-semibold">260</td><td class="font-semibold">800</td></tr>
         <tr><th scope="row">Preventivi, ordini, proforma, DDT</th><td>✓</td><td class="bg-honey-50">✓</td><td>✓</td></tr>

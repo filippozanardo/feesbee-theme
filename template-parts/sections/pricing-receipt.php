@@ -29,8 +29,8 @@ $plans = Settings::get('plans', []);
 if (!is_array($plans) || $plans === []) {
     $plans = [
         ['name' => 'Basic', 'invoices' => '130 fatture', 'price_month' => 4.99],
-        ['name' => 'Premium', 'invoices' => '260 fatture', 'price_month' => 12.99],
-        ['name' => 'Advanced', 'invoices' => '800 fatture', 'price_month' => 21.99],
+        ['name' => 'Pro', 'invoices' => '260 fatture', 'price_month' => 12.99],
+        ['name' => 'Business', 'invoices' => '800 fatture', 'price_month' => 21.99],
     ];
 }
 ?>

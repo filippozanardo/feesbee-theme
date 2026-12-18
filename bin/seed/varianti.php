@@ -45,8 +45,8 @@ $variant(['title' => 'Home · video e percorso', 'slug' => 'home-video', 'order'
         'tabs' => [
             ['tab' => 'Fatture', 'title' => 'Crei, controlli, invii.', 'text' => 'Fatture attive allo SdI e fatture dei fornitori che arrivano da sole. Le bozze restano salvate finché non sei pronto.'],
             ['tab' => 'Documenti', 'title' => 'Prima della fattura.', 'text' => 'Preventivi, proforma, DDT e ordini con gli stessi dati di clienti e prodotti.'],
-            ['tab' => 'Numeri', 'title' => 'Come sta andando.', 'text' => 'Dashboard, costi e ricavi, report clienti e fornitori: tutto calcolato dalle tue fatture.'],
-            ['tab' => 'Tasse', 'title' => "Prima dell'F24.", 'text' => 'Stima di reddito, imposte e contributi per forfettario, ordinario e società di capitali.'],
+            ['tab' => 'Incassi', 'title' => 'Pagata, anche online.', 'text' => 'Link di pagamento con Stripe, QR per il bonifico e solleciti automatici a chi è in ritardo.'],
+            ['tab' => 'Numeri', 'title' => 'Come sta andando.', 'text' => 'Dashboard, report e previsione imposte (piani Pro e Business): tutto calcolato dalle tue fatture.'],
         ],
     ])
     . fb_block('use-cases', [
@@ -55,14 +55,14 @@ $variant(['title' => 'Home · video e percorso', 'slug' => 'home-video', 'order'
         'cards' => [
             ['title' => 'Professionisti e forfettari', 'text' => 'Fatture, incassi e stima delle tasse del forfettario.', 'link' => fb_link('Scopri', '/per-chi-e/professionisti-e-forfettari/')],
             ['title' => 'PMI e startup', 'text' => 'Tutto il ciclo commerciale, dal preventivo al margine.', 'link' => fb_link('Scopri', '/per-chi-e/pmi-e-startup/')],
-            ['title' => 'Operatori sanitari', 'text' => 'Fatture ai pazienti e Sistema Tessera Sanitaria.', 'link' => fb_link('Scopri', '/per-chi-e/operatori-sanitari/')],
+            ['title' => 'Studi commercialisti', 'text' => 'Area Studio gratuita, su invito del cliente.', 'link' => fb_link('Scopri', '/per-chi-e/commercialisti/')],
         ],
     ])
-    . fb_block('pricing-rows', ['title' => 'Tre piani. Cambia solo *quante fatture* fai.', 'button' => 'Prova gratis', 'note' => 'Prezzi al mese, IVA esclusa. 30 giorni gratis, senza vincoli.'])
+    . fb_block('pricing-rows', ['title' => 'Tre piani, *prezzi chiari*.', 'button' => 'Prova gratis', 'note' => "Prezzi al mese, IVA esclusa. Fatture incluse all'anno. 30 giorni gratis, senza carta."])
     . fb_block('faq', ['title' => 'Domande prima di iniziare', 'category' => $faqTerms['generali'], 'limit' => 6])
     . fb_block('cta-centered', [
         'title' => 'La tua prossima fattura, *fatta bene*.',
-        'text' => 'Prova Feesbee gratis per 30 giorni, con tutte le funzioni attive.',
+        'text' => 'Prova Feesbee gratis per 30 giorni, senza carta.',
         'cta' => fb_link('Inizia la prova gratuita', FB_REGISTER),
     ]),
     'Hero con video, percorso della fattura, tab, piani in righe, FAQ.');
@@ -82,32 +82,32 @@ $variant(['title' => 'Home · scura e distintiva', 'slug' => 'home-scura', 'orde
         'title' => 'Prima e dopo Feesbee',
         'rows' => [
             ['problem' => "Ricopi i dati del cliente dalla visura, e una cifra sbagliata ti costa uno scarto.", 'solution' => "Scrivi la partita IVA: l'anagrafica arriva dalla Camera di Commercio."],
-            ['problem' => 'Le fatture dei fornitori sono sparse tra PEC, email e cartelle.', 'solution' => 'Arrivano in Feesbee da sole, leggibili e con il PDF ministeriale.'],
-            ['problem' => 'Scopri quante tasse devi pagare quando arriva l\'F24.', 'solution' => 'La previsione imposte te lo dice durante l\'anno, dai tuoi dati.'],
+            ['problem' => 'Le fatture dei fornitori sono sparse tra PEC, email e cartelle.', 'solution' => 'Arrivano in Feesbee da sole, leggibili e con il PDF.'],
+            ['problem' => 'Scopri quante tasse devi pagare quando arriva l\'F24.', 'solution' => 'La previsione imposte (piani Pro e Business) te lo dice durante l\'anno, dai tuoi dati.'],
         ],
     ])
     . fb_block('features-checklist-dark', [
         'left_title' => 'Cosa fa Feesbee',
-        'left' => "Fatture attive e passive allo SdI\nPreventivi, proforma, DDT e ordini\nClienti dalla partita IVA\nReport su costi, ricavi, clienti e fornitori\nPrevisione imposte per il tuo regime\nInvio al Sistema Tessera Sanitaria",
+        'left' => "Fatture attive e passive allo SdI\nPreventivi, proforma, DDT e ordini\nClienti dalla partita IVA\nIncasso online e solleciti automatici\nNote di credito e fatture ricorrenti\nAccesso gratuito del commercialista",
         'right_title' => 'Cosa non ti chiede',
-        'right' => "Nessuna installazione\nNessuna firma digitale\nNessun vincolo dopo la prova\nNessun trasloco dei dati: lo facciamo noi",
+        'right' => "Nessuna installazione\nNessuna firma digitale\nNessun vincolo dopo la prova\nNessuna carta per provarlo",
     ])
     . fb_block('pricing-receipt', [
         'title' => 'Il conto, *tutto qui*.',
-        'text' => 'Tre piani: cambia solo quante fatture fai. 30 giorni gratis, nessun vincolo, e se non rinnovi i tuoi documenti restano tuoi.',
+        'text' => 'Tre piani, prezzi chiari. 30 giorni gratis, nessun vincolo, e se non rinnovi i tuoi documenti restano tuoi.',
         'cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'header' => 'FEESBEE · LISTINO',
         'subheader' => 'al mese, IVA esclusa',
         'extras' => [
             ['label' => 'Prova gratuita', 'value' => '30 gg'],
             ['label' => 'Firma digitale', 'value' => 'non serve'],
-            ['label' => 'Migrazione dati', 'value' => 'la facciamo noi'],
+            ['label' => 'Migrazione dati', 'value' => 'fai da te o noi'],
         ],
         'footer' => 'grazie e buon lavoro',
     ])
     . fb_block('cta-stamp', [
         'stamp' => 'Pronta da inviare',
-        'text' => 'La tua prossima fattura. Prova Feesbee 30 giorni, con tutte le funzioni.',
+        'text' => 'La tua prossima fattura. Prova Feesbee 30 giorni, senza carta.',
         'cta' => fb_link('Inizia ora', FB_REGISTER),
     ])
     . fb_block('cta-newsletter-dark', [
@@ -126,24 +126,24 @@ $variant(['title' => 'Prezzi · scontrino e stima', 'slug' => 'prezzi-scontrino'
         'eyebrow' => 'Prezzi',
         'title' => 'Un prezzo *onesto* per ogni attività.',
         'text' => 'Tutti i piani includono invio allo SdI e fatture passive. Provi 30 giorni gratis, poi scegli.',
-        'points' => "Nessun vincolo\nTutte le funzioni in ogni piano\nDocumenti tuoi anche se non rinnovi",
+        'points' => "Nessun vincolo\nNessuna carta per la prova\nDocumenti tuoi anche se non rinnovi",
     ])
     . fb_block('pricing-receipt', [
         'title' => 'Il conto, *tutto qui*.',
-        'text' => 'Cambia solo quante fatture fai. Il resto è uguale per tutti.',
+        'text' => 'Fatture, documenti e incassi in ogni piano. Report e previsione imposte da Pro.',
         'cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'header' => 'FEESBEE · LISTINO',
         'subheader' => 'al mese, IVA esclusa',
         'extras' => [
             ['label' => 'Prova gratuita', 'value' => '30 gg'],
             ['label' => 'Visure e bilanci', 'value' => 'a consumo'],
-            ['label' => 'Migrazione dati', 'value' => 'la facciamo noi'],
+            ['label' => 'Migrazione dati', 'value' => 'fai da te o noi'],
         ],
         'footer' => 'grazie e buon lavoro',
     ])
     . fb_block('pricing-estimator', [
         'title' => 'Quale piano fa per te?',
-        'label' => "Quante fatture emetti all'anno? [Limite annuale o mensile: da confermare]",
+        'label' => "Quante fatture emetti all'anno?",
         'start' => 100,
         'over_text' => 'Oltre %s fatture?',
         'over_link' => fb_link('Scrivici', '/contatti/'),
@@ -152,15 +152,15 @@ $variant(['title' => 'Prezzi · scontrino e stima', 'slug' => 'prezzi-scontrino'
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
     . fb_block('cta-stamp', [
         'stamp' => 'Prova gratuita',
-        'text' => '30 giorni con tutte le funzioni. Scegli il piano dopo.',
+        'text' => '30 giorni gratis, senza carta. Scegli il piano dopo.',
         'cta' => fb_link('Inizia ora', FB_REGISTER),
     ]),
     'Hero prezzi, listino a scontrino, stima del piano, garanzia, FAQ, timbro.');
 
 $variant(['title' => 'Prezzi · tabella e confronto', 'slug' => 'prezzi-tabella', 'order' => 4],
     fb_block('hero-minimal', [
-        'title' => 'Tre piani. Cambia solo *quante fatture* fai.',
-        'subtitle' => 'Basic da 4,99 €, Premium da 12,99 €, Advanced da 21,99 € al mese + IVA. Tutti con 30 giorni gratis e senza vincoli.',
+        'title' => 'Tre piani, *prezzi chiari*.',
+        'subtitle' => 'Basic da 4,99 €, Pro da 12,99 €, Business da 21,99 € al mese + IVA. Tutti con 30 giorni gratis, senza carta e senza vincoli.',
         'breadcrumb' => false,
     ])
     . fb_block('pricing-table', [
@@ -218,9 +218,9 @@ $variant(['title' => 'Funzionalità · tab e bento', 'slug' => 'funzionalita-tab
         'big_text' => 'Fatture attive e passive, preventivi, proforma, DDT e ordini, tutti nello stesso posto e collegati allo SdI.',
         'cards' => [
             ['title' => 'Previsione imposte', 'text' => 'Forfettario, ordinario e società di capitali.'],
-            ['title' => 'Tessera Sanitaria', 'text' => 'Invii in tempo reale o giornalieri.'],
+            ['title' => 'Incasso online', 'text' => 'Paga ora con Stripe e QR per il bonifico.'],
             ['title' => 'Visure e bilanci', 'text' => 'A consumo, con il wallet.'],
-            ['title' => 'Report', 'text' => 'Costi, ricavi, clienti e fornitori.'],
+            ['title' => 'Report', 'text' => 'Costi, ricavi, clienti e fornitori, da Pro.'],
         ],
     ])
     . fb_block('features-tabs-vertical', [
@@ -247,9 +247,9 @@ $variant(['title' => 'Funzionalità · tab e bento', 'slug' => 'funzionalita-tab
     . fb_block('related-features', [
         'title' => 'Da vedere anche',
         'cards' => [
-            ['title' => 'Sistema Tessera Sanitaria', 'text' => 'Per gli operatori sanitari.', 'link' => fb_link('Scopri', '/funzionalita/sistema-tessera-sanitaria/')],
+            ['title' => 'Solleciti di pagamento', 'text' => 'Promemoria automatici a chi non paga.', 'link' => fb_link('Scopri', '/funzionalita/solleciti-di-pagamento/')],
             ['title' => 'Personalizzazione', 'text' => 'Logo e colori sui documenti.', 'link' => fb_link('Scopri', '/funzionalita/personalizzazione/')],
-            ['title' => 'Migrazione dati', 'text' => 'Il trasloco lo facciamo noi.', 'link' => fb_link('Scopri', '/migrazione-dati/')],
+            ['title' => 'Migrazione dati', 'text' => 'Importi da solo o lo facciamo noi.', 'link' => fb_link('Scopri', '/migrazione-dati/')],
         ],
     ])
     . fb_cta(),

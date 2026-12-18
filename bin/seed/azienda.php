@@ -24,9 +24,11 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
             ['title' => 'Server', 'text' => '[Dove sono ospitati i dati: provider e paese]'],
             ['title' => 'Backup', 'text' => '[Frequenza e durata dei backup]'],
             ['title' => 'Connessione cifrata', 'text' => "[HTTPS/TLS su tutto il sito e l'app: da confermare]"],
+            ['title' => 'Verifica in due passaggi', 'text' => "Facoltativa per ogni utente, con app di autenticazione o codice via email, e codici di recupero."],
+            ['title' => 'Ruoli e permessi', 'text' => "Ogni persona del team ha un ruolo: solo titolare e amministratori inviano allo SdI. Il commercialista vede in sola lettura."],
             ['title' => 'Accessi', 'text' => '[Chi del team può accedere ai dati e quando]'],
             ['title' => 'GDPR', 'text' => '[Ruolo di Bee Bee s.r.l., DPA disponibile su richiesta]'],
-            ['title' => 'Pagamenti', 'text' => 'Le ricariche del wallet passano da Stripe: i dati della carta non li gestiamo noi.'],
+            ['title' => 'Pagamenti', 'text' => 'Abbonamento, ricariche e incassi online passano da Stripe: i dati della carta non li gestiamo noi.'],
         ],
     ])
     . fb_trust()
@@ -34,8 +36,8 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
         'title' => 'I tuoi documenti restano tuoi',
         'items' => [
             ['title' => 'Se non rinnovi', 'text' => 'Non puoi più usare i servizi, ma i documenti che hai caricato restano tuoi.'],
-            ['title' => 'Esportazione', 'text' => '[Come scaricare tutti i propri dati: da confermare]'],
-            ['title' => 'Cancellazione', 'text' => "[Come chiedere la cancellazione dell'account e dei dati: da confermare]"],
+            ['title' => 'Esportazione', 'text' => "Dal profilo chiedi l'esportazione dei tuoi dati. [Formato e tempi: da confermare]"],
+            ['title' => 'Chiusura', 'text' => "Il titolare può chiudere l'azienda: l'abbonamento si ferma e i dati restano per un periodo di attesa prima della rimozione. [Durate: da confermare con la privacy policy]"],
         ],
     ])
     . fb_block('cta-contact', [
@@ -46,26 +48,26 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
         'cta' => fb_link('Leggi la privacy policy', '/privacy-policy/'),
     ]));
 
-fb_page(['title' => 'Integrazioni', 'slug' => 'integrazioni', 'order' => 14, 'seo' => ['Integrazioni: SdI, Sistema Tessera Sanitaria, Camera di Commercio, Stripe – Feesbee', 'Feesbee è collegato ai servizi che servono per fatturare: Sistema di Interscambio, Sistema Tessera Sanitaria, Camera di Commercio e Stripe.']],
+fb_page(['title' => 'Integrazioni', 'slug' => 'integrazioni', 'order' => 14, 'seo' => ['Integrazioni: SdI, Camera di Commercio, Stripe – Feesbee', 'Feesbee è collegato ai servizi che servono per fatturare e incassare: Sistema di Interscambio, Camera di Commercio e Stripe. Sistema Tessera Sanitaria in arrivo.']],
     fb_block('hero-minimal', [
         'title' => 'Collegato ai servizi che *contano*.',
-        'subtitle' => 'Le integrazioni che ti evitano di aprire altri siti: dallo SdI al Sistema Tessera Sanitaria.',
+        'subtitle' => 'Le integrazioni che ti evitano di aprire altri siti: dallo SdI alla Camera di Commercio, fino agli incassi con Stripe.',
         'breadcrumb' => true,
     ])
     . fb_block('integrations', [
         'eyebrow' => 'Integrazioni',
         'title' => 'Cosa è già collegato',
         'items' => [
-            ['title' => 'Sistema di Interscambio', 'text' => 'Invio e ricezione delle fatture elettroniche. [Tramite intermediario accreditato: da verificare]'],
-            ['title' => 'Sistema Tessera Sanitaria', 'text' => 'Invio delle spese sanitarie, in tempo reale o una volta al giorno.'],
-            ['title' => 'Camera di Commercio', 'text' => 'Dati aziendali per le anagrafiche, visure e bilanci.'],
-            ['title' => 'Stripe', 'text' => 'Ricariche del wallet per i servizi a consumo.'],
+            ['title' => 'Sistema di Interscambio', 'text' => 'Invio e ricezione delle fatture elettroniche, tramite un intermediario accreditato.'],
+            ['title' => 'Camera di Commercio', 'text' => 'Dati aziendali per le anagrafiche, visure, bilanci e affidabilità dei clienti.'],
+            ['title' => 'Stripe', 'text' => 'Incasso online delle tue fatture, abbonamento e ricariche del wallet.'],
+            ['title' => 'Sistema Tessera Sanitaria', 'text' => 'In arrivo: invio delle spese sanitarie.'],
         ],
     ])
     . fb_block('features-alternating', [
         'rows' => [
             ['eyebrow' => 'Camera di Commercio', 'title' => 'Scrivi la partita IVA, il resto arriva da solo.', 'text' => 'Ragione sociale, codice fiscale e sede arrivano dai dati camerali: crei un cliente in pochi secondi.', 'link' => fb_link('Scopri i clienti', '/funzionalita/clienti/')],
-            ['eyebrow' => 'Sistema TS', 'title' => 'Le spese sanitarie dallo stesso posto in cui fatturi.', 'text' => 'Registri la prestazione una volta, Feesbee la usa per la fattura e per l\'invio.', 'link' => fb_link('Scopri il Sistema TS', '/funzionalita/sistema-tessera-sanitaria/')],
+            ['eyebrow' => 'Stripe', 'title' => 'Il cliente paga, la fattura risulta incassata.', 'text' => 'Colleghi il tuo account Stripe: ogni fattura ha il suo «Paga ora», nel link e nel QR del PDF.', 'link' => fb_link("Scopri l'incasso online", '/funzionalita/incasso-online/')],
         ],
     ])
     . fb_block('cta-inline', [
@@ -128,7 +130,7 @@ fb_page(['title' => 'Recensioni', 'slug' => 'opinioni', 'order' => 16, 'noindex'
 fb_page(['title' => 'Richiedi una demo', 'slug' => 'richiedi-demo', 'order' => 18, 'seo' => ['Richiedi una demo di Feesbee', 'Una videochiamata con una persona del team: ti mostriamo Feesbee sul tuo caso, senza impegno.']],
     fb_block('hero-minimal', [
         'title' => 'Vedi Feesbee *sul tuo caso*.',
-        'subtitle' => 'Preferisci provare da solo? La prova gratuita dura 30 giorni, con tutte le funzioni.',
+        'subtitle' => 'Preferisci provare da solo? La prova gratuita dura 30 giorni, senza carta.',
         'breadcrumb' => true,
     ])
     . fb_block('form-demo', fb_demo_form())

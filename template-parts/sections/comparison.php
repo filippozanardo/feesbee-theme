@@ -19,7 +19,7 @@ $p = View::props([
         ['feature' => 'Prova gratuita', 'feesbee' => '30 giorni', 'other' => '[…]'],
         ['feature' => 'Fatture passive automatiche', 'feesbee' => '✓', 'other' => '[…]'],
         ['feature' => 'Previsione imposte', 'feesbee' => '✓', 'other' => '[…]'],
-        ['feature' => 'Sistema Tessera Sanitaria', 'feesbee' => '✓', 'other' => '[…]'],
+        ['feature' => 'Sistema Tessera Sanitaria', 'feesbee' => 'in arrivo', 'other' => '[…]'],
         ['feature' => 'Migrazione dati fatta da noi', 'feesbee' => '✓', 'other' => '[…]'],
     ],
 ], $args);

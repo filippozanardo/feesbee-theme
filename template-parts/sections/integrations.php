@@ -15,7 +15,7 @@ $p = View::props([
     'title' => 'Collegato ai servizi che contano',
     'items' => [
         ['logo' => 0, 'title' => 'Sistema di Interscambio', 'text' => 'Invio e ricezione delle fatture elettroniche, tramite intermediario accreditato.'],
-        ['logo' => 0, 'title' => 'Sistema Tessera Sanitaria', 'text' => 'Invio delle spese sanitarie, in tempo reale o giornaliero.'],
+        ['logo' => 0, 'title' => 'Sistema Tessera Sanitaria', 'text' => 'In arrivo: invio delle spese sanitarie.'],
         ['logo' => 0, 'title' => 'Camera di Commercio', 'text' => 'Dati aziendali per le anagrafiche, visure e bilanci.'],
         ['logo' => 0, 'title' => 'Stripe', 'text' => 'Ricariche del wallet e pagamenti sicuri.'],
     ],

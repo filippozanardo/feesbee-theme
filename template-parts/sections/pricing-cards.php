@@ -25,8 +25,8 @@ $plans = Settings::get('plans', []);
 if (!is_array($plans) || $plans === []) {
     $plans = [
         ['name' => 'Basic', 'description' => 'Per chi inizia o emette poche fatture al mese.', 'price_month' => 4.99, 'price_year' => 53.99, 'invoices' => '130 fatture', 'features' => '', 'highlighted' => false, 'cta' => null],
-        ['name' => 'Premium', 'description' => 'Per professionisti e piccole attività con un flusso costante di clienti.', 'price_month' => 12.99, 'price_year' => 136.99, 'invoices' => '260 fatture', 'features' => '', 'highlighted' => true, 'cta' => null],
-        ['name' => 'Advanced', 'description' => 'Per aziende con tante fatture e più persone al lavoro.', 'price_month' => 21.99, 'price_year' => 223.99, 'invoices' => '800 fatture', 'features' => '', 'highlighted' => false, 'cta' => null],
+        ['name' => 'Pro', 'description' => 'Per professionisti e piccole attività con un flusso costante di clienti.', 'price_month' => 12.99, 'price_year' => 136.99, 'invoices' => '260 fatture', 'features' => '', 'highlighted' => true, 'cta' => null],
+        ['name' => 'Business', 'description' => 'Per aziende con tante fatture e più persone al lavoro.', 'price_month' => 21.99, 'price_year' => 223.99, 'invoices' => '800 fatture', 'features' => '', 'highlighted' => false, 'cta' => null],
     ];
 }
 $euro = static fn (mixed $value): string => number_format_i18n((float) $value, 2) . ' €';

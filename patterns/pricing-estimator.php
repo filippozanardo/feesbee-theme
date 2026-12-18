@@ -19,7 +19,7 @@
       <p class="text-right"><span class="text-4xl font-extrabold tracking-tightest" data-plan-price>4,99 €</span><span class="block text-sm text-muted">al mese + IVA</span></p>
     </div>
     <!-- Piani letti da JS: modifica qui -->
-    <script type="application/json" data-plan-table>[{"name":"Basic","max":130,"price":"4,99 €"},{"name":"Premium","max":260,"price":"12,99 €"},{"name":"Advanced","max":800,"price":"21,99 €"}]</script>
+    <script type="application/json" data-plan-table>[{"name":"Basic","max":130,"price":"4,99 €"},{"name":"Pro","max":260,"price":"12,99 €"},{"name":"Business","max":800,"price":"21,99 €"}]</script>
     <p class="mt-4 text-sm text-muted" data-plan-over hidden>Oltre 800 fatture? <a href="/contatti/" class="font-semibold text-ink underline">Scrivici</a> per un piano su misura.</p>
   </div>
 </section>

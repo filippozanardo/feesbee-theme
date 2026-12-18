@@ -177,10 +177,11 @@ function fb_page(array $page, string $content): int
 update_field('footer_claim', 'Fatture elettroniche per forfettari, professionisti e PMI. Fatte bene, al primo invio.', 'option');
 update_field('company_line', '© ' . wp_date('Y') . ' Feesbee è un prodotto di Bee Bee s.r.l. · P. IVA 11800570969', 'option');
 update_field('cta_label', 'Prova gratis', 'option');
+// Piani come nel catalogo dell'app (config/feesbee-plans.php): Basic, Pro, Business. Prezzi: [da confermare, TASK-094].
 update_field('plans', [
-    ['name' => 'Basic', 'description' => 'Per chi inizia o emette poche fatture al mese.', 'invoices' => "130 fatture [l'anno?]", 'price_month' => 4.99, 'price_year' => 53.99, 'features' => '', 'highlighted' => 0, 'cta' => fb_link('Prova Basic gratis', FB_REGISTER)],
-    ['name' => 'Premium', 'description' => 'Per professionisti e piccole attività con un flusso costante di clienti.', 'invoices' => "260 fatture [l'anno?]", 'price_month' => 12.99, 'price_year' => 136.99, 'features' => '', 'highlighted' => 1, 'cta' => fb_link('Prova Premium gratis', FB_REGISTER)],
-    ['name' => 'Advanced', 'description' => 'Per aziende con tante fatture e più persone al lavoro.', 'invoices' => "800 fatture [l'anno?]", 'price_month' => 21.99, 'price_year' => 223.99, 'features' => '', 'highlighted' => 0, 'cta' => fb_link('Prova Advanced gratis', FB_REGISTER)],
+    ['name' => 'Basic', 'description' => 'Per iniziare: fatture, documenti, scadenze e pagamenti.', 'invoices' => "130 fatture elettroniche l'anno", 'price_month' => 4.99, 'price_year' => 53.99, 'features' => "Fatture attive e passive\nPreventivi, proforma, ordini e DDT\nScadenze, solleciti e incasso online\nAccesso del commercialista\n1 membro del team", 'highlighted' => 0, 'cta' => fb_link('Prova Basic gratis', FB_REGISTER)],
+    ['name' => 'Pro', 'description' => 'Più controllo: report e previsione imposte.', 'invoices' => "260 fatture elettroniche l'anno", 'price_month' => 12.99, 'price_year' => 136.99, 'features' => "Tutto quello che c'è in Basic\nReport su costi, ricavi, clienti e fornitori\nPrevisione imposte\nFino a 5 membri del team", 'highlighted' => 1, 'cta' => fb_link('Prova Pro gratis', FB_REGISTER)],
+    ['name' => 'Business', 'description' => 'Per attività strutturate, con più persone al lavoro.', 'invoices' => "800 fatture elettroniche l'anno", 'price_month' => 21.99, 'price_year' => 223.99, 'features' => "Tutto quello che c'è in Pro\nFino a 10 membri del team\n[Riconciliazione bancaria e API: in arrivo]", 'highlighted' => 0, 'cta' => fb_link('Prova Business gratis', FB_REGISTER)],
 ], 'option');
 WP_CLI::log('Opzioni: footer, piani e prezzi');
 
@@ -223,6 +224,13 @@ function fb_faqs(array $names, array $faqs): array
                 'menu_order' => $order,
             ]));
             wp_set_object_terms((int) $id, [$terms[$slug]], 'faq_categoria');
+        }
+        // Domande non più nell'elenco (testo cambiato o rimosso): nel cestino, recuperabili.
+        $keep = array_column($items, 0);
+        foreach (get_posts(['post_type' => 'faq', 'post_status' => 'publish', 'numberposts' => -1, 'tax_query' => [['taxonomy' => 'faq_categoria', 'terms' => $terms[$slug]]]]) as $stale) {
+            if (!in_array($stale->post_title, $keep, true)) {
+                wp_trash_post($stale->ID);
+            }
         }
     }
     WP_CLI::log('FAQ: ' . array_sum(array_map('count', $faqs)) . ' domande in ' . count($faqs) . ' categorie');
@@ -299,31 +307,37 @@ function fb_prose(string $text): string
 
 $faqs = [
     'generali' => [
-        ['Quanto dura la prova gratuita?', '30 giorni, con tutte le funzioni attive.'],
-        ['Serve la carta di credito per la prova?', '[Da confermare: no.]'],
+        ['Quanto dura la prova gratuita?', '30 giorni gratis, senza carta. Durante la prova puoi inviare fino a 30 fatture allo SdI; report e previsione imposte si attivano con i piani Pro e Business.'],
+        ['Serve la carta di credito per la prova?', 'No. La prova parte quando registri la tua azienda; la carta serve solo quando scegli un piano.'],
         ['Devo installare qualcosa?', 'No, Feesbee funziona dal browser su computer, tablet e smartphone.'],
         ['Serve la firma digitale?', 'No, basta registrarsi.'],
         ['Dopo la prova sono vincolato?', 'No. Se non rinnovi non puoi più usare i servizi, ma i tuoi documenti restano tuoi.'],
-        ['Come passo a Feesbee da un altro software?', 'Registrati e richiedi la migrazione: importiamo noi clienti, fatture e catalogo.'],
+        ['Come passo a Feesbee da un altro software?', 'Importi da solo le fatture XML (anche in ZIP o firmate .p7m) e clienti e prodotti da CSV o Excel. Se preferisci, il trasloco lo facciamo noi.'],
+        ['Il mio commercialista può vedere le fatture?', "Sì, gratis e su ogni piano: lo inviti da Impostazioni › Commercialista e lui vede fatture e documenti nella sua area Studio."],
         ["Chi c'è dietro Feesbee?", 'Bee Bee s.r.l., fondata da un commercialista e da uno sviluppatore.'],
     ],
     'fatturazione' => [
         ['Feesbee invia le fatture allo SdI?', 'Sì, le trasmetti direttamente dalla piattaforma e ne segui lo stato.'],
-        ['Ricevo anche le fatture dei fornitori?', 'Sì, arrivano in Feesbee in automatico e puoi scaricarne il PDF ministeriale.'],
-        ['Va bene per il regime forfettario?', 'Sì. La previsione imposte supporta forfettario, ordinario e società di capitali.'],
-        ['Posso creare preventivi e DDT?', 'Sì: preventivi, proforma, DDT e ordini.'],
-        ['Posso inviare i dati al Sistema Tessera Sanitaria?', 'Sì, in tempo reale o una volta al giorno.'],
-        ['Le fatture sono conservate a norma?', '[Da confermare: conservazione sostitutiva inclusa? Per quanti anni?]'],
-        ['Posso mettere il mio logo sulle fatture?', 'Sì, con logo, colore e template a scelta.'],
+        ['Ricevo anche le fatture dei fornitori?', 'Sì, arrivano in Feesbee in automatico, con XML, PDF e allegati. Il fornitore viene creato dai dati della fattura.'],
+        ['Va bene per il regime forfettario?', 'Sì: natura IVA e bollo si impostano una volta e valgono per le nuove fatture. La previsione imposte (piani Pro e Business) supporta forfettario, ordinario e società di capitali.'],
+        ['Posso creare preventivi e DDT?', 'Sì: preventivi, proforma, ordini e DDT, in tutti i piani. Il preventivo si manda con un link, il cliente lo accetta online e tu lo converti in fattura.'],
+        ['Posso fare note di credito?', 'Sì: da una fattura accettata dallo SdI crei la nota di credito in un clic, totale o parziale.'],
+        ['Posso far pagare le fatture online?', 'Sì, con il tuo account Stripe: il cliente paga dal link della fattura o dal QR nel PDF, e il pagamento si registra da solo. Nel PDF puoi mettere anche il QR per il bonifico.'],
+        ['Feesbee manda i solleciti di pagamento?', 'Sì, a mano o in automatico a 7, 15 e 30 giorni dalla scadenza. Si fermano da soli quando la fattura è pagata.'],
+        ['Posso inviare i dati al Sistema Tessera Sanitaria?', "Non ancora: l'invio al Sistema TS è in arrivo. [Data da definire]"],
+        ['Le fatture sono conservate a norma?', "[Da confermare: la conservazione a norma passa dall'intermediario SdI. Durata e condizioni da confermare prima di pubblicare.]"],
+        ['Posso mettere il mio logo sulle fatture?', 'Sì: logo, colore e tre modelli tra cui scegliere.'],
     ],
     'prezzi' => [
-        ['Quanto dura la prova gratuita?', '30 giorni, con tutte le funzioni attive.'],
+        ['Quanto dura la prova gratuita?', '30 giorni gratis, senza carta. Durante la prova puoi inviare fino a 30 fatture allo SdI; report e previsione imposte si attivano con i piani Pro e Business.'],
+        ["Le fatture del piano sono all'anno o al mese?", "All'anno, e contano gli invii allo SdI (le autofatture no). Con l'abbonamento mensile ogni mese ricevi un dodicesimo della quota; con l'annuale la ricevi tutta subito."],
+        ['Cosa succede se supero le fatture del mio piano?', 'Compri un pacchetto da 10, 50 o 100 invii, oppure passi al piano superiore. Hai anche 5 invii di tolleranza. I pacchetti valgono fino alla fine del periodo di abbonamento.'],
+        ['Posso cambiare piano?', 'Sì. Gli invii già accreditati restano; la quota del nuovo piano vale dal periodo successivo.'],
+        ['Il commercialista paga qualcosa?', "No. L'accesso dello studio è gratuito, è incluso in ogni piano e non occupa un posto utente."],
+        ["Cos'è l'add-on AI?", "Un componente aggiuntivo, mensile o annuale, valido su qualsiasi piano: l'assistente risponde sui tuoi numeri, prepara bozze di fattura da testo o dalla voce e registra le spese da una foto. [Prezzo da definire]"],
         ['Devo installare qualcosa?', 'No. Feesbee funziona dal browser, su computer, tablet e smartphone.'],
         ['Dopo la prova sono vincolato?', 'No. Se non rinnovi non puoi più usare i servizi, ma i documenti che hai caricato restano tuoi.'],
-        ['Serve la firma digitale?', 'No, basta registrarsi.'],
-        ['Cosa succede se supero le fatture del mio piano?', '[Da definire: passaggio al piano superiore o pacchetto extra.]'],
-        ['Posso cambiare piano?', '[Da confermare: sì, in qualsiasi momento dalle impostazioni.]'],
-        ['Uso già un altro software. Come passo a Feesbee?', 'Registrati e richiedi la migrazione: importiamo noi clienti, fatture e catalogo.'],
+        ['Uso già un altro software. Come passo a Feesbee?', 'Importi da solo fatture XML e anagrafiche da CSV o Excel, oppure ci mandi i dati e li importiamo noi.'],
     ],
 ];
 $faqTerms = fb_faqs(['generali' => 'Generali', 'fatturazione' => 'Fatturazione', 'prezzi' => 'Prezzi'], $faqs);
@@ -342,7 +356,7 @@ function fb_guarantee(): string
 {
     return fb_block('guarantee', [
         'title' => 'Provi senza rischi',
-        'text' => '30 giorni gratis con tutte le funzioni attive. Se poi non rinnovi, i documenti che hai caricato restano tuoi.',
+        'text' => '30 giorni gratis, senza carta. Se poi non rinnovi, i documenti che hai caricato restano tuoi.',
     ]);
 }
 
@@ -357,13 +371,20 @@ function fb_plan_rows(): array
     $col = static fn (int $i, string $key): string => (string) ($plans[$i][$key] ?? '');
 
     return [
-        ['feature' => 'Fatture incluse', 'plan1' => $col(0, 'invoices'), 'plan2' => $col(1, 'invoices'), 'plan3' => $col(2, 'invoices')],
+        ['feature' => 'Fatture elettroniche incluse', 'plan1' => $col(0, 'invoices'), 'plan2' => $col(1, 'invoices'), 'plan3' => $col(2, 'invoices')],
+        ['feature' => 'Membri del team', 'plan1' => '1', 'plan2' => 'fino a 5', 'plan3' => 'fino a 10'],
         ['feature' => 'Fatture attive e passive, invio allo SdI', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
         ['feature' => 'Preventivi, ordini, proforma, DDT', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
-        ['feature' => 'Clienti, fornitori, catalogo', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
-        ['feature' => 'Report e previsione imposte', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
-        ['feature' => 'Personalizzazione documenti', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
-        ['feature' => 'Visure e bilanci', 'plan1' => 'a consumo', 'plan2' => 'a consumo', 'plan3' => 'a consumo'],
+        ['feature' => 'Note di credito, autofatture, fatture ricorrenti', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Scadenze, solleciti e incasso online', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Clienti, fornitori, catalogo, registro spese', 'plan1' => '✓', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Accesso del commercialista', 'plan1' => 'gratis', 'plan2' => 'gratis', 'plan3' => 'gratis'],
+        ['feature' => 'Report su costi, ricavi, clienti e fornitori', 'plan1' => '—', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Previsione imposte', 'plan1' => '—', 'plan2' => '✓', 'plan3' => '✓'],
+        ['feature' => 'Riconciliazione bancaria e API', 'plan1' => '—', 'plan2' => '—', 'plan3' => '[in arrivo]'],
+        ['feature' => 'Pacchetti di invii in più', 'plan1' => '10, 50 o 100', 'plan2' => '10, 50 o 100', 'plan3' => '10, 50 o 100'],
+        ['feature' => 'Assistente AI', 'plan1' => 'add-on', 'plan2' => 'add-on', 'plan3' => 'add-on'],
+        ['feature' => 'Visure, bilanci, affidabilità clienti', 'plan1' => 'a consumo', 'plan2' => 'a consumo', 'plan3' => 'a consumo'],
     ];
 }
 
@@ -409,13 +430,17 @@ function fb_roadmap_fields(): array
 {
     return [
         'title' => 'A cosa stiamo lavorando',
-        'released' => "Migrazione dati fatta dal nostro team
-Invio al Sistema Tessera Sanitaria
-Area Studio per i commercialisti, gratuita su invito del cliente",
-        'progress' => "[Funzione]
-[Funzione]",
-        'planned' => "[Funzione]
-[Funzione]",
+        'released' => "Area Studio per i commercialisti, gratuita su invito del cliente
+Note di credito in un clic e autofatture TD16–TD29
+Fatture ricorrenti e solleciti automatici
+Incasso online con Stripe e QR per il bonifico
+Preventivi accettati online, anche con la firma
+Import di fatture XML e anagrafiche da Excel",
+        'progress' => "Invio al Sistema Tessera Sanitaria
+Fattura differita da più DDT",
+        'planned' => "App installabile sul telefono, con le ricevute dalla fotocamera
+Firma del DDT alla consegna
+Riconciliazione bancaria",
         'note' => "Hai un'idea? Molte funzioni nascono da una richiesta.",
         'note_link' => fb_link('Scrivici', '/contatti/'),
     ];
@@ -450,17 +475,17 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
         'cards' => [
             ['icon' => 'document', 'title' => 'Fatture attive', 'text' => 'Crei, controlli e invii allo SdI. Le bozze restano salvate finché non sei pronto.', 'link' => fb_link('Scopri le fatture attive', '/funzionalita/fatture-attive/')],
             ['icon' => 'inbox', 'title' => 'Fatture passive', 'text' => 'Le fatture dei fornitori entrano da sole. Le apri, scarichi il PDF e segni quando le hai pagate.', 'link' => fb_link('Scopri le fatture passive', '/funzionalita/fatture-passive/')],
-            ['icon' => 'chart', 'title' => 'Dashboard', 'text' => 'Fatturato, fatture inviate e ricevute, andamento mese per mese: tutto nella prima schermata.', 'link' => fb_link('Scopri la dashboard', '/funzionalita/dashboard/')],
-            ['icon' => 'percent', 'title' => 'Previsione imposte', 'text' => 'Stima di reddito, imposte e contributi dai tuoi dati, per forfettari, ordinari e società.', 'link' => fb_link('Scopri la previsione imposte', '/funzionalita/previsione-imposte/')],
-            ['icon' => 'pie', 'title' => 'Report clienti', 'text' => 'Chi ti fa guadagnare di più, chi paga in ritardo, quanto devi ancora incassare.', 'link' => fb_link('Scopri i report', '/funzionalita/report-clienti/')],
+            ['icon' => 'wallet', 'title' => 'Incasso online', 'text' => 'Il cliente paga dal link o dal QR nel PDF, con Stripe. Il pagamento si registra da solo.', 'link' => fb_link("Scopri l'incasso online", '/funzionalita/incasso-online/')],
+            ['icon' => 'send', 'title' => 'Solleciti automatici', 'text' => 'A 7, 15 e 30 giorni dalla scadenza, con il tuo testo. Si fermano quando il cliente paga.', 'link' => fb_link('Scopri i solleciti', '/funzionalita/solleciti-di-pagamento/')],
+            ['icon' => 'percent', 'title' => 'Previsione imposte', 'text' => 'Stima di reddito, imposte e contributi dai tuoi dati, per forfettari, ordinari e società. Nei piani Pro e Business.', 'link' => fb_link('Scopri la previsione imposte', '/funzionalita/previsione-imposte/')],
             ['icon' => 'search', 'title' => 'Visure e bilanci', 'text' => 'Visure camerali e bilanci delle aziende con cui lavori, senza uscire da Feesbee. Paghi solo quello che richiedi.', 'link' => fb_link('Scopri visure e bilanci', '/funzionalita/visure-e-bilanci/')],
         ],
     ])
     . fb_block('content-split', [
         'eyebrow' => 'Cambi gestionale?',
         'title' => 'Porti con te clienti, fatture e catalogo. Il trasloco lo facciamo noi.',
-        'text' => "Ci mandi l'export del tuo software attuale, il nostro team controlla i dati e li importa a mano. Ritrovi lo storico al primo accesso.",
-        'items' => "Anagrafiche clienti\nStorico fatture\nProdotti e servizi",
+        'text' => "Importi da solo le fatture XML e il file Excel dei clienti, oppure ci mandi l'export del tuo software e il nostro team lo importa a mano. Ritrovi lo storico al primo accesso.",
+        'items' => "Fatture XML, ZIP e .p7m\nClienti e prodotti da CSV o Excel\nOppure lo facciamo noi, a mano",
         'link' => fb_link('Come funziona la migrazione', '/migrazione-dati/'),
         'background' => 'sand',
     ])
@@ -471,14 +496,14 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
         'cards' => [
             ['icon' => 'briefcase', 'title' => 'Professionisti e forfettari', 'text' => 'Fatture, incassi e stima delle tasse del regime forfettario, senza fogli Excel.', 'link' => fb_link('Professionisti e forfettari', '/per-chi-e/professionisti-e-forfettari/')],
             ['icon' => 'users', 'title' => 'PMI e startup', 'text' => "Preventivi, DDT, fatture attive e passive e report su costi e ricavi per tutta l'azienda.", 'link' => fb_link('PMI e startup', '/per-chi-e/pmi-e-startup/')],
-            ['icon' => 'heart', 'title' => 'Operatori sanitari', 'text' => 'Fatture ai pazienti e invio delle spese al Sistema Tessera Sanitaria dallo stesso posto.', 'link' => fb_link('Operatori sanitari', '/per-chi-e/operatori-sanitari/')],
+            ['icon' => 'heart', 'title' => 'Operatori sanitari', 'text' => "L'invio delle spese al Sistema Tessera Sanitaria è in arrivo. Lascia l'email e ti avvisiamo.", 'link' => fb_link('Operatori sanitari', '/per-chi-e/operatori-sanitari/')],
             ['icon' => 'files', 'title' => 'Studi commercialisti', 'text' => "Il cliente ti invita, tu vedi gratis fatture e documenti di tutti i tuoi clienti in un'unica area.", 'link' => fb_link('Studi commercialisti', '/per-chi-e/commercialisti/')],
         ],
     ])
     . fb_block('content-split', [
-        'title' => 'Tre piani. Cambia solo *quante fatture* fai.',
-        'text' => 'Basic da 4,99 €, Premium da 12,99 €, Advanced da 21,99 € al mese + IVA. Tutti con 30 giorni gratis e senza vincoli.',
-        'items' => "Basic · 4,99 € al mese · 130 fatture\nPremium · 12,99 € al mese · 260 fatture\nAdvanced · 21,99 € al mese · 800 fatture",
+        'title' => 'Tre piani, *prezzi chiari*.',
+        'text' => 'Basic da 4,99 €, Pro da 12,99 €, Business da 21,99 € al mese + IVA. Tutti con 30 giorni gratis, senza carta e senza vincoli.',
+        'items' => "Basic · 4,99 € al mese · 130 fatture l'anno\nPro · 12,99 € al mese · 260 fatture l'anno, report e previsione imposte\nBusiness · 21,99 € al mese · 800 fatture l'anno, fino a 10 membri del team",
         'link' => fb_link('Confronta i piani', '/prezzi/'),
         'link_style' => 'button',
     ])
@@ -488,7 +513,7 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
             ['label' => 'Fatture inviate al mese [dato reale da verificare]', 'value' => '[0.000]'],
             ['label' => 'Fatture ricevute al mese [dato reale da verificare]', 'value' => '[0.000]'],
             ['label' => 'Attività che usano Feesbee [dato reale da verificare]', 'value' => '[000]'],
-            ['label' => 'Prova gratuita, tutte le funzioni', 'value' => '30 giorni'],
+            ['label' => 'Di prova gratuita, senza carta', 'value' => '30 giorni'],
         ],
         'last_dark' => true,
     ])
@@ -498,32 +523,65 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
 
 /* ------------------------------------------------------------------ funzionalità */
 
+// Funzioni verificate sul codice dell'app (dicembre 2026). Quello che non c'è ancora è marcato "in arrivo".
 $groups = [
     'Fatturare' => [
         ['fatture-attive', 'Fatture attive', 'Crea e invia allo SdI', 'document',
-            ['Fatture elettroniche: crea e invia allo SdI – Feesbee', 'Crea fatture elettroniche, calcola IVA e totali in automatico e inviale allo SdI in un clic. Bozze, archivio e stato di ogni fattura.'],
+            ['Fatture elettroniche: crea e invia allo SdI – Feesbee', 'Crea fatture elettroniche, calcola IVA, bollo, cassa e ritenuta in automatico e inviale allo SdI in un clic. Bozze, archivio e stato di ogni fattura.'],
             'Crea la fattura, controllala, inviala. *Fine.*',
-            'Scegli cliente e prodotti, Feesbee calcola imponibile e IVA e trasmette la fattura allo SdI. Nessun passaggio fuori dalla piattaforma.',
-            ['Clienti e prodotti si scelgono da elenco, non si riscrivono', 'Imponibile, IVA e totale calcolati mentre compili', 'Salvi in bozza e invii quando sei sicuro'],
-            ["Sai sempre a che punto è.", "Ogni fattura mostra il suo stato. L'archivio si filtra per periodo e la trovi in due secondi anche tra un anno."]],
+            'Scegli cliente e prodotti, Feesbee calcola imponibile, IVA, bollo, cassa e ritenuta e trasmette la fattura allo SdI. Nessun passaggio fuori dalla piattaforma.',
+            ['Clienti e prodotti si scelgono da elenco, non si riscrivono', 'IVA, bollo, cassa previdenziale e ritenuta calcolati mentre compili', 'Salvi in bozza e invii quando sei sicuro'],
+            ['Sai sempre a che punto è.', "Ogni fattura mostra il suo stato SdI. L'archivio si filtra per periodo e per tag, e la trovi in due secondi anche tra un anno."]],
         ['fatture-passive', 'Fatture passive', 'Ricevi le fatture dei fornitori', 'inbox',
-            ['Fatture passive: ricevi le fatture dei fornitori – Feesbee', 'Le fatture elettroniche dei fornitori arrivano in Feesbee in automatico. Scarica il PDF ministeriale e segna quelle pagate.'],
+            ['Fatture passive: ricevi le fatture dei fornitori – Feesbee', 'Le fatture elettroniche dei fornitori arrivano in Feesbee in automatico, con XML, PDF e allegati. Le categorizzi e segni quelle pagate.'],
             'Le fatture dei fornitori arrivano *da sole*.',
             'Niente PEC da controllare né file XML da aprire. Le fatture ricevute entrano in Feesbee e sono subito leggibili.',
-            ['Ricevi le fatture elettroniche in automatico', 'Le apri in chiaro e scarichi il PDF ministeriale', 'Segni quali hai letto e quali hai pagato'],
+            ['Ricevi le fatture elettroniche in automatico', 'Le apri in chiaro e scarichi XML, PDF e allegati', 'Le dividi per categoria e segni quali hai pagato'],
             ['Sai cosa devi ancora pagare.', 'Un filtro e vedi solo le fatture da saldare. Il fornitore viene creato in automatico dai dati della fattura.']],
         ['documenti', 'Documenti', 'Preventivi, proforma, DDT e ordini', 'files',
-            ['Preventivi, proforma, DDT e ordini online – Feesbee', 'Crea preventivi, proforma, DDT e ordini con gli stessi dati di clienti e prodotti che usi in fattura. Tutto lo storico in un posto.'],
+            ['Preventivi, proforma, DDT e ordini online – Feesbee', 'Crea preventivi, proforma, ordini e DDT, mandali con un link e fai accettare il preventivo online, anche con la firma. Poi lo converti in fattura.'],
             'Preventivi, proforma, DDT e ordini. Con gli *stessi dati* della fattura.',
-            "Prima della fattura c'è quasi sempre un preventivo. Crealo in Feesbee e non riscrivi niente quando arriva il momento di fatturare.",
-            ['Preventivi, proforma, documenti di trasporto e ordini', 'Cliente e prodotti presi dalle tue anagrafiche', 'Storico dei documenti collegato a ogni cliente'],
-            ['Dalla proposta alla fattura, senza ricopiare.', 'I dati inseriti nel preventivo restano disponibili quando fatturi.']],
-        ['sistema-tessera-sanitaria', 'Sistema Tessera Sanitaria', 'Invia le spese sanitarie', 'heart',
-            ['Invio spese sanitarie al Sistema TS – Feesbee', 'Trasmetti le spese sanitarie al Sistema Tessera Sanitaria da Feesbee, in tempo reale o una volta al giorno, con lo storico degli invii.'],
-            'Le spese sanitarie al Sistema TS, dallo *stesso posto* in cui fatturi.',
-            'Registri la prestazione, Feesbee prepara i dati e li trasmette al Sistema Tessera Sanitaria. Niente secondo software, niente doppio inserimento.',
-            ['Invio in tempo reale o una volta al giorno', 'Dati preparati nel formato richiesto dal sistema', 'Storico di tutte le trasmissioni'],
-            ['Controlli cosa hai inviato.', 'Ogni comunicazione resta in archivio: la ritrovi se il paziente o il commercialista te la chiedono.']],
+            "Prima della fattura c'è quasi sempre un preventivo. Crealo in Feesbee, mandalo con un link e convertilo in fattura quando il cliente dice sì.",
+            ['Preventivi, proforma, ordini e documenti di trasporto', 'Conversione in fattura senza ricopiare', 'Link per il cliente: accetta o rifiuta il preventivo online, anche con la firma'],
+            ['Il sì del cliente, messo agli atti.', "Quando il cliente accetta il preventivo dal link, Feesbee salva data, ora e firma come prova. Il link scade e si può revocare."]],
+        ['note-di-credito-e-autofatture', 'Note di credito e autofatture', 'Storni e reverse charge', 'check',
+            ['Note di credito e autofatture elettroniche – Feesbee', 'Crea la nota di credito da una fattura in un clic, totale o parziale. Autofatture TD16–TD29 per reverse charge e acquisti dall\'estero, senza consumare invii.'],
+            'Note di credito e autofatture, *senza manuale*.',
+            "Da una fattura accettata dallo SdI crei la nota di credito in un clic. Per reverse charge e acquisti dall'estero c'è una schermata dedicata alle autofatture.",
+            ['Nota di credito totale o parziale, collegata alla fattura', 'Autofatture TD16–TD19, TD21–TD23, TD27–TD29', 'Autofattura creata dalla fattura passiva, con una serie separata'],
+            ['Le autofatture non consumano invii.', 'Partono allo SdI come le altre fatture, ma non scalano la quota del tuo piano.']],
+        ['sistema-tessera-sanitaria', 'Sistema Tessera Sanitaria', 'In arrivo', 'heart',
+            ['Sistema Tessera Sanitaria: in arrivo su Feesbee', "L'invio delle spese sanitarie al Sistema TS da Feesbee è in arrivo. Lascia la tua email: ti avvisiamo quando è attivo."],
+            'Il Sistema TS su Feesbee è *in arrivo*.',
+            "Stiamo lavorando all'invio delle spese sanitarie al Sistema Tessera Sanitaria, dallo stesso posto in cui fatturi. Lascia la tua email e ti avvisiamo quando è attivo.",
+            ['Prestazione registrata una volta, per la fattura e per il Sistema TS', 'Invio senza un secondo software', 'Storico delle comunicazioni'],
+            ['Quando arriva?', "[Data da definire.] Oggi Feesbee non invia ancora i dati al Sistema TS: se sei un operatore sanitario e fatturi a persone fisiche, aspetta l'attivazione."]],
+    ],
+    'Incassare' => [
+        ['incasso-online', 'Incasso online', 'Il cliente paga con un clic', 'wallet',
+            ['Incasso online delle fatture con Stripe – Feesbee', 'Fai pagare le fatture online: il cliente paga dal link o dal QR nel PDF, con Stripe. Nel PDF anche il QR per il bonifico. Il pagamento si registra da solo.'],
+            'Le tue fatture, *pagate con un clic*.',
+            'Colleghi il tuo account Stripe e ogni fattura ha il suo «Paga ora», nel link e nel QR del PDF. Il pagamento si registra da solo sulla fattura.',
+            ['Pagamento con carta dal link della fattura o dal QR nel PDF', 'QR per il bonifico SEPA nel PDF e nelle email', 'Incasso registrato in automatico sulla fattura'],
+            ['Soldi sul tuo conto, non sul nostro.', "L'incasso passa dal tuo account Stripe: Feesbee registra solo che la fattura è pagata. [Commissioni Stripe: da indicare]"]],
+        ['solleciti-di-pagamento', 'Solleciti di pagamento', 'Promemoria a chi non paga', 'send',
+            ['Solleciti di pagamento automatici per le fatture – Feesbee', 'Feesbee manda i solleciti ai clienti in ritardo: a mano o in automatico a 7, 15 e 30 giorni dalla scadenza. Si fermano quando la fattura è pagata.'],
+            'I solleciti li manda Feesbee. *Tu no.*',
+            'Una fattura scade e non è pagata? Feesbee scrive al cliente a 7, 15 e 30 giorni, con il tuo testo. Se preferisci, lo mandi tu con un clic.',
+            ['Solleciti automatici a 7, 15 e 30 giorni dalla scadenza', 'Promemoria prima della scadenza, se lo vuoi', 'Si fermano da soli quando arriva il pagamento'],
+            ['Ogni cliente ha la sua regola.', "Puoi sospendere i solleciti o escludere un cliente. Ogni email resta nello storico della fattura."]],
+        ['fatture-ricorrenti', 'Fatture ricorrenti', 'Canoni e abbonamenti', 'clock',
+            ['Fatture ricorrenti automatiche – Feesbee', 'Canoni mensili, abbonamenti, affitti: rendi ricorrente una fattura e Feesbee prepara la bozza a ogni periodo, con le date aggiornate.'],
+            'Lo stesso canone ogni mese? *Si prepara da solo.*',
+            'Rendi ricorrente una fattura: a ogni periodo Feesbee prepara la bozza con le date giuste. Tu controlli e la invii.',
+            ['Bozza pronta a ogni periodo, con le date aggiornate', 'Recupero dei periodi saltati', 'Pausa automatica se manca il cliente o il modello'],
+            ['Niente parte senza di te.', "Feesbee prepara solo la bozza: l'invio allo SdI resta una tua scelta, fattura per fattura."]],
+        ['calendario', 'Calendario', 'Scadenze e incassi attesi', 'calendar',
+            ['Scadenzario fatture e incassi – Feesbee', 'Le scadenze delle fatture emesse e ricevute finiscono in automatico nel calendario, con promemoria: incassi attesi, pagamenti e fatture scadute.'],
+            'Ogni scadenza al suo giorno, *senza segnarla tu*.',
+            'Le date di pagamento delle fatture emesse e ricevute finiscono nel calendario in automatico. Vedi cosa sta per entrare, cosa devi pagare e cosa è in ritardo.',
+            ['Scadenze prese dalle fatture, in automatico', 'Scadenze tue, con promemoria che puoi spegnere', 'Fatture scadute in evidenza'],
+            ['Meno ritardi che ti sfuggono.', 'Un pagamento mancato lo vedi il giorno dopo, non a fine trimestre.']],
     ],
     'Organizzare' => [
         ['clienti', 'Clienti', 'Anagrafiche dalla partita IVA', 'users',
@@ -542,68 +600,118 @@ $groups = [
             ['Catalogo prodotti e servizi per le fatture – Feesbee', 'Salva prodotti e servizi con descrizione, prezzo e aliquota IVA e inseriscili in fatture e preventivi con un clic.'],
             'Scrivi il prezzo una volta, usalo in *ogni fattura*.',
             'Salva prodotti e servizi con descrizione, prezzo e aliquota IVA. Li richiami mentre compili fatture e preventivi.',
-            ['Nome, descrizione, prezzo e aliquota IVA per ogni voce', 'Inserimento rapido in fatture, preventivi e documenti', 'Prezzi e descrizioni uguali in ogni documento'],
+            ['Nome, descrizione, prezzo e aliquota IVA per ogni voce', 'Inserimento rapido in fatture, preventivi e documenti', 'Import del catalogo da CSV o Excel'],
             ['Meno righe da riscrivere.', 'Se fatturi spesso le stesse cose, il catalogo ti fa risparmiare minuti a ogni fattura.']],
+        ['registro-spese', 'Registro spese', 'Scontrini e ricevute in ordine', 'files',
+            ['Registro spese con allegati – Feesbee', 'Registra spese e ricevute con gli allegati, condividile con il commercialista ed esportale in CSV o ZIP. Con l\'add-on AI la spesa si registra da una foto.'],
+            'Le spese senza fattura, *finalmente in ordine*.',
+            'Scontrini, ricevute, abbonamenti: li registri con l\'allegato e li ritrovi quando servono. Il commercialista li vede, se li condividi.',
+            ['Spese con allegati, separate dalle fatture', 'Export in CSV o ZIP', 'Condivisione con il commercialista, revocabile'],
+            ['Dalla foto alla spesa.', "Con l'add-on AI fotografi lo scontrino e Feesbee compila la spesa, fornitore compreso. Tu controlli e salvi."]],
+        ['importazione-dati', 'Importazione dati', 'Da altri software, anche da solo', 'inbox',
+            ['Importa fatture XML e anagrafiche da Excel – Feesbee', 'Importa le fatture elettroniche in XML, ZIP o .p7m e clienti e prodotti da CSV o Excel. Senza doppioni e con un esito per ogni riga.'],
+            'Porta i tuoi dati in Feesbee, *anche da solo*.',
+            'Carichi le fatture XML del vecchio software e il file Excel dei clienti: Feesbee li importa senza doppioni. Se preferisci, lo facciamo noi.',
+            ['Fatture XML, ZIP e firmate .p7m', 'Clienti e prodotti da CSV, XLSX o XLS, con abbinamento delle colonne', 'Niente doppioni, esito riga per riga'],
+            ['Archivio o bozze, decidi tu.', "Le fatture importate entrano come archivio storico o come bozze da completare. L'originale resta conservato com'era."]],
+        ['team-e-ruoli', 'Team e ruoli', 'Più persone, permessi chiari', 'users',
+            ['Utenti e ruoli per fatturare in team – Feesbee', 'Invita i colleghi in Feesbee con ruoli diversi: amministratore, membro o visualizzatore. Solo chi può invia le fatture allo SdI. Accesso con verifica in due passaggi.'],
+            'Lavorate in tanti, *ognuno con il suo ruolo*.',
+            'Inviti i colleghi e scegli cosa può fare ognuno: chi prepara le fatture, chi le invia allo SdI, chi guarda soltanto.',
+            ['Ruoli Amministratore, Membro e Visualizzatore', 'Solo titolare e amministratori inviano allo SdI', 'Verifica in due passaggi facoltativa per ogni utente'],
+            ['Il commercialista non conta.', 'Lo studio ha un accesso suo, gratuito, e non occupa un posto utente del piano. Utenti: 1 in Basic, fino a 5 in Pro, fino a 10 in Business.']],
         ['personalizzazione', 'Personalizzazione', 'Logo e colori sui documenti', 'palette',
-            ['Personalizza fatture e preventivi con il tuo logo – Feesbee', 'Aggiungi logo e colore del tuo brand a fatture, preventivi e proforma. Scegli il template e vedi l\'anteprima in tempo reale.'],
+            ['Personalizza fatture e preventivi con il tuo logo – Feesbee', 'Aggiungi logo e colore del tuo brand a fatture, preventivi e proforma. Scegli tra tre modelli e vedi l\'anteprima.'],
             'Fatture e preventivi con il tuo logo e i *tuoi colori*.',
-            'Scegli il template, carichi il logo, imposti il colore. Ogni documento che mandi ai clienti parla della tua attività.',
-            ['Logo e colore principale', 'Template per fatture, preventivi, proforma e altri documenti', 'Anteprima in tempo reale'],
+            'Scegli il modello, carichi il logo, imposti il colore. Ogni documento che mandi ai clienti parla della tua attività.',
+            ['Logo e colore principale', 'Tre modelli per fatture, preventivi, proforma e altri documenti', 'QR per il bonifico nel PDF, se lo vuoi'],
             ['Imposti una volta, vale per tutti.', 'Lo stile si applica in automatico a ogni nuovo documento.']],
     ],
     'Capire i numeri' => [
         ['dashboard', 'Dashboard', 'La tua attività in una schermata', 'chart',
-            ['Dashboard di fatturazione in tempo reale – Feesbee', 'Fatture inviate e ricevute, fatturato e andamento mensile nella prima schermata di Feesbee. Filtri per periodo e grafici chiari.'],
+            ['Dashboard di fatturazione – Feesbee', 'Fatture inviate e ricevute, fatturato, andamento mensile e invii rimasti nel piano nella prima schermata di Feesbee.'],
             'Come sta andando la tua attività, *appena entri*.',
             'Fatture inviate e ricevute, totale fatturato e andamento mese per mese nella prima schermata.',
-            ['Fatturato e numero di fatture nel periodo', "Grafico dell'andamento mensile", 'Codice destinatario sempre a portata di mano'],
+            ['Fatturato e numero di fatture nel periodo', "Grafico dell'andamento mensile", 'Invii allo SdI usati e rimasti nel piano'],
             ["Le anomalie saltano all'occhio.", 'Un mese sotto la media lo vedi subito, non a fine anno.']],
         ['costi-e-ricavi', 'Costi e ricavi', 'Margine e saldo di cassa', 'trend',
-            ['Report costi e ricavi della tua attività – Feesbee', 'Fatturato, costi, margine, incassi e saldo di cassa in un solo report, calcolati dalle tue fatture attive e passive.'],
+            ['Report costi e ricavi della tua attività – Feesbee', 'Fatturato, costi, margine, incassi e saldo di cassa in un solo report, calcolati dalle tue fatture attive e passive. Nei piani Pro e Business.'],
             'Quanto hai guadagnato *davvero*, non solo quanto hai fatturato.',
             'Il report Costi e ricavi mette insieme fatture emesse e ricevute e ti mostra margine, incassi e saldo di cassa.',
-            ['Fatturato, costi e margine operativo', 'Incassi, pagamenti e saldo di cassa', 'Grafici mese per mese, filtro per periodo ed export'],
+            ['Fatturato, costi e margine operativo', 'Incassi, pagamenti e saldo di cassa', 'Grafici mese per mese e filtro per periodo'],
             ['Economico e finanziario, insieme.', 'Vedi sia quanto hai fatturato sia quanto è entrato davvero in cassa.']],
         ['report-clienti', 'Report clienti', 'Chi paga e chi no', 'pie',
-            ['Report clienti: fatturato e pagamenti – Feesbee', 'Scopri quanto fattura ogni cliente, chi paga in ritardo e quanto devi ancora incassare. Filtri per cliente e periodo, export dei dati.'],
+            ['Report clienti: fatturato e pagamenti – Feesbee', 'Scopri quanto fattura ogni cliente, chi paga in ritardo e quanto devi ancora incassare. Filtri per cliente e periodo. Nei piani Pro e Business.'],
             'Chi ti fa guadagnare. E chi ti fa *aspettare*.',
             'Fatturato per cliente, fatture pagate, da pagare e scadute, in grafici e tabelle che leggi in un minuto.',
-            ['Fatturato e distribuzione per cliente', 'Stato di ogni fattura: pagata, da pagare, scaduta', 'Filtri per cliente e periodo, export dei dati'],
+            ['Fatturato e distribuzione per cliente', 'Stato di ogni fattura: pagata, da pagare, scaduta', 'Filtri per cliente e periodo'],
             ['Sai chi sollecitare.', 'Le fatture scadute sono in evidenza, cliente per cliente.']],
         ['report-fornitori', 'Report fornitori', 'Dove vanno le spese', 'chart',
-            ['Report fornitori: spese e pagamenti – Feesbee', 'Quanto spendi con ogni fornitore e quali fatture devi ancora pagare. Grafici, tabelle, filtri per periodo ed export.'],
+            ['Report fornitori: spese e pagamenti – Feesbee', 'Quanto spendi con ogni fornitore e quali fatture devi ancora pagare. Grafici, tabelle e filtri per periodo. Nei piani Pro e Business.'],
             'Dove vanno i tuoi soldi, *fornitore per fornitore*.',
             'Le fatture ricevute diventano un report: quanto spendi con chi, cosa è pagato e cosa è in scadenza.',
-            ['Totale speso per fornitore', 'Fatture pagate, da pagare e scadute', 'Filtri per fornitore e periodo, export dei dati'],
+            ['Totale speso per fornitore', 'Fatture pagate, da pagare e scadute', 'Filtri per fornitore e periodo'],
             ["Costi a colpo d'occhio.", 'Capisci in un grafico dove si concentrano le spese.']],
         ['previsione-imposte', 'Previsione imposte', "Le tasse prima dell'F24", 'percent',
-            ['Calcolo e previsione imposte per forfettari e società – Feesbee', 'Stima reddito, imposte, contributi e guadagno netto dai dati delle tue fatture. Per regime forfettario, ordinario e società di capitali.'],
+            ['Calcolo e previsione imposte per forfettari e società – Feesbee', 'Stima reddito, imposte, contributi e guadagno netto dalle tue fatture. Per forfettario, ordinario e società di capitali. Nei piani Pro e Business.'],
             "Sai quanto pagherai *prima che arrivi* l'F24.",
             'Feesbee usa fatture e costi registrati per stimare reddito, imposte e contributi in base al tuo regime fiscale.',
             ['Regime forfettario, ordinario e società di capitali', 'Stima di reddito, imposte, contributi e guadagno netto', 'Aggiungi costi esterni e contributi già versati'],
             ['Il tuo guadagno netto, oggi.', "Non aspetti la dichiarazione per sapere quanto ti resta in tasca. Ricorda: è una stima, non sostituisce il commercialista."]],
-        ['calendario', 'Calendario', 'Scadenze e incassi attesi', 'calendar',
-            ['Scadenzario fatture e incassi – Feesbee', 'Le scadenze delle fatture emesse finiscono in automatico nel calendario: vedi gli incassi attesi e le fatture già scadute.'],
-            'Ogni scadenza al suo giorno, *senza segnarla tu*.',
-            'Le date di pagamento delle fatture emesse finiscono nel calendario in automatico. Vedi cosa sta per entrare e cosa è già in ritardo.',
-            ['Scadenze prese dalle fatture, in automatico', 'Incassi previsti nei prossimi giorni e mesi', 'Fatture scadute in evidenza'],
-            ['Meno ritardi che ti sfuggono.', 'Un pagamento mancato lo vedi il giorno dopo, non a fine trimestre.']],
+        ['assistente-ai', 'Assistente AI', 'Chiedi ai tuoi numeri', 'sparkle',
+            ['Assistente AI per la fatturazione – Feesbee', "L'add-on AI di Feesbee risponde sui tuoi numeri, prepara bozze di fattura da testo o dalla voce e registra le spese da una foto. Tu approvi sempre."],
+            'Chiedi a Feesbee. *Risponde con i tuoi numeri.*',
+            "Quanto ho fatturato a marzo? Chi mi deve ancora pagare? L'assistente legge i tuoi dati e risponde. E prepara bozze di fattura da un messaggio o dalla voce.",
+            ['Domande su fatture, scadenze, spese e incassi, con grafici', 'Bozza di fattura da testo o dettatura, con anteprima', 'Spesa registrata dalla foto dello scontrino'],
+            ['Niente parte senza il tuo ok.', "L'assistente prepara, tu approvi: nessuna fattura viene creata o inviata da sola. È un add-on mensile o annuale. [Prezzo da definire]"]],
     ],
     'Servizi extra' => [
         ['visure-e-bilanci', 'Visure e bilanci', 'Documenti camerali on demand', 'search',
             ['Visure camerali e bilanci online – Feesbee', "Cerca un'azienda e richiedi visura camerale, visura storica o bilancio da Feesbee. Paghi solo i documenti che scarichi, nessun abbonamento."],
             'Visure e bilanci quando ti servono. *Paghi solo quelli.*',
             "Cerchi l'azienda per nome, partita IVA o codice fiscale e richiedi il documento senza uscire da Feesbee.",
-            ['Visura camerale ordinaria e storica', 'Bilanci e altri documenti societari', 'Pagamento a consumo con il wallet'],
+            ['Visura camerale ordinaria e storica', 'Bilanci e altri documenti societari', 'Pagamento a consumo con il wallet o con la carta'],
             ['Prima di lavorare con qualcuno, guardalo.', 'Controlla un nuovo cliente o fornitore in due minuti, senza un servizio esterno.']],
+        ['affidabilita-clienti', 'Affidabilità clienti', 'Il semaforo prima di fatturare', 'shield',
+            ['Affidabilità dei clienti: il credit score in fattura – Feesbee', "Controlla l'affidabilità di un cliente con il semaforo del credit score e ricevi un avviso se cambia. A consumo, con il wallet o con la carta."],
+            'Prima di lavorare con un cliente, *guarda il semaforo*.',
+            'Dalla scheda del cliente richiedi il credit score: verde, giallo o rosso. Se è a rischio, te lo ricordiamo quando prepari preventivo o fattura.',
+            ['Semaforo di affidabilità nella scheda del cliente', 'Avviso in preventivi, proforma, ordini e fatture', 'Monitoraggio annuale, con avviso se il semaforo cambia'],
+            ['Paghi solo quando lo chiedi.', 'Il prezzo lo vedi prima di confermare. Il monitoraggio dura 12 mesi, senza rinnovo automatico. [Prezzi: da indicare]']],
         ['wallet', 'Wallet', 'Credito prepagato per i servizi', 'wallet',
-            ['Wallet prepagato per i servizi – Feesbee', 'Ricarica il credito con Stripe e usalo per visure, bilanci e altri servizi a consumo. Saldo e movimenti sempre visibili.'],
+            ['Wallet prepagato per i servizi – Feesbee', 'Ricarica il credito con Stripe e usalo per visure, bilanci, affidabilità clienti e pacchetti di invii. Saldo e movimenti sempre visibili.'],
             'Un credito prepagato per i *servizi a consumo*.',
-            'Ricarichi una volta con Stripe e usi il credito per visure, bilanci e gli altri servizi di Feesbee.',
-            ['Ricarica con carta tramite Stripe', 'Credito per visure, bilanci e servizi integrati', 'Storico di ricariche e utilizzi, saldo aggiornato'],
+            'Ricarichi con Stripe e usi il credito per visure, bilanci, affidabilità dei clienti e pacchetti di invii in più.',
+            ['Ricarica con carta tramite Stripe', '[Ricarica automatica quando il saldo scende: da confermare]', 'Storico di ricariche e utilizzi, saldo aggiornato'],
             ['Nessuna sorpresa.', 'Spendi solo il credito che hai caricato.']],
     ],
 ];
+
+/** Righe in più nell'hero di alcune funzionalità: piano richiesto o stato. */
+$featureNotes = [
+    'costi-e-ricavi' => 'Nei piani Pro e Business',
+    'report-clienti' => 'Nei piani Pro e Business',
+    'report-fornitori' => 'Nei piani Pro e Business',
+    'previsione-imposte' => 'Nei piani Pro e Business',
+    'assistente-ai' => 'Add-on mensile o annuale, su qualsiasi piano',
+    'sistema-tessera-sanitaria' => 'In arrivo · [data da definire]',
+];
+/** Funzioni non ancora disponibili: niente "Prova gratis", c'è la lista d'attesa. */
+$comingSoon = ['sistema-tessera-sanitaria'];
+
+/** Modulo "avvisami" per il Sistema TS, finché l'invio non è attivo. */
+function fb_sts_waitlist(): string
+{
+    return fb_block('form-contact', [
+        'anchor' => 'avvisami',
+        'title' => 'Ti avvisiamo quando il *Sistema TS* è attivo.',
+        'text' => "Lasciaci nome, email e la tua professione: ti scriviamo appena l'invio al Sistema Tessera Sanitaria è disponibile in Feesbee.",
+        'form_name' => 'attesa sistema ts',
+        'show_topics' => false,
+        'button' => 'Avvisami',
+        'success' => 'Grazie! Ti scriviamo appena è attivo.',
+    ]);
+}
 
 $indexContent = fb_block('hero-minimal', [
     'title' => 'Tutto quello che serve per fatturare, *e niente di più*.',
@@ -617,7 +725,7 @@ foreach ($groups as $groupName => $features) {
         $cards[] = ['icon' => $icon, 'title' => $title, 'text' => $subtitle, 'link' => fb_link($title, '/funzionalita/' . $slug . '/')];
     }
     if ($groupName === end($groupNames)) {
-        $cards[] = ['icon' => 'sparkle', 'title' => 'Altro in arrivo', 'text' => 'Scopri cosa stiamo costruendo →', 'link' => fb_link('Altro in arrivo', '/guide/')];
+        $cards[] = ['icon' => 'sparkle', 'title' => 'Altro in arrivo', 'text' => 'Scopri cosa stiamo costruendo →', 'link' => fb_link('Altro in arrivo', '/roadmap/')];
     }
     $indexContent .= fb_block('features-grid', ['eyebrow' => $groupName, 'title' => '', 'columns' => '4', 'cards' => $cards]);
 }
@@ -625,14 +733,14 @@ $indexContent .= fb_block('integrations', [
     'eyebrow' => 'Collegamenti',
     'title' => 'Collegato ai servizi che *contano*.',
     'items' => [
-        ['title' => 'Sistema di Interscambio', 'text' => 'Invio e ricezione delle fatture elettroniche. [Tramite intermediario accreditato: da verificare]'],
-        ['title' => 'Sistema Tessera Sanitaria', 'text' => 'Invio delle spese sanitarie, in tempo reale o una volta al giorno.'],
-        ['title' => 'Camera di Commercio', 'text' => 'Dati aziendali per le anagrafiche, visure e bilanci.'],
-        ['title' => 'Stripe', 'text' => 'Ricariche del wallet per i servizi a consumo.'],
+        ['title' => 'Sistema di Interscambio', 'text' => 'Invio e ricezione delle fatture elettroniche, tramite un intermediario accreditato.'],
+        ['title' => 'Camera di Commercio', 'text' => 'Dati aziendali per le anagrafiche, visure, bilanci e affidabilità dei clienti.'],
+        ['title' => 'Stripe', 'text' => 'Incasso online delle tue fatture e ricariche del wallet.'],
+        ['title' => 'Sistema Tessera Sanitaria', 'text' => 'In arrivo: invio delle spese sanitarie.'],
     ],
 ])
     . fb_trust();
-fb_page(['title' => 'Funzionalità', 'slug' => 'funzionalita', 'order' => 1, 'seo' => ['Funzionalità del software di fatturazione elettronica – Feesbee', 'Fatture attive e passive, documenti, Tessera Sanitaria, report, previsione imposte, visure e bilanci: tutte le funzioni di Feesbee in una pagina.']],
+fb_page(['title' => 'Funzionalità', 'slug' => 'funzionalita', 'order' => 1, 'seo' => ['Funzionalità del software di fatturazione elettronica – Feesbee', 'Fatture attive e passive, note di credito, incasso online, solleciti, report, previsione imposte, visure e bilanci: tutte le funzioni di Feesbee in una pagina.']],
     $indexContent . fb_cta());
 
 // Sezioni in più su alcune funzionalità, perché le pagine non sembrino tutte uguali.
@@ -641,9 +749,9 @@ $featureExtras = [
         'title' => 'Ogni fattura fa lo stesso viaggio. *Lo segui da qui.*',
         'steps' => [
             ['label' => '01 · scrivi', 'title' => 'Cliente, righe, fatto', 'text' => 'Dati dalla Camera di Commercio, prezzi dal tuo catalogo.'],
-            ['label' => '02 · controlla', 'title' => 'IVA e totali', 'text' => 'Imponibile, IVA e totale calcolati mentre compili. [Bollo e ritenute automatici: da verificare]'],
+            ['label' => '02 · controlla', 'title' => 'IVA e totali', 'text' => 'Imponibile, IVA, bollo, cassa e ritenuta calcolati mentre compili.'],
             ['label' => '03 · sdi', 'title' => 'Parte in un clic', 'text' => 'La fattura va allo SdI e ne segui lo stato dalla dashboard.'],
-            ['label' => '04 · archivio', 'title' => 'Resta in archivio', 'text' => 'La ritrovi filtrando per periodo, anche tra un anno.'],
+            ['label' => '04 · incassa', 'title' => 'Pagata, anche online', 'text' => 'Link di pagamento, QR per il bonifico e solleciti automatici.'],
         ],
     ])
         . fb_block('sdi-error-codes', [
@@ -662,25 +770,37 @@ $featureExtras = [
         'text' => 'Il calcolatore del forfettario ti dà una stima in 30 secondi, senza registrarti.',
         'cta' => fb_link('Apri il calcolatore', '/risorse/calcolatore-forfettario/'),
     ]),
-    'sistema-tessera-sanitaria' => fb_block('steps-vertical', [
-        'title' => 'Come funziona l\'invio',
-        'items' => [
-            ['title' => 'Registri la prestazione', 'text' => 'Una volta sola: la stessa registrazione serve per la fattura e per il Sistema TS.'],
-            ['title' => 'Scegli quando inviare', 'text' => 'In tempo reale o tutti insieme una volta al giorno.'],
-            ['title' => 'Controlli lo storico', 'text' => 'Ogni trasmissione resta in archivio, con data e contenuto.'],
-        ],
-    ]),
+    'sistema-tessera-sanitaria' => fb_sts_waitlist(),
     'dashboard' => fb_block('features-screenshot-callouts', [
         'title' => 'Cosa vedi appena entri',
         'points' => [
             ['title' => 'Fatturato del periodo', 'text' => 'Il totale delle fatture emesse, filtrabile per periodo.', 'x' => 18, 'y' => 22],
             ['title' => 'Andamento mensile', 'text' => 'Il grafico mese per mese.', 'x' => 62, 'y' => 48],
-            ['title' => 'Codice destinatario', 'text' => 'Sempre a portata di mano, da dare ai fornitori.', 'x' => 80, 'y' => 16],
+            ['title' => 'Invii del piano', 'text' => 'Quanti invii allo SdI hai usato e quanti ne restano.', 'x' => 80, 'y' => 16],
         ],
+    ]),
+    'incasso-online' => fb_block('steps', [
+        'eyebrow' => 'Come funziona',
+        'title' => 'Tre passi, *una volta sola*.',
+        'steps' => [
+            ['title' => 'Colleghi Stripe', 'text' => 'Da Impostazioni › Incassi online, con il tuo account Stripe.'],
+            ['title' => 'Mandi la fattura', 'text' => 'Nel link e nel PDF compare «Paga ora», con il QR.'],
+            ['title' => 'Il cliente paga', 'text' => 'Il pagamento si registra da solo e la fattura risulta incassata.'],
+        ],
+    ]),
+    'assistente-ai' => fb_block('cta-inline', [
+        'title' => 'I dati restano tuoi.',
+        'text' => "L'assistente vede solo i dati della tua azienda e solo quelli che il tuo ruolo può vedere. [Fornitore AI e trattamento dei dati: vedi privacy policy, da completare]",
+        'cta' => fb_link('Sicurezza e dati', '/sicurezza/'),
+    ]),
+    'team-e-ruoli' => fb_block('cta-inline', [
+        'title' => 'E il commercialista?',
+        'text' => "Ha un'area tutta sua, gratuita: vede fatture e documenti senza occupare un posto utente.",
+        'cta' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
     ]),
     'visure-e-bilanci' => fb_block('pricing-addons', [
         'title' => 'Paghi solo quello che scarichi',
-        'text' => 'Con il credito del wallet, ricaricabile con Stripe. Nessun abbonamento in più.',
+        'text' => 'Con il credito del wallet o con la carta. Nessun abbonamento in più.',
         'items' => [
             ['title' => 'Visura camerale', 'text' => 'Ordinaria, in PDF', 'price' => '[x,xx €]'],
             ['title' => 'Visura camerale storica', 'text' => 'Con le variazioni nel tempo', 'price' => '[x,xx €]'],
@@ -692,27 +812,29 @@ $featureExtras = [
 $order = 0;
 foreach ($groups as $groupName => $features) {
     foreach ($features as [$slug, $title, $subtitle, $icon, $seo, $h1, $sub, $does, $detail]) {
+        $soon = in_array($slug, $comingSoon, true);
         fb_page(['title' => $title, 'slug' => $slug, 'parent' => 'funzionalita', 'order' => ++$order, 'seo' => $seo],
             fb_block('hero-split', [
-                'eyebrow' => $groupName,
+                'eyebrow' => $soon ? 'In arrivo' : $groupName,
                 'breadcrumb' => true,
                 'title' => $h1,
                 'text' => $sub,
-                'primary' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
-                'secondary' => fb_link('Vedi i prezzi', '/prezzi/'),
+                'primary' => $soon ? fb_link('Avvisami', '#avvisami') : fb_link('Prova gratis 30 giorni', FB_REGISTER),
+                'secondary' => $soon ? fb_link('Cosa fa già Feesbee', '/funzionalita/') : fb_link('Vedi i prezzi', '/prezzi/'),
+                'note' => $featureNotes[$slug] ?? '',
             ])
             . fb_block('features-grid', [
-                'eyebrow' => 'Cosa fa',
+                'eyebrow' => $soon ? 'Cosa farà' : 'Cosa fa',
                 'title' => '',
                 'columns' => '3',
                 'background' => 'sand',
                 'cards' => array_map(static fn (string $point): array => ['icon' => 'check', 'title' => $point], $does),
             ])
             . fb_block('features-alternating', [
-                'rows' => [['eyebrow' => 'Il dettaglio che conta', 'title' => $detail[0], 'text' => $detail[1], 'image' => '']],
+                'rows' => [['eyebrow' => $soon ? 'A che punto siamo' : 'Il dettaglio che conta', 'title' => $detail[0], 'text' => $detail[1], 'image' => '']],
             ])
             . ($featureExtras[$slug] ?? '')
-            . fb_cta());
+            . ($soon ? '' : fb_cta()));
     }
 }
 
@@ -730,7 +852,7 @@ fb_page(['title' => 'Per chi è', 'slug' => 'per-chi-e', 'order' => 2, 'seo' => 
         'cards' => [
             ['icon' => 'briefcase', 'title' => 'Professionisti e forfettari', 'text' => 'Fatture, incassi e stima delle tasse del regime forfettario, senza fogli Excel.', 'link' => fb_link('Professionisti e forfettari', '/per-chi-e/professionisti-e-forfettari/')],
             ['icon' => 'users', 'title' => 'PMI e startup', 'text' => "Preventivi, DDT, fatture attive e passive e report su costi e ricavi per tutta l'azienda.", 'link' => fb_link('PMI e startup', '/per-chi-e/pmi-e-startup/')],
-            ['icon' => 'heart', 'title' => 'Operatori sanitari', 'text' => 'Fatture ai pazienti e invio delle spese al Sistema Tessera Sanitaria dallo stesso posto.', 'link' => fb_link('Operatori sanitari', '/per-chi-e/operatori-sanitari/')],
+            ['icon' => 'heart', 'title' => 'Operatori sanitari', 'text' => "L'invio delle spese al Sistema Tessera Sanitaria è in arrivo. Lascia l'email e ti avvisiamo.", 'link' => fb_link('Operatori sanitari', '/per-chi-e/operatori-sanitari/')],
             ['icon' => 'files', 'title' => 'Studi commercialisti', 'text' => "Il cliente ti invita, tu vedi gratis fatture e documenti di tutti i tuoi clienti in un'unica area.", 'link' => fb_link('Studi commercialisti', '/per-chi-e/commercialisti/')],
         ],
     ])
@@ -758,7 +880,7 @@ fb_page(['title' => 'Professionisti e forfettari', 'slug' => 'professionisti-e-f
         ['document', 'Fatture in pochi passaggi', 'Scegli cliente e servizio, invia allo SdI, la fattura resta in archivio.'],
         ['users', 'Clienti dalla partita IVA', 'I dati arrivano dalla Camera di Commercio, tu non ricopi niente.'],
         ['calendar', 'Incassi sotto controllo', 'Dashboard e calendario ti dicono chi ha pagato e chi no.'],
-        ['percent', 'Tasse senza sorprese', 'La previsione imposte stima quanto dovrai versare, regime forfettario compreso.'],
+        ['percent', 'Tasse senza sorprese', 'La previsione imposte (piani Pro e Business) stima quanto dovrai versare, regime forfettario compreso.'],
     ])
     . fb_block('content-split', [
         'title' => 'In ogni momento sai:',
@@ -768,7 +890,7 @@ fb_page(['title' => 'Professionisti e forfettari', 'slug' => 'professionisti-e-f
     ])
     . fb_block('content-split', [
         'title' => 'Lo usano consulenti, freelance, sviluppatori, designer e professionisti sanitari.',
-        'text' => "Se emetti fatture con la tua partita IVA, Feesbee è pensato per te. Se il tuo lavoro è in ambito sanitario, c'è anche l'invio al Sistema TS.",
+        'text' => "Se emetti fatture con la tua partita IVA, Feesbee è pensato per te. Se lavori in ambito sanitario, l'invio al Sistema TS è in arrivo.",
         'link' => fb_link('Inizia la prova gratuita', FB_REGISTER),
         'link_style' => 'button',
     ])
@@ -792,16 +914,18 @@ fb_page(['title' => 'PMI e startup', 'slug' => 'pmi-e-startup', 'parent' => 'per
         ['files', 'Documenti commerciali', 'Preventivi, ordini, proforma e DDT con gli stessi dati della fattura.'],
         ['users', 'Clienti e fornitori', 'Anagrafiche dalla partita IVA o create dalle fatture ricevute.'],
         ['box', 'Catalogo', 'Prodotti e servizi con prezzo e IVA, pronti da inserire.'],
+        ['send', 'Incassi e solleciti', 'Pagamento online dalla fattura, solleciti automatici e scadenze in calendario.'],
+        ['shield', 'Team e ruoli', 'Più persone al lavoro, e solo chi può invia allo SdI.'],
     ])
     . fb_block('content-split', [
         'title' => 'I numeri che chiede il tuo socio, senza chiederli al commercialista:',
         'text' => '',
-        'items' => "fatturato e costi del periodo\nmargine operativo e saldo di cassa\nclienti che pagano in ritardo\nfornitori su cui spendi di più",
+        'items' => "fatturato e costi del periodo\nmargine operativo e saldo di cassa\nclienti che pagano in ritardo\nfornitori su cui spendi di più\n(report nei piani Pro e Business)",
         'background' => 'sand',
     ])
     . fb_block('content-split', [
         'title' => 'Per piccole imprese, startup, società di servizi, agenzie e studi.',
-        'text' => 'Il piano Advanced include fino a 800 fatture: abbastanza per la maggior parte delle piccole aziende.',
+        'text' => "Il piano Business include 800 fatture l'anno e fino a 10 membri del team, con ruoli diversi: chi prepara le fatture, chi le invia, chi guarda soltanto.",
         'link' => fb_link('Confronta i piani', '/prezzi/'),
         'link_style' => 'button',
     ])
@@ -816,31 +940,30 @@ fb_page(['title' => 'PMI e startup', 'slug' => 'pmi-e-startup', 'parent' => 'per
     . fb_trust()
     . fb_cta());
 
-fb_page(['title' => 'Operatori sanitari', 'slug' => 'operatori-sanitari', 'parent' => 'per-chi-e', 'order' => 3, 'seo' => ['Fatture e invio al Sistema Tessera Sanitaria – Feesbee', 'Per medici, dentisti, psicologi e fisioterapisti: fatture e invio delle spese al Sistema Tessera Sanitaria dallo stesso software.']],
+// Il Sistema TS non è ancora nell'app (TASK-017, post-lancio): la pagina raccoglie i contatti.
+fb_page(['title' => 'Operatori sanitari', 'slug' => 'operatori-sanitari', 'parent' => 'per-chi-e', 'order' => 3, 'seo' => ['Fatture e Sistema Tessera Sanitaria: in arrivo – Feesbee', "Per medici, dentisti, psicologi e fisioterapisti: l'invio delle spese al Sistema Tessera Sanitaria da Feesbee è in arrivo. Lascia l'email, ti avvisiamo."]],
     fb_block('hero-split', [
-        'title' => 'Fatture e Sistema Tessera Sanitaria, in *un solo software*.',
-        'text' => 'Registri la prestazione una volta. Feesbee la usa per la fattura e per l\'invio al Sistema TS, in tempo reale o a fine giornata.',
-        'primary' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
-        'secondary' => fb_link('Vedi i prezzi', '/prezzi/'),
+        'eyebrow' => 'In arrivo',
+        'title' => 'Fatture e Sistema Tessera Sanitaria, presto in *un solo software*.',
+        'text' => "Stiamo lavorando all'invio delle spese sanitarie al Sistema TS da Feesbee. Oggi non è ancora attivo: lasciaci l'email e ti avvisiamo appena puoi usarlo.",
+        'primary' => fb_link('Avvisami', '#avvisami'),
+        'secondary' => fb_link('Cosa fa già Feesbee', '/funzionalita/'),
+        'note' => '[Data di attivazione: da definire]',
     ])
-    . fb_points('Meno tempo sulle comunicazioni obbligatorie.', [
-        ['files', 'Prestazioni in archivio', 'Le registri in Feesbee e restano consultabili.'],
-        ['heart', 'Invio al Sistema TS', 'Diretto dalla piattaforma, senza un secondo programma.'],
-        ['clock', 'Quando vuoi tu', 'In tempo reale o tutti insieme a fine giornata.'],
+    . fb_points('Cosa stiamo costruendo', [
+        ['files', 'Una registrazione sola', 'La prestazione serve per la fattura e per il Sistema TS.'],
+        ['heart', 'Invio al Sistema TS', 'Dalla piattaforma, senza un secondo programma.'],
         ['calendar', 'Storico degli invii', 'Sai cosa hai trasmesso e quando.'],
+        ['users', 'Commercialista collegato', 'Vede fatture e documenti nella sua area Studio, gratis.'],
     ])
     . fb_block('content-split', [
-        'title' => 'Lo usano medici, dentisti, psicologi, fisioterapisti e altri operatori sanitari.',
-        'text' => '',
+        'title' => 'Fatturi anche ad aziende ed enti?',
+        'text' => "Per le fatture elettroniche verso aziende, enti e altri professionisti Feesbee funziona già oggi, con invio allo SdI, incassi e solleciti.",
+        'link' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
+        'link_style' => 'button',
         'background' => 'sand',
     ])
-    . fb_block('cta-inline', [
-        'title' => 'Ti interessa solo il Sistema TS?',
-        'text' => 'Abbiamo una pagina dedicata a come funziona l\'invio delle spese sanitarie.',
-        'cta' => fb_link('Come funziona l\'invio', '/funzionalita/sistema-tessera-sanitaria/'),
-    ])
-    . fb_guarantee()
-    . fb_cta(['title' => "Prova l'invio al *Sistema TS* gratis per 30 giorni."]));
+    . fb_sts_waitlist());
 
 $fbStudioFaqs = fb_faqs(['commercialisti' => 'Commercialisti'], [
     'commercialisti' => [
@@ -850,7 +973,7 @@ $fbStudioFaqs = fb_faqs(['commercialisti' => 'Commercialisti'], [
         ['Posso modificare le fatture dei miei clienti?', "No: di base l'accesso è in sola lettura. Vedi e scarichi fatture, documenti e allegati, ma non modifichi i dati del cliente. [In arrivo, da confermare: se il cliente lo autorizza, potrai anche operare per suo conto.]"],
         ['Come si interrompe il collegamento?', "Lo decide il cliente, da Impostazioni › Commercialista: l'invito vale 7 giorni e si può revocare in qualsiasi momento. [Scollegare lo studio dopo l'accettazione: da confermare.]"],
         ['Posso far lavorare i miei collaboratori?', "Sì. Dall'area Studio inviti i collaboratori dello studio e scegli il ruolo: Editor o Viewer."],
-        ['Il mio cliente non usa ancora Feesbee. Come fa?', 'Lo prova gratis per 30 giorni con tutte le funzioni, e il trasloco dei dati dal vecchio gestionale lo facciamo noi. Poi ti invita dalle impostazioni.'],
+        ['Il mio cliente non usa ancora Feesbee. Come fa?', 'Lo prova gratis per 30 giorni, senza carta, e i dati del vecchio gestionale li importa da solo o li importiamo noi. Poi ti invita dalle impostazioni.'],
     ],
 ]);
 
@@ -889,7 +1012,7 @@ fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent'
         'eyebrow' => 'Per il tuo cliente',
         'title' => 'Incluso in ogni piano, *anche Basic*.',
         'text' => 'Collegare il commercialista non costa nulla in più e non occupa un utente del piano: lo studio ha un accesso suo.',
-        'items' => "Disponibile su Basic, Premium e Advanced\nNon occupa un posto utente\nUn solo studio collegato per azienda\nInvito revocabile in qualsiasi momento",
+        'items' => "Disponibile su Basic, Pro e Business\nNon occupa un posto utente\nUn solo studio collegato per azienda\nInvito revocabile in qualsiasi momento",
         'link' => fb_link('Vedi i piani', '/prezzi/'),
         'background' => 'sand',
     ])
@@ -933,18 +1056,18 @@ if ($fbOldTerm) {
 
 fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezzi software fatturazione elettronica da 4,99 € – Feesbee', 'Tre piani da 4,99 €, 12,99 € e 21,99 € al mese + IVA. Stesse funzioni, cambia il numero di fatture. 30 giorni gratis, nessun vincolo.']],
     fb_block('pricing-cards', [
-        'title' => 'Tre piani. Cambia solo *quante fatture* fai.',
+        'title' => 'Tre piani, *prezzi chiari*.',
         'heading_h1' => true,
-        'text' => 'Tutte le funzioni sono incluse in ogni piano. Provi gratis per 30 giorni, poi scegli. Annuale: risparmi fino al 15%.',
+        'text' => "Provi gratis per 30 giorni, senza carta, poi scegli. Le fatture incluse sono all'anno. Annuale: risparmi fino al 15%.",
         'includes_title' => 'In tutti i piani',
-        'includes' => "Fatture elettroniche attive e passive\nPreventivi, ordini, proforma e DDT\nClienti e fornitori\nProdotti e servizi\nReport e statistiche\nPrevisione imposte\nPersonalizzazione dei documenti",
-        'note' => 'Visure e bilanci si pagano a consumo con il wallet. Migrazione dati dal tuo vecchio gestionale: la facciamo noi.',
+        'includes' => "Fatture elettroniche attive e passive\nNote di credito e autofatture\nPreventivi, ordini, proforma e DDT\nFatture ricorrenti, solleciti e incasso online\nClienti, fornitori, catalogo e registro spese\nAccesso gratuito del commercialista\nPersonalizzazione dei documenti",
+        'note' => "Ti servono più fatture? Pacchetti da 10, 50 o 100 invii. Visure, bilanci e affidabilità clienti si pagano a consumo. L'assistente AI è un add-on.",
     ])
     . fb_trust()
     . fb_block('pricing-table', [
         'title' => 'Confronta i piani',
         'rows' => fb_plan_rows(),
-        'note' => 'Prezzi IVA esclusa. Visure e bilanci si pagano a consumo con il wallet.',
+        'note' => 'Prezzi IVA esclusa. Le fatture incluse sono invii allo SdI in un anno; le autofatture non contano. Durante la prova: fino a 30 invii.',
     ])
     . fb_guarantee()
     . fb_block('pricing-studio', [
@@ -967,8 +1090,9 @@ $migrationMail = '#richiesta-migrazione';
 fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4, 'seo' => ['Cambia software di fatturazione senza perdere i dati – Feesbee', 'Passa a Feesbee dal tuo gestionale attuale: importiamo noi clienti, storico fatture e catalogo prodotti. Richiedi la migrazione.']],
     fb_block('hero-split', [
         'title' => 'Cambia gestionale senza ricominciare *da zero*.',
-        'text' => 'Ci dici quale software usi, noi trasferiamo clienti, fatture e catalogo in Feesbee. Al primo accesso trovi già tutto lo storico.',
+        'text' => 'Importi da solo le fatture XML e il file Excel dei clienti, oppure ci dici quale software usi e trasferiamo noi clienti, fatture e catalogo. Al primo accesso trovi già lo storico.',
         'primary' => fb_link('Richiedi la migrazione', $migrationMail),
+        'secondary' => fb_link('Importa da solo', '/funzionalita/importazione-dati/'),
         'note' => '[Gratuita / inclusa nei piani: da confermare] · [Tempo medio: X giorni lavorativi]',
     ])
     . fb_points('Cosa portiamo in Feesbee', [
@@ -976,6 +1100,8 @@ fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4
         ['document', 'Fatture', 'Lo storico, consultabile come prima.'],
         ['box', 'Prodotti e servizi', 'Il catalogo con prezzi e aliquote.'],
         ['search', 'Altri dati', 'Dipende dal tuo gestionale: chiedici e verifichiamo.'],
+        ['inbox', 'Fai da te', 'Fatture XML, ZIP o .p7m e anagrafiche da CSV o Excel, senza doppioni.'],
+        ['check', 'Numerazione che continua', 'Serie e numeri proseguono da dove eri rimasto. [Per le migrazioni fatte dal team: da confermare]'],
     ])
     . fb_block('steps', [
         'eyebrow' => '',
@@ -1130,7 +1256,7 @@ fb_page(['title' => 'Supporto', 'slug' => 'supporto', 'order' => 8, 'seo' => ['A
     . fb_block('content-split', [
         'title' => 'Possiamo aiutarti con',
         'text' => '',
-        'items' => "l'uso della piattaforma\ndubbi sulla fatturazione elettronica e sulle fatture scartate\nla migrazione dei dati dal tuo vecchio gestionale\nl'apertura della partita IVA [verificare se è un servizio offerto e a quali condizioni]",
+        'items' => "l'uso della piattaforma\ndubbi sulla fatturazione elettronica e sulle fatture scartate\nla migrazione dei dati dal tuo vecchio gestionale\nl'apertura della partita IVA [verificare se è un servizio offerto e a quali condizioni]\n\nSe usi già Feesbee, puoi aprire una richiesta anche dall'app, dal menu Assistenza.",
     ])
     . fb_block('form-contact', [
         'title' => 'Raccontaci di cosa hai bisogno',
@@ -1141,7 +1267,7 @@ fb_page(['title' => 'Supporto', 'slug' => 'supporto', 'order' => 8, 'seo' => ['A
         'button' => 'Scrivi al supporto',
     ]));
 
-fb_page(['title' => 'Domande frequenti', 'slug' => 'faq', 'order' => 9, 'seo' => ['Domande frequenti su Feesbee e fatturazione elettronica', 'Prova gratuita, prezzi, SdI, fatture passive, Sistema Tessera Sanitaria e migrazione: le risposte alle domande più comuni su Feesbee.']],
+fb_page(['title' => 'Domande frequenti', 'slug' => 'faq', 'order' => 9, 'seo' => ['Domande frequenti su Feesbee e fatturazione elettronica', 'Prova gratuita, prezzi, SdI, fatture passive, incassi, commercialista e migrazione: le risposte alle domande più comuni su Feesbee.']],
     fb_block('hero-minimal', [
         'title' => 'Domande frequenti',
         'subtitle' => 'Non trovi la risposta? Scrivici in fondo alla pagina.',
@@ -1149,6 +1275,7 @@ fb_page(['title' => 'Domande frequenti', 'slug' => 'faq', 'order' => 9, 'seo' =>
     ])
     . fb_block('faq', ['title' => 'Generali', 'category' => $faqTerms['generali'], 'limit' => 20])
     . fb_block('faq', ['title' => 'Fatturazione', 'category' => $faqTerms['fatturazione'], 'limit' => 20])
+    . fb_block('faq', ['title' => 'Piani e prezzi', 'category' => $faqTerms['prezzi'], 'limit' => 20])
     . fb_block('content-split', [
         'title' => 'Non trovi la risposta?',
         'text' => 'Scrivici: ti risponde una persona.',
@@ -1231,13 +1358,22 @@ function fb_menu(string $name, string $location, array $items): void
 
 $featureColumns = [];
 foreach ($groups as $groupName => $features) {
-    $featureColumns[] = [$groupName, '#', '', array_map(static fn (array $f): array => [$f[1], 'funzionalita/' . $f[0]], $features)];
+    // Il pannello ha quattro colonne: i servizi extra vanno sotto "Capire i numeri" e alcune voci restano solo nella pagina indice.
+    if ($groupName === 'Servizi extra') {
+        continue;
+    }
+    if ($groupName === 'Capire i numeri') {
+        $groupName = 'Numeri e servizi';
+        $features = array_merge($features, $groups['Servizi extra']);
+    }
+    $features = array_filter($features, static fn (array $f): bool => !in_array($f[0], ['fornitori', 'report-fornitori', 'wallet', 'personalizzazione', 'calendario'], true));
+    $featureColumns[] = [$groupName, '#', '', array_map(static fn (array $f): array => [$f[1], 'funzionalita/' . $f[0]], array_values($features))];
 }
 $featureColumns[] = ['Tutte le funzionalità', 'funzionalita', 'mega-footer'];
 $audiences = [
     ['Professionisti e forfettari', 'per-chi-e/professionisti-e-forfettari', '', [], 'Fatture, incassi e tasse del forfettario'],
     ['PMI e startup', 'per-chi-e/pmi-e-startup', '', [], 'Tutto il ciclo commerciale, in ordine'],
-    ['Operatori sanitari', 'per-chi-e/operatori-sanitari', '', [], 'Fatture e Sistema Tessera Sanitaria'],
+    ['Operatori sanitari', 'per-chi-e/operatori-sanitari', '', [], 'Sistema Tessera Sanitaria: in arrivo'],
     ['Studi commercialisti', 'per-chi-e/commercialisti', '', [], 'Area Studio gratuita su invito del cliente'],
 ];
 

@@ -40,11 +40,21 @@ WP_CLI::log('Glossario: ' . count($glossary) . ' voci');
 
 /* ------------------------------------------------------------------ novità (CPT) */
 
+// Novità: funzioni già nell'app (dicembre 2026). Date = completamento nello sviluppo, [da allineare alla data di lancio].
 $updates = [
-    ['novita-placeholder-1', '[Nome della novità]', '[Cosa cambia per chi usa Feesbee, in due o tre frasi. Da scrivere con il team prodotto.]', '2026-12-01 09:00:00'],
-    ['novita-placeholder-2', '[Miglioramento]', '[Descrizione breve del miglioramento.]', '2026-11-15 09:00:00'],
-    ['novita-placeholder-3', '[Correzione]', '[Descrizione breve della correzione.]', '2026-11-01 09:00:00'],
+    ['note-di-credito-in-un-clic', 'Note di credito in un clic', "Da una fattura accettata dallo SdI crei la nota di credito già collegata, totale o parziale. Per reverse charge e acquisti dall'estero ci sono le autofatture TD16–TD29, che non consumano invii.", '2026-12-01 09:00:00'],
+    ['incasso-online-con-stripe', 'Incasso online con Stripe', 'Colleghi il tuo account Stripe e ogni fattura ha il suo «Paga ora», nel link e nel QR del PDF. Il pagamento si registra da solo. Nel PDF puoi mettere anche il QR per il bonifico.', '2026-11-30 09:00:00'],
+    ['solleciti-e-fatture-ricorrenti', 'Solleciti automatici e fatture ricorrenti', "I solleciti partono da soli a 7, 15 e 30 giorni dalla scadenza e si fermano quando il cliente paga. Le fatture ricorrenti preparano la bozza a ogni periodo: l'invio resta a te.", '2026-11-26 09:00:00'],
+    ['preventivi-accettati-online', 'Preventivi accettati online', "Mandi il preventivo con un link: il cliente lo accetta o lo rifiuta online, anche con la firma. Feesbee salva data, ora e firma come prova.", '2026-11-27 09:00:00'],
+    ['import-xml-e-anagrafiche', 'Import di fatture XML e anagrafiche da Excel', 'Importi da solo le fatture XML, ZIP e firmate .p7m, e clienti e prodotti da CSV o Excel. Niente doppioni, esito riga per riga.', '2026-11-27 09:00:00'],
+    ['area-studio-commercialisti', 'Area Studio per i commercialisti', "Il cliente invita il commercialista da Impostazioni › Commercialista: lo studio vede gratis fatture e documenti di tutti i suoi clienti in un'unica area.", '2026-11-04 09:00:00'],
 ];
+// Segnaposto delle prime versioni: nel cestino.
+foreach (['novita-placeholder-1', 'novita-placeholder-2', 'novita-placeholder-3'] as $fbOldSlug) {
+    foreach (get_posts(['post_type' => 'novita', 'name' => $fbOldSlug, 'post_status' => 'publish', 'numberposts' => 1]) as $fbOld) {
+        wp_trash_post($fbOld->ID);
+    }
+}
 foreach ($updates as [$slug, $title, $text, $date]) {
     fb_post(['type' => 'novita', 'title' => $title, 'slug' => $slug, 'excerpt' => $text, 'content' => fb_prose($text), 'date' => $date]);
 }
@@ -219,6 +229,10 @@ Sì, il bollo si può addebitare al cliente in fattura: non è soggetto a IVA.
 - Il catalogo di prodotti e servizi
 
 Altri dati dipendono da cosa permette di esportare il tuo gestionale: chiedici e verifichiamo.
+
+## Se preferisci fare da solo
+
+Le fatture in XML (anche in ZIP o firmate .p7m) e le anagrafiche di clienti e prodotti in CSV o Excel le importi tu, dalla sezione Importazioni: Feesbee evita i doppioni e ti dà un esito riga per riga.
 
 ## Come funziona
 
