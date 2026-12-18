@@ -419,13 +419,6 @@ fb_page(['title' => 'Webinar ed eventi', 'slug' => 'webinar', 'parent' => 'risor
         'text' => '[Di cosa si parla, in una riga. Data da definire.]',
         'cta' => fb_link('[Iscriviti]', '#iscrizione-webinar'),
     ])
-    . fb_block('event-card', [
-        'time' => '[ore 18:00]',
-        'badge' => 'Demo dal vivo',
-        'title' => '[Feesbee in 30 minuti]',
-        'text' => '[Una demo guidata con domande. Data da definire.]',
-        'cta' => fb_link('[Iscriviti]', '#iscrizione-webinar'),
-    ])
     . fb_block('video-section', [
         'title' => '[Registrazione del webinar precedente]',
         'chapters' => [

@@ -342,7 +342,7 @@ $faqTerms = fb_faqs(['generali' => 'Generali', 'fatturazione' => 'Fatturazione',
 /* ------------------------------------------------------------------ blocchi ricorrenti */
 
 // Solo fatti già nei copy approvati; quello che non è verificato resta tra parentesi quadre.
-const FB_TRUST = "Invio allo SdI incluso in ogni piano\nNessuna installazione: funziona dal browser\nPagamenti dei servizi con Stripe\nAssistenza in italiano, da persone\nDati su server Hetzner in Europa [Germania o Finlandia, da confermare]";
+const FB_TRUST = "Invio allo SdI incluso in ogni piano\nNessuna installazione: funziona dal browser\nPagamenti dei servizi con Stripe\nAssistenza in italiano, da persone\nDati su server Hetzner in Germania";
 
 function fb_trust(): string
 {

@@ -21,7 +21,7 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
         'title' => 'Come proteggiamo *i tuoi dati*.',
         'text' => '[Ogni voce va compilata con dati verificati dal team tecnico prima di pubblicare.]',
         'items' => [
-            ['title' => 'Server', 'text' => 'I dati sono su server Hetzner in Europa [Germania o Finlandia, da confermare].'],
+            ['title' => 'Server', 'text' => 'I dati sono su server Hetzner in Germania.'],
             ['title' => 'Backup', 'text' => '[Frequenza e durata dei backup]'],
             ['title' => 'Connessione cifrata', 'text' => "[HTTPS/TLS su tutto il sito e l'app: da confermare]"],
             ['title' => 'Verifica in due passaggi', 'text' => "Facoltativa per ogni utente, con app di autenticazione o codice via email, e codici di recupero."],
