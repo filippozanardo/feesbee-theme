@@ -18,7 +18,7 @@ $p = View::props([
         $c('Freelance e consulenti', 'Fatture veloci e stima delle tasse da forfettario.', '/per-chi-e/professionisti-e-forfettari/'),
         $c('Sanitari', 'Fatture e invii al Sistema TS insieme.', '/per-chi-e/operatori-sanitari/'),
         $c('PMI e startup', 'Preventivi, DDT, costi e ricavi.', '/per-chi-e/pmi-e-startup/'),
-        $c('Commercialisti', 'Programma Early Adopter per gli studi.', '/per-chi-e/commercialisti/'),
+        $c('Commercialisti', "Accesso gratuito ai documenti dei clienti.", '/per-chi-e/commercialisti/'),
     ],
 ], $args);
 ?>

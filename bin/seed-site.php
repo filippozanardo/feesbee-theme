@@ -20,6 +20,8 @@ if (!function_exists('acf_get_local_json_files') && !function_exists('get_field'
 
 const FB_REGISTER = 'https://app.feesbee.com/register';
 const FB_MAIL = 'info@feesbee.com';
+/** Area Studio per i commercialisti. [URL da confermare] */
+const FB_STUDIO = 'https://app.feesbee.com/studio';
 
 /* ------------------------------------------------------------------ helper */
 
@@ -409,29 +411,13 @@ function fb_roadmap_fields(): array
         'title' => 'A cosa stiamo lavorando',
         'released' => "Migrazione dati fatta dal nostro team
 Invio al Sistema Tessera Sanitaria
-[Altra funzione rilasciata]",
-        'progress' => "Area per gli studi commercialisti (programma Early Adopter)
+Area Studio per i commercialisti, gratuita su invito del cliente",
+        'progress' => "[Funzione]
 [Funzione]",
         'planned' => "[Funzione]
 [Funzione]",
         'note' => "Hai un'idea? Molte funzioni nascono da una richiesta.",
         'note_link' => fb_link('Scrivici', '/contatti/'),
-    ];
-}
-
-/** @return array<string, mixed> programma Early Adopter: le quattro aree in sviluppo dei copy approvati */
-function fb_early_adopter_fields(): array
-{
-    return [
-        'badge' => 'Programma Early Adopter',
-        'title' => 'Costruiamo gli strumenti per gli studi, *insieme a voi*.',
-        'items' => [
-            ['status' => 'In sviluppo', 'title' => 'Documenti dei clienti', 'text' => 'Fatture e documenti consultabili senza email o chiavette.'],
-            ['status' => 'In sviluppo', 'title' => 'Report pronti', 'text' => 'La situazione economica del cliente in una schermata.'],
-            ['status' => 'In sviluppo', 'title' => 'Dati in ordine', 'text' => 'Fatture, documenti e report organizzati per cliente.'],
-            ['status' => 'In sviluppo', 'title' => 'Collaborazione', 'text' => 'Meno scambi di file, più informazioni condivise.'],
-        ],
-        'cta' => fb_link('Candida il tuo studio', '/programma-early-adopter/#candidatura-early-adopter'),
     ];
 }
 
@@ -486,7 +472,7 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
             ['icon' => 'briefcase', 'title' => 'Professionisti e forfettari', 'text' => 'Fatture, incassi e stima delle tasse del regime forfettario, senza fogli Excel.', 'link' => fb_link('Professionisti e forfettari', '/per-chi-e/professionisti-e-forfettari/')],
             ['icon' => 'users', 'title' => 'PMI e startup', 'text' => "Preventivi, DDT, fatture attive e passive e report su costi e ricavi per tutta l'azienda.", 'link' => fb_link('PMI e startup', '/per-chi-e/pmi-e-startup/')],
             ['icon' => 'heart', 'title' => 'Operatori sanitari', 'text' => 'Fatture ai pazienti e invio delle spese al Sistema Tessera Sanitaria dallo stesso posto.', 'link' => fb_link('Operatori sanitari', '/per-chi-e/operatori-sanitari/')],
-            ['icon' => 'files', 'title' => 'Studi commercialisti', 'text' => 'In arrivo: accesso ai documenti dei clienti e report pronti. Entra nel programma Early Adopter.', 'link' => fb_link('Studi commercialisti', '/per-chi-e/commercialisti/')],
+            ['icon' => 'files', 'title' => 'Studi commercialisti', 'text' => "Il cliente ti invita, tu vedi gratis fatture e documenti di tutti i tuoi clienti in un'unica area.", 'link' => fb_link('Studi commercialisti', '/per-chi-e/commercialisti/')],
         ],
     ])
     . fb_block('content-split', [
@@ -745,7 +731,7 @@ fb_page(['title' => 'Per chi è', 'slug' => 'per-chi-e', 'order' => 2, 'seo' => 
             ['icon' => 'briefcase', 'title' => 'Professionisti e forfettari', 'text' => 'Fatture, incassi e stima delle tasse del regime forfettario, senza fogli Excel.', 'link' => fb_link('Professionisti e forfettari', '/per-chi-e/professionisti-e-forfettari/')],
             ['icon' => 'users', 'title' => 'PMI e startup', 'text' => "Preventivi, DDT, fatture attive e passive e report su costi e ricavi per tutta l'azienda.", 'link' => fb_link('PMI e startup', '/per-chi-e/pmi-e-startup/')],
             ['icon' => 'heart', 'title' => 'Operatori sanitari', 'text' => 'Fatture ai pazienti e invio delle spese al Sistema Tessera Sanitaria dallo stesso posto.', 'link' => fb_link('Operatori sanitari', '/per-chi-e/operatori-sanitari/')],
-            ['icon' => 'files', 'title' => 'Studi commercialisti', 'text' => 'In arrivo: accesso ai documenti dei clienti e report pronti. Entra nel programma Early Adopter.', 'link' => fb_link('Studi commercialisti', '/per-chi-e/commercialisti/')],
+            ['icon' => 'files', 'title' => 'Studi commercialisti', 'text' => "Il cliente ti invita, tu vedi gratis fatture e documenti di tutti i tuoi clienti in un'unica area.", 'link' => fb_link('Studi commercialisti', '/per-chi-e/commercialisti/')],
         ],
     ])
     . fb_cta());
@@ -856,35 +842,92 @@ fb_page(['title' => 'Operatori sanitari', 'slug' => 'operatori-sanitari', 'paren
     . fb_guarantee()
     . fb_cta(['title' => "Prova l'invio al *Sistema TS* gratis per 30 giorni."]));
 
-fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent' => 'per-chi-e', 'order' => 4, 'seo' => ['Feesbee per commercialisti: programma Early Adopter', "Stiamo costruendo gli strumenti per gli studi: accesso ai documenti dei clienti e report pronti. Entra nel programma Early Adopter."]],
+$fbStudioFaqs = fb_faqs(['commercialisti' => 'Commercialisti'], [
+    'commercialisti' => [
+        ["L'area Studio è gratuita?", "Sì. Per lo studio non c'è nessun abbonamento e nessun costo. Il collegamento con il commercialista è incluso in tutti i piani del cliente, anche Basic."],
+        ['Devo usare Feesbee per lo studio?', "No. Non serve che tu faccia le fatture con Feesbee: ti basta un account Studio gratuito per consultare i dati dei clienti che ti invitano."],
+        ['Quanti clienti posso seguire?', 'Quanti vuoi: uno studio può seguire un numero illimitato di clienti. Ogni azienda cliente collega un solo studio.'],
+        ['Posso modificare le fatture dei miei clienti?', "No: di base l'accesso è in sola lettura. Vedi e scarichi fatture, documenti e allegati, ma non modifichi i dati del cliente. [In arrivo, da confermare: se il cliente lo autorizza, potrai anche operare per suo conto.]"],
+        ['Come si interrompe il collegamento?', "Lo decide il cliente, da Impostazioni › Commercialista: l'invito vale 7 giorni e si può revocare in qualsiasi momento. [Scollegare lo studio dopo l'accettazione: da confermare.]"],
+        ['Posso far lavorare i miei collaboratori?', "Sì. Dall'area Studio inviti i collaboratori dello studio e scegli il ruolo: Editor o Viewer."],
+        ['Il mio cliente non usa ancora Feesbee. Come fa?', 'Lo prova gratis per 30 giorni con tutte le funzioni, e il trasloco dei dati dal vecchio gestionale lo facciamo noi. Poi ti invita dalle impostazioni.'],
+    ],
+]);
+
+fb_page(['title' => 'Studi commercialisti', 'slug' => 'commercialisti', 'parent' => 'per-chi-e', 'order' => 4, 'seo' => ['Area Studio gratuita per commercialisti – Feesbee', "Il tuo cliente ti invita e tu accedi gratis a fatture, documenti e spese di tutti i tuoi clienti in un'unica area. Nessun abbonamento per lo studio."]],
     fb_block('hero-split', [
-        'eyebrow' => 'In sviluppo',
-        'title' => 'I documenti dei tuoi clienti, *senza rincorrerli*.',
-        'text' => "Stiamo costruendo l'area studio di Feesbee: fatture e report dei clienti consultabili quando ti servono. Cerchiamo studi che la provino per primi.",
-        'primary' => fb_link('Candida il tuo studio', '#candidatura-studio'),
+        'eyebrow' => 'Per gli studi commercialisti',
+        'title' => 'Le fatture di tutti i tuoi clienti, *in un\'unica area*.',
+        'text' => "Il tuo cliente ti invita, tu accedi gratis a fatture e documenti di tutti i tuoi clienti in un'unica area: l'area Studio di Feesbee. Niente più file chiesti via email.",
+        'primary' => fb_link("Accedi all'area Studio", FB_STUDIO),
+        'secondary' => fb_link('Hai domande? Scrivici', '#domande-studio'),
+        'note' => 'Gratis per lo studio · Nessun abbonamento · Clienti illimitati',
     ])
-    . fb_points('Cosa stiamo costruendo', [
-        ['files', 'Documenti dei clienti', 'Fatture e documenti consultabili senza email o chiavette.'],
-        ['chart', 'Report pronti', 'La situazione economica del cliente in una schermata.'],
-        ['box', 'Dati in ordine', 'Fatture, documenti e report organizzati per cliente.'],
-        ['chat', 'Collaborazione', 'Meno scambi di file, più informazioni condivise.'],
+    . fb_block('steps', [
+        'eyebrow' => 'Come funziona',
+        'title' => 'Tre passi, *zero costi*.',
+        'steps' => [
+            ['title' => 'Il cliente ti invita', 'text' => "Da Impostazioni › Commercialista inserisce la tua email. L'invito vale 7 giorni e può revocarlo quando vuole."],
+            ['title' => "Crei l'account Studio gratis", 'text' => "Apri l'invito, crei il tuo account Studio (o entri con quello che hai già) e accetti."],
+            ['title' => 'Vedi fatture e documenti', 'text' => 'Il cliente compare nella tua area Studio, insieme a tutti gli altri clienti che ti hanno invitato.'],
+        ],
+    ])
+    . fb_block('features-grid', [
+        'eyebrow' => 'Cosa vedi',
+        'title' => 'Quello che ti serve, *senza chiederlo*.',
+        'columns' => '3',
+        'cards' => [
+            ['icon' => 'chart', 'title' => 'Una dashboard per tutti i clienti', 'text' => 'Scadenze, pagamenti scaduti, fatture passive da controllare e problemi con lo SdI, cliente per cliente.'],
+            ['icon' => 'document', 'title' => 'Fatture emesse e ricevute', 'text' => 'Per ogni cliente, con lo stato dello SdI sempre visibile.'],
+            ['icon' => 'files', 'title' => 'Documenti e spese', 'text' => 'Quello che il cliente registra in Feesbee, in ordine e consultabile quando ti serve.'],
+            ['icon' => 'inbox', 'title' => 'XML, PDF e allegati', 'text' => 'Scarichi i file originali che ti servono per la contabilità.'],
+            ['icon' => 'shield', 'title' => 'In sola lettura', 'text' => 'Di base vedi e scarichi, senza toccare i dati del cliente.'],
+            ['icon' => 'users', 'title' => 'Collaboratori dello studio', 'text' => 'Inviti i colleghi e scegli il ruolo: Editor o Viewer.'],
+        ],
     ])
     . fb_block('content-split', [
-        'title' => 'Cosa ottieni come Early Adopter',
-        'text' => '',
-        'items' => "accesso in anteprima alle funzioni per gli studi\nun canale diretto con chi sviluppa il prodotto\nvoce in capitolo su cosa costruiamo prima",
+        'eyebrow' => 'Per il tuo cliente',
+        'title' => 'Incluso in ogni piano, *anche Basic*.',
+        'text' => 'Collegare il commercialista non costa nulla in più e non occupa un utente del piano: lo studio ha un accesso suo.',
+        'items' => "Disponibile su Basic, Premium e Advanced\nNon occupa un posto utente\nUn solo studio collegato per azienda\nInvito revocabile in qualsiasi momento",
+        'link' => fb_link('Vedi i piani', '/prezzi/'),
         'background' => 'sand',
-        'link' => fb_link('Vuoi consigliare Feesbee ai clienti? Programma partner', '/partner-commercialisti/'),
     ])
+    . fb_block('faq', ['title' => 'Domande degli studi', 'category' => $fbStudioFaqs['commercialisti'], 'limit' => 10])
     . fb_block('form-contact', [
-        'anchor' => 'candidatura-studio',
-        'title' => 'Feesbee è nato da un commercialista e da uno sviluppatore.',
-        'text' => "Per questo vogliamo costruire l'area studio insieme a chi la userà ogni giorno. Scrivici il nome dello studio, quanti clienti seguite e cosa vorresti da Feesbee.",
-        'form_name' => 'early adopter studi',
+        'anchor' => 'domande-studio',
+        'title' => "Hai una domanda sull'area Studio?",
+        'text' => 'Scrivici: ti risponde una persona del team. Feesbee è nato da un commercialista e da uno sviluppatore.',
+        'form_name' => 'commercialisti',
         'show_topics' => false,
-        'button' => 'Candida il tuo studio',
-        'success' => 'Grazie! Ti scriviamo per i prossimi passi del programma.',
+        'show_phone' => true,
+        'button' => 'Invia la domanda',
+        'success' => 'Grazie! Ti rispondiamo al più presto.',
+    ])
+    . fb_cta([
+        'title' => 'Sei un cliente? *Invita il tuo commercialista*.',
+        'text' => 'Lo colleghi gratis da Impostazioni › Commercialista, su qualsiasi piano. Non hai ancora Feesbee? Provalo 30 giorni.',
+        'primary' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
+        'secondary' => fb_link('Vedi i prezzi', '/prezzi/'),
     ]));
+
+/*
+ * Programma partner ed Early Adopter: non esistono più (niente commissioni, l'area Studio c'è già).
+ * Le pagine e le FAQ già create vanno nel cestino (recuperabili); rilanciare non fa nulla.
+ */
+foreach (['partner-commercialisti', 'programma-early-adopter'] as $fbOldPath) {
+    $fbOld = get_page_by_path($fbOldPath);
+    if ($fbOld && $fbOld->post_status !== 'trash') {
+        wp_trash_post($fbOld->ID);
+        WP_CLI::log("Nel cestino /{$fbOldPath}/");
+    }
+}
+$fbOldTerm = get_term_by('slug', 'partner', 'faq_categoria');
+if ($fbOldTerm) {
+    foreach (get_posts(['post_type' => 'faq', 'post_status' => 'publish', 'numberposts' => -1, 'tax_query' => [['taxonomy' => 'faq_categoria', 'terms' => $fbOldTerm->term_id]]]) as $fbOldFaq) {
+        wp_trash_post($fbOldFaq->ID);
+    }
+}
 
 /* ------------------------------------------------------------------ prezzi e migrazione */
 
@@ -906,9 +949,9 @@ fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezz
     . fb_guarantee()
     . fb_block('pricing-studio', [
         'title' => 'Gestisci molti clienti o molte fatture?',
-        'text' => 'Per studi professionali e volumi alti stiamo preparando un piano su misura. [Condizioni da definire]',
+        'text' => "Per volumi alti stiamo preparando un piano su misura. [Condizioni da definire] Sei un commercialista? L'area Studio per seguire i tuoi clienti è gratuita.",
         'primary' => fb_link('Scrivici', '/contatti/'),
-        'secondary' => fb_link('Programma per gli studi', '/programma-early-adopter/'),
+        'secondary' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
     ])
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
     . fb_block('content-split', [
@@ -992,7 +1035,7 @@ fb_page(['title' => 'Chi siamo', 'slug' => 'chi-siamo', 'order' => 5, 'seo' => [
         'items' => [
             ['year' => '[Anno]', 'title' => "L'idea", 'text' => '[Il problema visto ogni giorno in studio: fatture sbagliate, software complicati.]'],
             ['year' => '[Anno]', 'title' => 'Il lancio', 'text' => '[Prima versione e primi clienti.]'],
-            ['year' => '[Anno]', 'title' => 'Oggi', 'text' => '[Dove siamo e cosa arriva: per esempio l\'area per gli studi.]'],
+            ['year' => '[Anno]', 'title' => 'Oggi', 'text' => '[Dove siamo e cosa arriva.]'],
         ],
     ])
     . fb_block('values', [
@@ -1138,7 +1181,7 @@ require __DIR__ . '/seed/confronti.php';
 require __DIR__ . '/seed/risorse.php';
 require __DIR__ . '/seed/azienda.php';
 require __DIR__ . '/seed/varianti.php';
-require __DIR__ . '/seed/partner.php';
+require __DIR__ . '/seed/casi-di-studio.php';
 require __DIR__ . '/seed/seo.php';
 
 update_option('show_on_front', 'page');
@@ -1195,7 +1238,7 @@ $audiences = [
     ['Professionisti e forfettari', 'per-chi-e/professionisti-e-forfettari', '', [], 'Fatture, incassi e tasse del forfettario'],
     ['PMI e startup', 'per-chi-e/pmi-e-startup', '', [], 'Tutto il ciclo commerciale, in ordine'],
     ['Operatori sanitari', 'per-chi-e/operatori-sanitari', '', [], 'Fatture e Sistema Tessera Sanitaria'],
-    ['Studi commercialisti', 'per-chi-e/commercialisti', '', [], 'Programma Early Adopter'],
+    ['Studi commercialisti', 'per-chi-e/commercialisti', '', [], 'Area Studio gratuita su invito del cliente'],
 ];
 
 fb_menu('Feesbee · Principale', 'primary', [
@@ -1226,9 +1269,8 @@ fb_menu('Feesbee · Principale', 'primary', [
             ['Integrazioni', 'integrazioni'],
             ['Novità e roadmap', 'risorse/novita'],
             ['Lavora con noi', 'lavora-con-noi'],
-            ['Programma partner', 'partner-commercialisti'],
         ]],
-        ['Programma Early Adopter', 'programma-early-adopter', 'mega-promo', [], "Per gli studi commercialisti: prova per primo l'area studio."],
+        ['Area Studio per commercialisti', 'per-chi-e/commercialisti', 'mega-promo', [], 'Il cliente ti invita, tu vedi gratis fatture e documenti di tutti i tuoi clienti.'],
         ['Confronti', 'confronti', 'mega-footer', [], 'Feesbee o Fatture in Cloud? O Aruba, il portale AdE, Excel?'],
     ]],
 ]);
@@ -1242,10 +1284,7 @@ fb_menu('Feesbee · Footer', 'footer', [
         ['Novità', 'risorse/novita'],
         ['Roadmap', 'roadmap'],
     ]],
-    ['Per chi è', '#', '', array_merge(
-        array_map(static fn (array $a): array => [$a[0], $a[1]], $audiences),
-        [['Programma Early Adopter', 'programma-early-adopter'], ['Programma partner', 'partner-commercialisti']],
-    )],
+    ['Per chi è', '#', '', array_map(static fn (array $a): array => [$a[0], $a[1]], $audiences)],
     ['Risorse', '#', '', [
         ['Guide', 'guide'],
         ['Glossario', 'risorse/glossario'],

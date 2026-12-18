@@ -1,9 +1,9 @@
 <?php
 /**
- * Title: Pagina — Commercialisti (Early Adopter)
+ * Title: Pagina — Commercialisti (area Studio)
  * Slug: feesbee/pagina-commercialisti
  * Categories: feesbee-pagine
- * Description: Pagina completa: hero-minimal, early-adopter, values, form-contact.
+ * Description: Pagina completa: hero-minimal, come funziona l'area Studio, values, form-contact.
  * Block Types: core/post-content
  * Post Types: page
  * Viewport Width: 1280
@@ -12,23 +12,23 @@
 <!-- wp:html -->
 <section class="mx-auto max-w-7xl px-6 pt-10 pb-12 md:pt-14">
   <nav aria-label="Percorso" class="text-sm text-muted"><ol class="flex flex-wrap gap-2"><li><a href="/" class="hover:text-ink">Home</a></li><li aria-hidden="true">/</li><li aria-current="page" class="text-ink">Commercialisti</li></ol></nav>
-  <h1 class="mt-10 max-w-4xl text-4xl leading-[1.04] font-extrabold md:text-6xl">Feesbee per gli studi professionali</h1>
-  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-text md:text-xl">Stiamo sviluppando strumenti dedicati ai commercialisti. Provali in anteprima.</p>
+  <h1 class="mt-10 max-w-4xl text-4xl leading-[1.04] font-extrabold md:text-6xl">Le fatture di tutti i tuoi clienti, in un'unica area</h1>
+  <p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-text md:text-xl">Il tuo cliente ti invita, tu accedi gratis a fatture e documenti di tutti i tuoi clienti nell'area Studio.</p>
 </section>
 <!-- /wp:html -->
 
 <!-- wp:html -->
 <section class="bg-honey-50 px-6 py-24">
   <div class="mx-auto max-w-7xl">
-    <p class="inline-flex rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper">Programma Early Adopter</p>
-    <h2 class="mt-5 max-w-3xl text-4xl font-bold md:text-5xl">Costruiamo gli strumenti per gli studi, insieme a voi.</h2>
+    <p class="inline-flex rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper">Area Studio · gratis</p>
+    <h2 class="mt-5 max-w-3xl text-4xl font-bold md:text-5xl">Il cliente ti invita, tu vedi tutto.</h2>
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">In arrivo</span><h3 class="mt-4 font-bold">Documenti dei clienti</h3><p class="mt-2 text-sm text-stone-text">Fatture e documenti consultabili dallo studio.</p></div>
-      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">In arrivo</span><h3 class="mt-4 font-bold">Report per cliente</h3><p class="mt-2 text-sm text-stone-text">La situazione di ognuno in un colpo d'occhio.</p></div>
-      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">In arrivo</span><h3 class="mt-4 font-bold">Informazioni in ordine</h3><p class="mt-2 text-sm text-stone-text">Niente più allegati sparsi.</p></div>
-      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">In arrivo</span><h3 class="mt-4 font-bold">Collaborazione</h3><p class="mt-2 text-sm text-stone-text">Meno mail tra studio e cliente.</p></div>
+      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">Incluso</span><h3 class="mt-4 font-bold">Dashboard multi-cliente</h3><p class="mt-2 text-sm text-stone-text">Scadenze, pagamenti scaduti e problemi SdI di tutti i clienti.</p></div>
+      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">Incluso</span><h3 class="mt-4 font-bold">Fatture emesse e ricevute</h3><p class="mt-2 text-sm text-stone-text">Con lo stato dello SdI, per ogni cliente.</p></div>
+      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">Incluso</span><h3 class="mt-4 font-bold">XML, PDF e allegati</h3><p class="mt-2 text-sm text-stone-text">Scarichi i file originali, senza chiederli.</p></div>
+      <div class="card p-6"><span class="pill bg-honey-100 text-honey-800">Incluso</span><h3 class="mt-4 font-bold">Collaboratori</h3><p class="mt-2 text-sm text-stone-text">Colleghi dello studio con ruolo Editor o Viewer.</p></div>
     </div>
-    <a href="#partecipa" class="btn-dark mt-10">Partecipa al programma</a>
+    <a href="#partecipa" class="btn-dark mt-10">Hai domande? Scrivici</a>
   </div>
 </section>
 <!-- /wp:html -->
@@ -49,7 +49,7 @@
 <!-- wp:html -->
 <section id="partecipa" class="mx-auto grid max-w-7xl scroll-mt-28 gap-12 px-6 py-16 lg:grid-cols-2">
   <div>
-    <h2 class="text-4xl font-bold md:text-5xl">Partecipa al programma</h2>
+    <h2 class="text-4xl font-bold md:text-5xl">Domande sull'area Studio?</h2>
     <p class="mt-5 text-lg text-stone-text">Rispondiamo il prima possibile, di solito in giornata.</p>
     <dl class="mt-8 grid gap-4">
       <div class="card p-6"><dt class="text-sm font-semibold text-muted">Email</dt><dd class="mt-1 text-xl font-bold"><a href="mailto:info@feesbee.com" class="underline underline-offset-4">info@feesbee.com</a></dd></div>

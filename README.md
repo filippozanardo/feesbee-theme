@@ -114,7 +114,7 @@ ddev wp eval-file wp-content/themes/feesbee-theme/bin/seed-catalog.php
 
 `bin/seed-site.php` (with the parts in `bin/seed/`) creates or updates every page, menu, FAQ, glossary entry, update and blog post. It is idempotent. Text in [square brackets] must be verified or replaced before going live.
 
-Competitor comparisons (`bin/seed/confronti.php`) use only facts read on the competitors' official pages, with the verification date in `FB_COMPARE_DATE`; anything not confirmed stays in [square brackets]. Re-check the sources before publishing and update the date. Case studies (`bin/seed/partner.php`) are placeholders and stay `noindex` until real stories, published with the customer's consent, replace them.
+Competitor comparisons (`bin/seed/confronti.php`) use only facts read on the competitors' official pages, with the verification date in `FB_COMPARE_DATE`; anything not confirmed stays in [square brackets]. Re-check the sources before publishing and update the date. Case studies (`bin/seed/casi-di-studio.php`) are placeholders and stay `noindex` until real stories, published with the customer's consent, replace them.
 
 ## Performance
 

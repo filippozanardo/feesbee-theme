@@ -81,7 +81,6 @@ fb_page(['title' => 'Roadmap', 'slug' => 'roadmap', 'order' => 15, 'seo' => ['Ro
         'breadcrumb' => true,
     ])
     . fb_block('roadmap', fb_roadmap_fields())
-    . fb_block('early-adopter', fb_early_adopter_fields())
     . fb_block('cta-email', [
         'title' => 'Ti avvisiamo quando *esce*.',
         'text' => 'Una mail quando rilasciamo qualcosa di nuovo.',
@@ -124,39 +123,7 @@ fb_page(['title' => 'Recensioni', 'slug' => 'opinioni', 'order' => 16, 'noindex'
     ])
     . fb_cta());
 
-/* ------------------------------------------------------------------ programma studi e demo */
-
-fb_page(['title' => 'Programma Early Adopter', 'slug' => 'programma-early-adopter', 'order' => 17, 'seo' => ['Programma Early Adopter per studi commercialisti – Feesbee', "Prova per primo l'area studio di Feesbee: documenti dei clienti e report pronti. Candida il tuo studio."]],
-    fb_block('hero-split', [
-        'eyebrow' => 'Per gli studi commercialisti',
-        'title' => 'Costruiamo gli strumenti per gli studi, *insieme a voi*.',
-        'text' => "L'area studio di Feesbee è in sviluppo. Cerchiamo studi che la provino per primi e ci dicano cosa serve davvero.",
-        'primary' => fb_link('Candida il tuo studio', '#candidatura-early-adopter'),
-        'secondary' => fb_link('Feesbee per i commercialisti', '/per-chi-e/commercialisti/'),
-    ])
-    . fb_block('early-adopter', fb_early_adopter_fields())
-    . fb_block('features-checklist-dark', [
-        'left_title' => 'Cosa ottieni',
-        'left' => "Accesso in anteprima alle funzioni per gli studi\nUn canale diretto con chi sviluppa il prodotto\nVoce in capitolo su cosa costruiamo prima\n[Condizioni economiche riservate: da definire]",
-        'right_title' => 'Cosa ti chiediamo',
-        'right' => "Usarlo con qualche cliente vero\nDirci cosa non funziona\n[Una chiamata ogni tanto: frequenza da definire]",
-    ])
-    . fb_block('content-split', [
-        'title' => 'Vuoi consigliare Feesbee ai tuoi clienti?',
-        'text' => 'Il programma Early Adopter è per costruire insieme l\'area studio. Per gli studi che portano i propri clienti su Feesbee c\'è il programma partner.',
-        'link' => fb_link('Scopri il programma partner', '/partner-commercialisti/'),
-        'background' => 'sand',
-    ])
-    . fb_block('form-contact', [
-        'anchor' => 'candidatura-early-adopter',
-        'title' => 'Feesbee è nato da un commercialista e da uno sviluppatore.',
-        'text' => "Per questo vogliamo costruire l'area studio con chi la userà ogni giorno. Scrivici il nome dello studio, quanti clienti seguite e cosa vorresti da Feesbee.",
-        'form_name' => 'early adopter studi',
-        'show_topics' => false,
-        'show_phone' => true,
-        'button' => 'Candida il tuo studio',
-        'success' => 'Grazie! Ti scriviamo per i prossimi passi del programma.',
-    ]));
+/* ------------------------------------------------------------------ demo */
 
 fb_page(['title' => 'Richiedi una demo', 'slug' => 'richiedi-demo', 'order' => 18, 'seo' => ['Richiedi una demo di Feesbee', 'Una videochiamata con una persona del team: ti mostriamo Feesbee sul tuo caso, senza impegno.']],
     fb_block('hero-minimal', [

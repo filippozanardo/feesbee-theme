@@ -187,9 +187,9 @@ $variant(['title' => 'Prezzi · tabella e confronto', 'slug' => 'prezzi-tabella'
     ])
     . fb_block('pricing-studio', [
         'title' => 'Gestisci molti clienti o molte fatture?',
-        'text' => 'Per studi professionali e volumi alti stiamo preparando un piano su misura. [Condizioni da definire]',
+        'text' => "Per volumi alti stiamo preparando un piano su misura. [Condizioni da definire] Sei un commercialista? L'area Studio per seguire i tuoi clienti è gratuita.",
         'primary' => fb_link('Scrivici', '/contatti/'),
-        'secondary' => fb_link('Programma per gli studi', '/programma-early-adopter/'),
+        'secondary' => fb_link('Area Studio per commercialisti', '/per-chi-e/commercialisti/'),
     ])
     . fb_block('faq', ['title' => 'Prima di iniziare', 'category' => $faqTerms['prezzi'], 'limit' => 10])
     . fb_block('cta-two-paths', [
