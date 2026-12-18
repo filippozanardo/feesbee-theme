@@ -192,7 +192,7 @@ $articles = [
     'reverse-charge-spiegato-semplice' => ["Reverse charge: cos'è e come funziona, spiegato semplice", "Con il reverse charge l'IVA non la addebita chi vende ma la versa chi compra. Quando si applica, come si fa la fattura e quale natura IVA indicare.", 'reverse charge'],
     'tasse-regime-forfettario-esempio' => ['Tasse del forfettario: come si calcolano, con un esempio', "Ricavi per coefficiente di redditività, meno i contributi, per l'aliquota del 5% o del 15%: il calcolo delle tasse del forfettario passo per passo.", 'calcolo tasse forfettario'],
     'bollo-fatture-elettroniche' => ['Bollo sulle fatture elettroniche: quando va e come si paga', 'Due euro sulle fatture senza IVA sopra 77,47 €, pagati con F24 ogni trimestre: quando serve il bollo virtuale sulla fattura elettronica e le scadenze.', 'bollo fattura elettronica'],
-    'migrazione-dati-la-facciamo-noi' => ['Cambiare gestionale senza perdere i dati – Feesbee', 'Se arrivi da un altro software ci mandi i dati e li importiamo noi, a mano: clienti, storico fatture e catalogo prodotti. Ecco come funziona la migrazione.', 'cambiare gestionale'],
+    'migrazione-dati-la-facciamo-noi' => ['Cambiare gestionale senza perdere i dati – Feesbee', "Se arrivi da un altro software importi da solo fatture XML e anagrafiche, oppure ci scrivi e valutiamo insieme una migrazione assistita. Ecco come funziona.", 'cambiare gestionale'],
 ];
 foreach ($articles as $slug => [$title, $description, $keyword]) {
     $found = get_posts(['post_type' => 'post', 'name' => $slug, 'post_status' => 'any', 'numberposts' => 1]);
@@ -210,7 +210,7 @@ foreach ($articles as $slug => [$title, $description, $keyword]) {
 $categories = [
     'guide' => ['Guide alla fatturazione elettronica – Feesbee', 'Guide pratiche sulla fattura elettronica: la differenza tra XML e PDF, le notifiche dello SdI e cosa fare quando una fattura viene scartata.'],
     'fisco' => ['Fisco per partite IVA e forfettari – Feesbee', 'Articoli sul fisco spiegati in modo semplice: reverse charge, tasse del regime forfettario con un esempio, imposta di bollo sulle fatture elettroniche.'],
-    'novita' => ['Novità di Feesbee', 'Le novità di Feesbee raccontate nel blog: nuovi servizi e cambiamenti, come la migrazione dei dati dal tuo vecchio gestionale fatta da noi.'],
+    'novita' => ['Novità di Feesbee', 'Le novità di Feesbee raccontate nel blog: nuovi servizi e cambiamenti, come la migrazione dei dati dal tuo vecchio gestionale.'],
 ];
 foreach ($categories as $slug => [$title, $description]) {
     $term = get_term_by('slug', $slug, 'category');

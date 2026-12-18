@@ -27,7 +27,7 @@ $variant(['title' => 'Home · video e percorso', 'slug' => 'home-video', 'order'
         'text' => "Crei la fattura, Feesbee calcola IVA e totali e la invia allo SdI. Poi ti dice com'è andata.",
         'primary' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'demo_label' => 'Guarda la demo',
-        'points' => "30 giorni gratis\nNessuna installazione\nImportiamo noi i tuoi dati",
+        'points' => "30 giorni gratis\nNessuna installazione\nImporti i tuoi dati da solo",
         'fallback' => '[Video demo da caricare: nel frattempo resta questo riquadro]',
     ])
     . fb_trust()
@@ -101,7 +101,7 @@ $variant(['title' => 'Home · scura e distintiva', 'slug' => 'home-scura', 'orde
         'extras' => [
             ['label' => 'Prova gratuita', 'value' => '30 gg'],
             ['label' => 'Firma digitale', 'value' => 'non serve'],
-            ['label' => 'Migrazione dati', 'value' => 'fai da te o noi'],
+            ['label' => 'Migrazione dati', 'value' => 'fai da te o su richiesta'],
         ],
         'footer' => 'grazie e buon lavoro',
     ])
@@ -137,7 +137,7 @@ $variant(['title' => 'Prezzi · scontrino e stima', 'slug' => 'prezzi-scontrino'
         'extras' => [
             ['label' => 'Prova gratuita', 'value' => '30 gg'],
             ['label' => 'Visure e bilanci', 'value' => 'a consumo'],
-            ['label' => 'Migrazione dati', 'value' => 'fai da te o noi'],
+            ['label' => 'Migrazione dati', 'value' => 'fai da te o su richiesta'],
         ],
         'footer' => 'grazie e buon lavoro',
     ])
@@ -181,7 +181,7 @@ $variant(['title' => 'Prezzi · tabella e confronto', 'slug' => 'prezzi-tabella'
         'items' => [
             ['title' => 'Visura camerale', 'text' => 'Ordinaria o storica, in PDF', 'price' => 'a consumo'],
             ['title' => 'Bilancio aziendale', 'text' => 'Ultimo bilancio depositato', 'price' => 'a consumo'],
-            ['title' => 'Migrazione dati', 'text' => 'Fatta a mano dal nostro team', 'price' => '[Gratis / x €]'],
+            ['title' => 'Migrazione dati', 'text' => 'Assistita, se ti serve', 'price' => 'su richiesta'],
         ],
     ])
     . fb_block('pricing-studio', [
@@ -196,7 +196,7 @@ $variant(['title' => 'Prezzi · tabella e confronto', 'slug' => 'prezzi-tabella'
         'left_text' => 'Ti registri e fai la prima fattura oggi.',
         'left_cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'right_title' => 'Arrivi da un altro gestionale',
-        'right_text' => 'Importiamo noi clienti, fatture e catalogo.',
+        'right_text' => 'Importi da solo, o ci scrivi per una migrazione assistita.',
         'right_cta' => fb_link('Richiedi la migrazione', '/migrazione-dati/'),
     ]),
     'Tabella dei piani, mensile/annuale, servizi a consumo, piano studi, FAQ, due strade.');
@@ -248,7 +248,7 @@ $variant(['title' => 'Funzionalità · tab e bento', 'slug' => 'funzionalita-tab
         'cards' => [
             ['title' => 'Solleciti di pagamento', 'text' => 'Promemoria automatici a chi non paga.', 'link' => fb_link('Scopri', '/funzionalita/solleciti-di-pagamento/')],
             ['title' => 'Personalizzazione', 'text' => 'Logo e colori sui documenti.', 'link' => fb_link('Scopri', '/funzionalita/personalizzazione/')],
-            ['title' => 'Migrazione dati', 'text' => 'Importi da solo o lo facciamo noi.', 'link' => fb_link('Scopri', '/migrazione-dati/')],
+            ['title' => 'Migrazione dati', 'text' => 'Importi da solo o ci chiedi una mano.', 'link' => fb_link('Scopri', '/migrazione-dati/')],
         ],
     ])
     . fb_cta(),

@@ -44,13 +44,13 @@ $fbConfrontiFaqs = fb_faqs(
             ['Feesbee costa meno di Fatture in Cloud?', 'Dipende dal piano. Fatture in Cloud parte da 4 € al mese + IVA il primo anno con il piano Forfettari, riservato al regime forfettario (poi 8 €); gli altri piani vanno da 14 a 51 € al mese + IVA, fatturati una volta l\'anno. Feesbee parte da ' . fb_euro((float) $fbFirstPlan['price_month']) . ' € al mese + IVA. Guarda anche quante fatture ti servono: Fatture in Cloud conta insieme i documenti emessi e ricevuti.'],
             ['Posso provare l\'invio allo SdI durante la prova?', 'Nella prova di 31 giorni di Fatture in Cloud la fatturazione elettronica non è attiva: i documenti si possono creare ma non inviare né ricevere. La prova di Feesbee dura 30 giorni, senza carta, e puoi inviare allo SdI fino a 30 fatture.'],
             ['Il Sistema Tessera Sanitaria è incluso?', "In Fatture in Cloud è incluso dal piano Premium. In Feesbee l'invio al Sistema TS è in arrivo: ti avvisiamo quando è disponibile."],
-            ['Come passo da Fatture in Cloud a Feesbee?', 'Importi da solo le fatture in XML (anche ZIP o .p7m) e clienti e prodotti da CSV o Excel, oppure ci mandi i dati e li importiamo noi. [Formati di esportazione da Fatture in Cloud: da verificare]'],
+            ['Come passo da Fatture in Cloud a Feesbee?', 'Importi da solo le fatture in XML (anche ZIP o .p7m) e clienti e prodotti da CSV o Excel, oppure ci scrivi e valutiamo insieme una migrazione assistita. [Formati di esportazione da Fatture in Cloud: da verificare]'],
         ],
         'confronto-aruba' => [
             ['Aruba costa meno di Feesbee?', 'Per la sola fatturazione sì: Aruba costa 29,90 € + IVA l\'anno con fatture illimitate (1 GB di spazio incluso), mentre il piano ' . $fbFirstPlan['name'] . ' di Feesbee costa ' . fb_euro((float) $fbFirstPlan['price_year']) . ' € + IVA l\'anno. Se però ti servono preventivi, ordini e DDT, in Aruba si aggiunge il Modulo Documenti (19,90 € + IVA l\'anno al rinnovo); in Feesbee sono già inclusi.'],
             ['I primi 3 mesi di Aruba sono una prova gratuita?', 'No: costano 1 € + IVA, poi il servizio si rinnova ogni anno a 29,90 € + IVA. Gratis c\'è una demo, in cui i dati non vengono salvati e le fatture non vengono inviate. Feesbee si prova gratis per 30 giorni, senza carta e con l\'invio allo SdI.'],
             ['Cosa succede alle fatture se non rinnovo?', 'In Aruba la conservazione a norma è inclusa per la durata del contratto: se non rinnovi, per 60 giorni puoi solo consultare e scaricare i documenti, poi i dati vengono cancellati. In Feesbee la conservazione a norma è fatta tramite A-Cube: se non rinnovi, le fatture restano conservate per 10 anni. Non c\'è un\'area per consultarle, ma puoi chiederci una copia quando ti serve.'],
-            ['Come passo da Aruba a Feesbee?', 'Da Aruba scarichi le fatture in XML, anche tutte insieme, e le anagrafiche con un report Excel. In Feesbee importi le fatture XML (anche ZIP o .p7m) e clienti e prodotti da CSV o Excel, oppure ci mandi i dati e li importiamo noi.'],
+            ['Come passo da Aruba a Feesbee?', 'Da Aruba scarichi le fatture in XML, anche tutte insieme, e le anagrafiche con un report Excel. In Feesbee importi le fatture XML (anche ZIP o .p7m) e clienti e prodotti da CSV o Excel, oppure ci scrivi e valutiamo insieme una migrazione assistita.'],
         ],
     ],
 );
@@ -85,7 +85,7 @@ fb_page(['title' => 'Feesbee o Fatture in Cloud', 'slug' => 'feesbee-vs-fatture-
             ['feature' => 'Conservazione a norma', 'feesbee' => 'tramite A-Cube, 10 anni anche senza rinnovo', 'other' => 'inclusa (tramite TS Digital)'],
             ['feature' => 'Magazzino, corrispettivi, RiBa', 'feesbee' => '[da verificare]', 'other' => 'dal piano Premium o Premium Plus'],
             ['feature' => 'Collegamento con il commercialista', 'feesbee' => '✓ gratuito per lo studio, su invito del cliente', 'other' => '✓'],
-            ['feature' => 'Cambio di software', 'feesbee' => 'import di XML e anagrafiche, o migrazione fatta da noi', 'other' => 'import di fatture, documenti e anagrafiche'],
+            ['feature' => 'Cambio di software', 'feesbee' => "import di XML e anagrafiche dall'app, o migrazione assistita su richiesta", 'other' => 'import di fatture, documenti e anagrafiche'],
             ['feature' => 'Da smartphone', 'feesbee' => 'dal browser [app installabile: in arrivo]', 'other' => 'app iOS, Android e HarmonyOS'],
         ],
     ])
@@ -102,7 +102,7 @@ fb_page(['title' => 'Feesbee o Fatture in Cloud', 'slug' => 'feesbee-vs-fatture-
         'left_text' => 'Ti registri e fai la prima fattura oggi.',
         'left_cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'right_title' => 'Arrivi da Fatture in Cloud',
-        'right_text' => 'Importi da solo fatture e anagrafiche, o lo facciamo noi.',
+        'right_text' => 'Importi da solo fatture e anagrafiche, o ci scrivi per una migrazione assistita.',
         'right_cta' => fb_link('Richiedi la migrazione', '/migrazione-dati/'),
     ]));
 
@@ -133,7 +133,7 @@ fb_page(['title' => 'Feesbee o Aruba Fatturazione Elettronica', 'slug' => 'feesb
             ['feature' => 'Sistema Tessera Sanitaria', 'feesbee' => 'in arrivo', 'other' => '[da verificare]'],
             ['feature' => 'Conservazione a norma', 'feesbee' => 'tramite A-Cube, 10 anni anche senza rinnovo (copie su richiesta)', 'other' => 'inclusa per la durata del contratto; senza rinnovo, 60 giorni in sola consultazione'],
             ['feature' => 'Accesso del commercialista', 'feesbee' => 'gratuito, su invito del cliente (area Studio)', 'other' => 'gratuito, con Supervisore360'],
-            ['feature' => 'Cambio di software', 'feesbee' => 'import di XML e anagrafiche, o migrazione fatta da noi', 'other' => 'import massivo di fatture e anagrafiche'],
+            ['feature' => 'Cambio di software', 'feesbee' => "import di XML e anagrafiche dall'app, o migrazione assistita su richiesta", 'other' => 'import massivo di fatture e anagrafiche'],
             ['feature' => 'Da smartphone', 'feesbee' => 'dal browser', 'other' => 'app gratuita'],
         ],
     ])
@@ -150,6 +150,6 @@ fb_page(['title' => 'Feesbee o Aruba Fatturazione Elettronica', 'slug' => 'feesb
         'left_text' => 'Ti registri e fai la prima fattura oggi.',
         'left_cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'right_title' => 'Arrivi da Aruba',
-        'right_text' => 'Importi da solo fatture e anagrafiche, o lo facciamo noi.',
+        'right_text' => 'Importi da solo fatture e anagrafiche, o ci scrivi per una migrazione assistita.',
         'right_cta' => fb_link('Richiedi la migrazione', '/migrazione-dati/'),
     ]));

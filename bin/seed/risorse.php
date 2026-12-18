@@ -224,11 +224,11 @@ Se il bollo del primo trimestre è inferiore a 5.000 €, puoi pagarlo insieme a
 Sì, il bollo si può addebitare al cliente in fattura: non è soggetto a IVA.
 
 " . FB_CHECK],
-    ['migrazione-dati-la-facciamo-noi', 'Cambiare gestionale senza perdere i dati: la migrazione la facciamo noi', 'novita', '2026-11-05 09:00:00', false,
-        'Se arrivi da un altro software ci mandi i dati e li importiamo noi, a mano: clienti, storico fatture e catalogo.',
-        "Cambiare software di fatturazione spaventa per un motivo: lo storico. Per questo la migrazione la facciamo noi.
+    ['migrazione-dati-la-facciamo-noi', 'Cambiare gestionale senza perdere i dati', 'novita', '2026-11-05 09:00:00', false,
+        "Se arrivi da un altro software importi da solo fatture XML e anagrafiche, oppure ci scrivi e valutiamo insieme una migrazione assistita.",
+        "Cambiare software di fatturazione spaventa per un motivo: lo storico. Per questo hai due strade: importi da solo dall'app, oppure ci chiedi una mano.
 
-## Cosa portiamo in Feesbee
+## Cosa puoi portare in Feesbee
 
 - Le anagrafiche dei clienti
 - Lo storico delle fatture
@@ -236,17 +236,13 @@ Sì, il bollo si può addebitare al cliente in fattura: non è soggetto a IVA.
 
 Altri dati dipendono da cosa permette di esportare il tuo gestionale: chiedici e verifichiamo.
 
-## Se preferisci fare da solo
+## Da solo, dall'app
 
 Le fatture in XML (anche in ZIP o firmate .p7m) e le anagrafiche di clienti e prodotti in CSV o Excel le importi tu, dalla sezione Importazioni: Feesbee evita i doppioni e ti dà un esito riga per riga.
 
-## Come funziona
+## Con una mano da parte nostra
 
-Ci dici quale software usi, controlliamo cosa si può importare e prepariamo il trasferimento. Ogni migrazione la segue una persona del team, a mano: è più lento di un import automatico, ma controlliamo che ogni dato arrivi al posto giusto.
-
-## Quanto costa e quanto ci vuole
-
-[Costo e tempi medi: da confermare.]
+La migrazione assistita è su richiesta: ci dici quale software usi, guardiamo cosa si può importare e valutiamo insieme come procedere.
 
 <a href=\"/migrazione-dati/\">Richiedi la migrazione</a>."],
 ];

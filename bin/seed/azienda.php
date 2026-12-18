@@ -37,8 +37,8 @@ fb_page(['title' => 'Sicurezza e dati', 'slug' => 'sicurezza', 'order' => 13, 's
         'items' => [
             ['title' => 'Se non rinnovi', 'text' => 'Non puoi più usare i servizi, ma i documenti che hai caricato restano tuoi.'],
             ['title' => 'Conservazione a norma', 'text' => "Le fatture sono conservate a norma tramite A-Cube, per 10 anni anche se non rinnovi. Non c'è un'area per consultarle: se ti serve una copia, ce la chiedi."],
-            ['title' => 'Esportazione', 'text' => "Dal profilo chiedi l'esportazione dei tuoi dati. [Formato e tempi: da confermare]"],
-            ['title' => 'Chiusura', 'text' => "Il titolare può chiudere l'azienda: l'abbonamento si ferma e i dati restano per un periodo di attesa prima della rimozione. [Durate: da confermare con la privacy policy]"],
+            ['title' => 'Esportazione', 'text' => "Puoi chiederci in qualsiasi momento l'esportazione dei tuoi dati."],
+            ['title' => 'Chiusura', 'text' => "Puoi chiederci in qualsiasi momento la chiusura dell'account: dopo la chiusura i dati restano disponibili per 30 giorni, poi vengono cancellati."],
         ],
     ])
     . fb_block('cta-contact', [
