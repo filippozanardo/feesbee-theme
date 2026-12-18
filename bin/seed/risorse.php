@@ -25,7 +25,9 @@ $glossary = [
     ['esterometro-td17-td19', 'Esterometro (TD17, TD18, TD19)', "La comunicazione delle operazioni con l'estero, che dal 2022 passa dallo SdI con specifici tipi documento.", "Chi riceve una fattura da un fornitore estero la integra o emette un'autofattura: TD17 per i servizi dall'estero, TD18 per i beni da Paesi UE, TD19 per i beni già in Italia acquistati da un soggetto non residente. L'invio va fatto entro il 15 del mese successivo a quello in cui si riceve il documento. " . FB_CHECK],
     ['conservazione-sostitutiva', 'Conservazione sostitutiva', "L'archiviazione digitale con valore legale delle fatture elettroniche, al posto della carta.", "Le fatture vanno conservate in modo che restino integre e leggibili per almeno 10 anni. L'Agenzia delle Entrate offre un servizio gratuito di conservazione a chi aderisce dall'area riservata; molti software la includono. [Conservazione in Feesbee: da confermare] " . FB_CHECK],
     ['fattura-differita', 'Fattura differita', "La fattura unica che raggruppa le consegne o le prestazioni di un mese, emessa entro il 15 del mese successivo.", "Ogni operazione deve essere documentata, per esempio da un DDT. Nella fattura elettronica è il tipo documento TD24 e la data è quella dell'ultima operazione del mese. " . FB_CHECK],
-    ['sistema-tessera-sanitaria', 'Sistema Tessera Sanitaria', "La piattaforma pubblica a cui medici, dentisti, psicologi, fisioterapisti e altri operatori sanitari trasmettono le spese sanitarie dei pazienti.", "I dati servono a precompilare la dichiarazione dei redditi dei pazienti, che possono opporsi all'invio. La trasmissione ha scadenze fissate dalla legge [cadenza e date per il 2026: da verificare]. " . FB_CHECK],
+    ['sistema-tessera-sanitaria', 'Sistema Tessera Sanitaria', "La piattaforma pubblica a cui medici, dentisti, psicologi, fisioterapisti e altri operatori sanitari trasmettono le spese sanitarie dei pazienti.", "I dati servono a precompilare la dichiarazione dei redditi dei pazienti, che possono opporsi all'invio. Dalle spese del 2025 l'invio è annuale: per le spese pagate nel 2026 i dati vanno trasmessi entro il 1° febbraio 2027 (le correzioni entro l'8 febbraio). " . FB_CHECK],
+    // Fonte: Sistema TS, calendario spese 2026 (v. 1.0 del 5/1/2026, DM 29/10/2025) e pagina normativa, letti il 18/12/2026:
+    // https://sistemats1.sanita.finanze.it/portale/spese-sanitarie-normativa
 ];
 foreach ($glossary as [$slug, $title, $definition, $text]) {
     fb_post([
@@ -160,6 +162,8 @@ Integri la fattura con l'IVA e la registri sia negli acquisti sia nelle vendite:
 Il forfettario che compra in reverse charge deve integrare la fattura e versare l'IVA, perché non può detrarla.
 
 " . FB_CHECK],
+    // 26,07% gestione separata 2026: circolare INPS n. 8 del 3/2/2026, par. 2, letta il 18/12/2026:
+    // https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15153/Allegati/16573_Circolare-numero-8-del-03-02-2026.pdf
     ['tasse-regime-forfettario-esempio', 'Regime forfettario: come si calcolano le tasse, con un esempio', 'fisco', '2026-11-19 09:00:00', false,
         'Ricavi per coefficiente, meno i contributi, per l\'aliquota. Ecco il calcolo delle tasse del forfettario passo per passo, con i numeri.',
         "Nel forfettario le tasse si calcolano in tre passi: ricavi per coefficiente, meno i contributi, per l'aliquota. Vediamolo con un esempio.
@@ -178,7 +182,7 @@ Sul reddito imponibile si applica il 15%, o il 5% per i primi cinque anni se l'a
 
 ## E i contributi?
 
-Si calcolano sul reddito lordo (23.400 € nell'esempio) con l'aliquota della tua cassa o della gestione INPS. Per la gestione separata INPS è intorno al 26%. Artigiani e commercianti hanno regole diverse e possono chiedere una riduzione.
+Si calcolano sul reddito lordo (23.400 € nell'esempio) con l'aliquota della tua cassa o della gestione INPS. Per la gestione separata INPS, nel 2026, è il 26,07% per i professionisti senza altra cassa. Artigiani e commercianti hanno regole diverse e possono chiedere una riduzione.
 
 ## Le soglie da ricordare
 
@@ -189,6 +193,8 @@ Si calcolano sul reddito lordo (23.400 € nell'esempio) con l'aliquota della tu
 Vuoi i tuoi numeri? Prova il <a href=\"/risorse/calcolatore-forfettario/\">calcolatore del forfettario</a>.
 
 L'esempio è semplificato e non considera acconti, saldi e casi particolari. " . FB_CHECK],
+    // Rinvio sotto i 5.000 €: art. 17, c. 1-bis, DL 124/2019, letto il 18/12/2026:
+    // https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-10-26;124~art17!vig=2026-06-30
     ['bollo-fatture-elettroniche', 'Imposta di bollo sulle fatture elettroniche: quando va e come si paga', 'fisco', '2026-11-12 09:00:00', false,
         'Due euro sulle fatture senza IVA sopra 77,47 €, pagati con F24 ogni trimestre. Ecco quando serve il bollo e le scadenze.',
         "Il bollo da 2 € va sulle fatture senza IVA di importo superiore a 77,47 €. Sulle fatture elettroniche non si applica una marca: si indica il bollo virtuale e lo si paga con F24.
@@ -211,7 +217,7 @@ L'Agenzia delle Entrate calcola l'importo dalle fatture inviate allo SdI e lo me
 - Terzo trimestre: entro il 30 novembre
 - Quarto trimestre: entro il 28 febbraio dell'anno dopo
 
-Se gli importi sono piccoli, i primi due trimestri si possono rimandare alle scadenze successive [soglie in vigore: da verificare].
+Se il bollo del primo trimestre è inferiore a 5.000 €, puoi pagarlo insieme a quello del secondo, entro il 30 settembre. Se primo e secondo trimestre insieme restano sotto i 5.000 €, puoi pagarli con il terzo, entro il 30 novembre.
 
 ## Posso farlo pagare al cliente?
 
@@ -340,13 +346,17 @@ fb_page(['title' => 'Scadenzario fiscale', 'slug' => 'scadenzario-fiscale', 'par
             ['day' => '30', 'month' => 'novembre', 'title' => 'Bollo del 3° trimestre', 'who' => 'Codice tributo 2523', 'tag' => 'Forfettari e operazioni senza IVA', 'tag_style' => 'honey'],
             ['day' => '28', 'month' => 'febbraio', 'title' => 'Bollo del 4° trimestre', 'who' => "Codice tributo 2524, dell'anno prima", 'tag' => 'Forfettari e operazioni senza IVA', 'tag_style' => 'honey'],
         ],
-        'note' => 'Importi piccoli dei primi trimestri si possono rimandare [soglie in vigore: da verificare]. ' . FB_CHECK,
+        // Fonte rinvio bollo: art. 17, c. 1-bis, DL 124/2019 (soglia 5.000 € dal DL 73/2022), testo in vigore fino al 31/12/2026,
+        // letto il 18/12/2026: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2019-10-26;124~art17!vig=2026-06-30
+        'note' => 'Sotto i 5.000 € il bollo del 1° trimestre si può pagare entro il 30 settembre, e quello dei primi due entro il 30 novembre. ' . FB_CHECK,
     ])
+    // 30 giugno: art. 17, c. 1, DPR 435/2001, letto il 18/12/2026:
+    // https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:2001-12-07;435~art17!vig=2026-06-30
     . fb_block('data-table', [
         'title' => 'Le scadenze annuali principali',
         'caption' => 'Scadenze fiscali annuali per partite IVA e forfettari',
         'columns' => 'Quando | Cosa | Chi',
-        'rows' => "16 marzo | Saldo IVA dell'anno prima (o rateizzato) | Chi ha l'IVA a debito, non i forfettari\n16 marzo | Certificazione Unica (CU) | Sostituti d'imposta\n30 aprile | Dichiarazione IVA | Chi ha la partita IVA in regime ordinario\n[30 giugno] | Saldo e primo acconto delle imposte | Tutti, forfettari compresi [verifica proroghe del 2026]\n31 ottobre | Dichiarazione dei redditi | Tutti\n30 novembre | Secondo acconto delle imposte | Tutti, forfettari compresi",
+        'rows' => "16 marzo | Saldo IVA dell'anno prima (o rateizzato) | Chi ha l'IVA a debito, non i forfettari\n16 marzo | Certificazione Unica (CU) | Sostituti d'imposta\n30 aprile | Dichiarazione IVA | Chi ha la partita IVA in regime ordinario\n30 giugno | Saldo e primo acconto delle imposte | Tutti, forfettari compresi (salvo proroghe: controlla il calendario dell'anno)\n31 ottobre | Dichiarazione dei redditi | Tutti\n30 novembre | Secondo acconto delle imposte | Tutti, forfettari compresi",
         'source' => 'Fonte: Agenzia delle Entrate. Date ricorrenti, soggette a proroghe: verifica il calendario ufficiale del 2026 con il commercialista.',
     ])
     . fb_block('cta-inline', [

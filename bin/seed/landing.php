@@ -20,7 +20,11 @@ $faqTerms += fb_faqs(['forfettari' => 'Forfettari', 'sanitari' => 'Operatori san
     'sanitari' => [
         ['Posso già inviare i dati al Sistema Tessera Sanitaria?', "Non ancora: l'invio al Sistema TS è in arrivo. Lasciaci l'email e ti avvisiamo appena è attivo."],
         ['Mi servirà un secondo software per il Sistema TS?', "No: l'idea è registrare la prestazione una volta e usarla per la fattura e per l'invio."],
-        ['Le fatture ai pazienti vanno allo SdI?', '[Da verificare con il commercialista: per le prestazioni sanitarie a persone fisiche i dati inviati al Sistema TS non vanno anche allo SdI. Le regole sono state prorogate più volte.]'],
+        // Fonte: art. 10-bis DL 119/2018 nel testo in vigore dal 13/6/2025 al 31/12/2026 (senza più termine annuale),
+        // esteso a chi non invia al Sistema TS dall'art. 9-bis, c. 2, DL 135/2018. Dal 1/1/2027 l'articolo è abrogato
+        // dal D.Lgs. 19/1/2026 n. 10 (regola 2027 non verificata). Letto il 18/12/2026 su
+        // https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2018-10-23;119~art10bis!vig=2026-06-30
+        ['Le fatture ai pazienti vanno allo SdI?', "No. Nel 2026 le fatture per prestazioni sanitarie a persone fisiche non si possono emettere come fattura elettronica tramite lo SdI: si fanno in carta o in PDF, fuori dallo SdI. Il divieto vale anche per chi non invia i dati al Sistema TS. Le fatture ad aziende e professionisti passano invece dallo SdI. Per il 2027 verifica con il commercialista."],
         ['Intanto posso usare Feesbee?', 'Sì, per le fatture elettroniche verso aziende, enti e altri professionisti: invio allo SdI, incassi e solleciti funzionano già.'],
     ],
     'migrazione' => [
@@ -202,19 +206,21 @@ fb_page(['title' => "Feesbee o il portale dell'Agenzia delle Entrate", 'slug' =>
         'eyebrow' => "Alternativa al portale dell'Agenzia delle Entrate",
         'title' => 'Il portale gratuito o Feesbee? *Dipende da quante fatture fai.*',
         'competitor' => 'Fatture e Corrispettivi',
-        'competitor_text' => "È gratuito e ufficiale, e per poche fatture l'anno può bastare. Ma ogni fattura si compila da zero e i numeri della tua attività restano da calcolare a parte. [Verificare le funzioni attuali del portale]",
+        // Fonte: Agenzia delle Entrate, guida "La fattura elettronica e i servizi gratuiti dell'Agenzia delle Entrate"
+        // (dicembre 2025), letta il 18/12/2026: https://www.agenziaentrate.gov.it/portale/documents/d/guest/guida_fattura_elettronica_dicembre_2025
+        'competitor_text' => "È gratuito e ufficiale, e l'Agenzia stessa lo indica per chi emette poche fatture. Controlla la partita IVA del cliente e salva i clienti in una rubrica.",
         'feesbee_text' => 'Clienti dalla partita IVA, catalogo, fatture passive leggibili, report, scadenze e stima delle tasse nello stesso posto.',
         'primary' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'secondary' => fb_link('Vedi i prezzi', '/prezzi/'),
     ])
     . fb_block('comparison', [
         'title' => 'Fianco a fianco',
-        'text' => 'Dati del portale verificati il [data] sul sito dell\'Agenzia delle Entrate.',
+        'text' => 'Dati del portale verificati il 18/12/2026 sulla guida dell\'Agenzia delle Entrate (dicembre 2025). Le voci tra [parentesi quadre] sono da verificare.',
         'competitor' => 'Portale AdE',
         'rows' => [
             ['feature' => 'Prezzo', 'feesbee' => 'da 4,99 € / mese + IVA', 'other' => 'gratuito'],
             ['feature' => 'Invio allo SdI', 'feesbee' => '✓', 'other' => '✓'],
-            ['feature' => 'Anagrafica dalla partita IVA', 'feesbee' => '✓', 'other' => '[da verificare]'],
+            ['feature' => 'Anagrafica dalla partita IVA', 'feesbee' => '✓', 'other' => 'controlla che la partita IVA esista; i dati del cliente li scrivi tu e li salvi in rubrica'],
             ['feature' => 'Catalogo prodotti e servizi', 'feesbee' => '✓', 'other' => '[da verificare]'],
             ['feature' => 'Preventivi, proforma, DDT', 'feesbee' => '✓', 'other' => '[da verificare]'],
             ['feature' => 'Report su costi, ricavi, clienti', 'feesbee' => '✓', 'other' => '[da verificare]'],

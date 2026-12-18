@@ -305,13 +305,13 @@ function fb_prose(string $text): string
     return $out;
 }
 
+// Ogni domanda compare una volta sola, in una sola categoria: la pagina /faq/ le mostra tutte insieme
+// (e lo schema FAQPage non deve avere doppioni). Prova e vincoli stanno in "prezzi", il Sistema TS in "sanitari".
 $faqs = [
     'generali' => [
-        ['Quanto dura la prova gratuita?', '30 giorni gratis, senza carta. Durante la prova puoi inviare fino a 30 fatture allo SdI; report e previsione imposte si attivano con i piani Pro e Business.'],
         ['Serve la carta di credito per la prova?', 'No. La prova parte quando registri la tua azienda; la carta serve solo quando scegli un piano.'],
         ['Devo installare qualcosa?', 'No, Feesbee funziona dal browser su computer, tablet e smartphone.'],
         ['Serve la firma digitale?', 'No, basta registrarsi.'],
-        ['Dopo la prova sono vincolato?', 'No. Se non rinnovi non puoi più usare i servizi, ma i tuoi documenti restano tuoi.'],
         ['Come passo a Feesbee da un altro software?', 'Importi da solo le fatture XML (anche in ZIP o firmate .p7m) e clienti e prodotti da CSV o Excel. Se preferisci, il trasloco lo facciamo noi.'],
         ['Il mio commercialista può vedere le fatture?', "Sì, gratis e su ogni piano: lo inviti da Impostazioni › Commercialista e lui vede fatture e documenti nella sua area Studio."],
         ["Chi c'è dietro Feesbee?", 'Bee Bee s.r.l., fondata da un commercialista e da uno sviluppatore.'],
@@ -324,7 +324,6 @@ $faqs = [
         ['Posso fare note di credito?', 'Sì: da una fattura accettata dallo SdI crei la nota di credito in un clic, totale o parziale.'],
         ['Posso far pagare le fatture online?', 'Sì, con il tuo account Stripe: il cliente paga dal link della fattura o dal QR nel PDF, e il pagamento si registra da solo. Nel PDF puoi mettere anche il QR per il bonifico.'],
         ['Feesbee manda i solleciti di pagamento?', 'Sì, a mano o in automatico a 7, 15 e 30 giorni dalla scadenza. Si fermano da soli quando la fattura è pagata.'],
-        ['Posso inviare i dati al Sistema Tessera Sanitaria?', "Non ancora: l'invio al Sistema TS è in arrivo. [Data da definire]"],
         ['Le fatture sono conservate a norma?', "[Da confermare: la conservazione a norma passa dall'intermediario SdI. Durata e condizioni da confermare prima di pubblicare.]"],
         ['Posso mettere il mio logo sulle fatture?', 'Sì: logo, colore e tre modelli tra cui scegliere.'],
     ],
@@ -335,9 +334,7 @@ $faqs = [
         ['Posso cambiare piano?', 'Sì. Gli invii già accreditati restano; la quota del nuovo piano vale dal periodo successivo.'],
         ['Il commercialista paga qualcosa?', "No. L'accesso dello studio è gratuito, è incluso in ogni piano e non occupa un posto utente."],
         ["Cos'è l'add-on AI?", "Un componente aggiuntivo, mensile o annuale, valido su qualsiasi piano: l'assistente risponde sui tuoi numeri, prepara bozze di fattura da testo o dalla voce e registra le spese da una foto. [Prezzo da definire]"],
-        ['Devo installare qualcosa?', 'No. Feesbee funziona dal browser, su computer, tablet e smartphone.'],
         ['Dopo la prova sono vincolato?', 'No. Se non rinnovi non puoi più usare i servizi, ma i documenti che hai caricato restano tuoi.'],
-        ['Uso già un altro software. Come passo a Feesbee?', 'Importi da solo fatture XML e anagrafiche da CSV o Excel, oppure ci mandi i dati e li importiamo noi.'],
     ],
 ];
 $faqTerms = fb_faqs(['generali' => 'Generali', 'fatturazione' => 'Fatturazione', 'prezzi' => 'Prezzi'], $faqs);
@@ -419,7 +416,9 @@ function fb_calculator_fields(): array
         'rate' => '15',
         'inps' => 26.07,
         'ateco_note' => 'Dipende dal codice ATECO: 78% per le attività professionali. Vedi la tabella dei coefficienti.',
-        'inps_note' => "Gestione separata INPS [aliquota 2026 da verificare]. Artigiani, commercianti e casse professionali hanno regole diverse.",
+        // Fonte: INPS, circolare n. 8 del 3/2/2026, par. 2 (26,07% = 25% IVS + 0,72% + 0,35% ISCRO), letta il 18/12/2026:
+        // https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/02/Circolare_15153/Allegati/16573_Circolare-numero-8-del-03-02-2026.pdf
+        'inps_note' => "Gestione separata INPS: 26,07% nel 2026 per i professionisti senza cassa (circolare INPS n. 8/2026). Artigiani, commercianti e casse professionali hanno regole diverse.",
         'disclaimer' => 'Stima indicativa, non sostituisce il commercialista. In Feesbee la previsione si aggiorna da sola con le tue fatture.',
         'cta' => fb_link('Prova Feesbee gratis', FB_REGISTER),
     ];
@@ -563,7 +562,8 @@ $groups = [
             'Le tue fatture, *pagate con un clic*.',
             'Colleghi il tuo account Stripe e ogni fattura ha il suo «Paga ora», nel link e nel QR del PDF. Il pagamento si registra da solo sulla fattura.',
             ['Pagamento con carta dal link della fattura o dal QR nel PDF', 'QR per il bonifico SEPA nel PDF e nelle email', 'Incasso registrato in automatico sulla fattura'],
-            ['Soldi sul tuo conto, non sul nostro.', "L'incasso passa dal tuo account Stripe: Feesbee registra solo che la fattura è pagata. [Commissioni Stripe: da indicare]"]],
+            ['Soldi sul tuo conto, non sul nostro.', "L'incasso passa dal tuo account Stripe: Feesbee registra solo che la fattura è pagata. Le commissioni le applica Stripe: per le carte standard europee 1,5% + 0,25 € a pagamento, per le altre carte di più (vedi stripe.com/it/pricing)."]],
+        // Fonte: tariffe standard Stripe per l'Italia, lette il 18/12/2026: https://stripe.com/it/payments/pricing
         ['solleciti-di-pagamento', 'Solleciti di pagamento', 'Promemoria a chi non paga', 'send',
             ['Solleciti di pagamento automatici per le fatture – Feesbee', 'Feesbee manda i solleciti ai clienti in ritardo: a mano o in automatico a 7, 15 e 30 giorni dalla scadenza. Si fermano quando la fattura è pagata.'],
             'I solleciti li manda Feesbee. *Tu no.*',
@@ -589,7 +589,7 @@ $groups = [
             'Scrivi la partita IVA. Al resto *pensiamo noi*.',
             'Ragione sociale, codice fiscale e sede arrivano dalla Camera di Commercio. Crei un cliente in pochi secondi e senza errori di battitura.',
             ['Ricerca per partita IVA o denominazione', 'Anagrafica compilata con i dati camerali', 'Storico dei documenti di ogni cliente'],
-            ['Meno fatture scartate.', '[Da confermare] Molti scarti dello SdI nascono da dati anagrafici sbagliati. Partire dai dati ufficiali li evita.']],
+            ['Meno fatture scartate.', 'Molti scarti dello SdI nascono da dati anagrafici sbagliati. Partire dai dati ufficiali li evita.']],
         ['fornitori', 'Fornitori', 'Creati dalle fatture ricevute', 'truck',
             ['Anagrafica fornitori automatica dalle fatture – Feesbee', 'I fornitori si creano da soli quando ricevi una fattura elettronica: dati sempre uguali al documento, nessun inserimento a mano.'],
             'I fornitori si creano *da soli*.',
@@ -763,7 +763,9 @@ $featureExtras = [
                 ['code' => '00311', 'title' => 'Codice destinatario non valido', 'text' => 'Il codice destinatario non è registrato. Chiedi al cliente il codice corretto o usa 0000000 con la PEC.'],
                 ['code' => '00400', 'title' => 'Natura IVA mancante', 'text' => "Una riga ha aliquota zero ma manca il codice Natura (N1–N7) che spiega perché l'IVA non c'è."],
             ],
-            'note' => 'Fonte: specifiche tecniche del Sistema di Interscambio. Una fattura scartata va riemessa entro 5 giorni dalla notifica. [Verifica con il commercialista]',
+            // Fonte: Agenzia delle Entrate, circolare 13/E del 2/7/2018, par. 1.6, letta il 18/12/2026:
+            // https://www.agenziaentrate.gov.it/portale/documents/20143/297470/Circolare+n+13+del+02+luglio+2018_Circolare_13_02072018.pdf/da0b0db7-64eb-ac7b-c925-4fdbc776279d
+            'note' => "Fonte: specifiche tecniche del Sistema di Interscambio. Una fattura scartata si considera non emessa: l'Agenzia delle Entrate consiglia di inviarla di nuovo entro 5 giorni dalla notifica di scarto, con la stessa data e lo stesso numero (circolare 13/E del 2018).",
         ]),
     'previsione-imposte' => fb_block('cta-inline', [
         'title' => 'Vuoi solo fare due conti?',
@@ -1443,6 +1445,14 @@ fb_menu('Feesbee · Note legali', 'legal', [
     ['Cookie policy', 'cookie-policy'],
     ['Termini e condizioni', 'termini-e-condizioni'],
 ]);
+
+// Bozza di pagina senza titolo (ID 10, una prova del pattern cta-image fatta a mano): nel cestino, recuperabile.
+$fbEmptyDraft = get_post(10);
+if ($fbEmptyDraft instanceof WP_Post && $fbEmptyDraft->post_type === 'page' && $fbEmptyDraft->post_status === 'draft'
+    && trim($fbEmptyDraft->post_title) === '') {
+    wp_trash_post($fbEmptyDraft->ID);
+    WP_CLI::log('Bozza senza titolo (ID 10) nel cestino');
+}
 
 update_field('footer_style', 'cta', 'option');
 WP_CLI::log('Impostazioni: footer con CTA');

@@ -13,6 +13,12 @@
  * - Aruba: https://www.pec.it/acquista-fatturazione-elettronica.aspx, /modulo-documenti.aspx,
  *   /fatturazione-elettronica-regime-forfettario.aspx, /faq-fatturazione-elettronica-domande-frequenti.aspx.
  *   Sistema Tessera Sanitaria: non trovato in quelle pagine, quindi "da verificare".
+ * Fonti lette il 18/12/2026:
+ * - Aruba: https://www.pec.it/caratteristiche-fatturazione-elettronica.aspx (download singolo o massivo .pdf/.xml,
+ *   anagrafiche estratte con report Excel), https://www.pec.it/modulo-incassi-e-pagamenti.aspx (9,90 € + IVA/anno
+ *   per utente alla prima attivazione, 19,90 € al rinnovo), https://www.pec.it/fatturazione-elettronica-regime-forfettario.aspx
+ *   ("calcolatore automatico delle imposte"; i contributi non sono citati).
+ * - Fatture in Cloud: formati di esportazione non trovati su fattureincloud.it né sul centro assistenza, quindi "da verificare".
  */
 
 const FB_COMPARE_DATE = '17/12/2026';
@@ -44,7 +50,7 @@ $fbConfrontiFaqs = fb_faqs(
             ['Aruba costa meno di Feesbee?', 'Per la sola fatturazione sì: Aruba costa 29,90 € + IVA l\'anno con fatture illimitate (1 GB di spazio incluso), mentre il piano ' . $fbFirstPlan['name'] . ' di Feesbee costa ' . fb_euro((float) $fbFirstPlan['price_year']) . ' € + IVA l\'anno. Se però ti servono preventivi, ordini e DDT, in Aruba si aggiunge il Modulo Documenti (19,90 € + IVA l\'anno al rinnovo); in Feesbee sono già inclusi.'],
             ['I primi 3 mesi di Aruba sono una prova gratuita?', 'No: costano 1 € + IVA, poi il servizio si rinnova ogni anno a 29,90 € + IVA. Gratis c\'è una demo, in cui i dati non vengono salvati e le fatture non vengono inviate. Feesbee si prova gratis per 30 giorni, senza carta e con l\'invio allo SdI.'],
             ['Cosa succede alle fatture se non rinnovo?', 'In Aruba la conservazione a norma è inclusa per la durata del contratto: se non rinnovi, per 60 giorni puoi solo consultare e scaricare i documenti, poi i dati vengono cancellati. In Feesbee, se non rinnovi, i documenti che hai caricato restano tuoi. [Conservazione a norma e tempi di esportazione in Feesbee: da confermare]'],
-            ['Come passo da Aruba a Feesbee?', 'Importi da solo le fatture in XML (anche ZIP o .p7m) e clienti e prodotti da CSV o Excel, oppure ci mandi i dati e li importiamo noi. [Formati di esportazione da Aruba: da verificare]'],
+            ['Come passo da Aruba a Feesbee?', 'Da Aruba scarichi le fatture in XML, anche tutte insieme, e le anagrafiche con un report Excel. In Feesbee importi le fatture XML (anche ZIP o .p7m) e clienti e prodotti da CSV o Excel, oppure ci mandi i dati e li importiamo noi.'],
         ],
     ],
 );
@@ -122,8 +128,8 @@ fb_page(['title' => 'Feesbee o Aruba Fatturazione Elettronica', 'slug' => 'feesb
             ['feature' => 'Prova', 'feesbee' => '30 giorni gratis senza carta, fino a 30 invii allo SdI', 'other' => 'demo gratuita senza salvataggio né invio; poi 3 mesi a 1 €'],
             ['feature' => 'Invio e ricezione SdI', 'feesbee' => '✓', 'other' => '✓'],
             ['feature' => 'Preventivi, ordini, proforma, DDT', 'feesbee' => '✓ inclusi', 'other' => 'con il Modulo Documenti: 19,90 € l\'anno al rinnovo'],
-            ['feature' => 'Scadenzario, incassi e pagamenti', 'feesbee' => 'calendario, solleciti automatici e incasso online con Stripe', 'other' => 'con il Modulo Incassi e pagamenti [prezzo da verificare]'],
-            ['feature' => 'Tasse del forfettario', 'feesbee' => 'previsione imposte (Pro e Business): forfettario, ordinario, società', 'other' => 'dashboard con il limite di ricavi [calcolo delle imposte: da verificare]'],
+            ['feature' => 'Scadenzario, incassi e pagamenti', 'feesbee' => 'calendario, solleciti automatici e incasso online con Stripe', 'other' => 'con il Modulo Incassi e pagamenti: 9,90 € l\'anno per utente alla prima attivazione, poi 19,90 €'],
+            ['feature' => 'Tasse del forfettario', 'feesbee' => 'previsione imposte (Pro e Business): forfettario, ordinario, società', 'other' => 'dashboard con il limite di ricavi e calcolo automatico delle imposte'],
             ['feature' => 'Sistema Tessera Sanitaria', 'feesbee' => 'in arrivo', 'other' => '[da verificare]'],
             ['feature' => 'Conservazione a norma', 'feesbee' => '[da confermare]', 'other' => 'inclusa per la durata del contratto; senza rinnovo, 60 giorni in sola consultazione'],
             ['feature' => 'Accesso del commercialista', 'feesbee' => 'gratuito, su invito del cliente (area Studio)', 'other' => 'gratuito, con Supervisore360'],
