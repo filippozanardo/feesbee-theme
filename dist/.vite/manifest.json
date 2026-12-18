@@ -1,6 +1,6 @@
 {
   "assets/css/app.css": {
-    "file": "assets/style-Ch-y2ILA.css",
+    "file": "assets/style-E-XH3hR_.css",
     "name": "style",
     "names": [
       "style.css"
@@ -18,7 +18,7 @@
     ]
   },
   "assets/css/editor.css": {
-    "file": "assets/editor-DQCJ1HaH.css",
+    "file": "assets/editor-DgiLAVS6.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -35,6 +35,66 @@
       "assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2"
     ]
   },
+  "assets/css/fonts/dm-sans.css": {
+    "file": "assets/font-dm-sans-Bz_exIBG.css",
+    "name": "font-dm-sans",
+    "names": [
+      "font-dm-sans.css"
+    ],
+    "src": "assets/css/fonts/dm-sans.css",
+    "isEntry": true,
+    "assets": [
+      "assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2",
+      "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2"
+    ]
+  },
+  "assets/css/fonts/figtree.css": {
+    "file": "assets/font-figtree-Cr7dG_z2.css",
+    "name": "font-figtree",
+    "names": [
+      "font-figtree.css"
+    ],
+    "src": "assets/css/fonts/figtree.css",
+    "isEntry": true,
+    "assets": [
+      "assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2",
+      "assets/figtree-latin-wght-normal-D_ZTVpCC.woff2"
+    ]
+  },
+  "assets/css/fonts/inter.css": {
+    "file": "assets/font-inter-7jYfaVq-.css",
+    "name": "font-inter",
+    "names": [
+      "font-inter.css"
+    ],
+    "src": "assets/css/fonts/inter.css",
+    "isEntry": true,
+    "assets": [
+      "assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2",
+      "assets/inter-cyrillic-wght-normal-2agz58b6.woff2",
+      "assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2",
+      "assets/inter-greek-wght-normal-Cya7PFu9.woff2",
+      "assets/inter-vietnamese-wght-normal-DhWuCktV.woff2",
+      "assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+      "assets/inter-latin-wght-normal-B-_oQOMI.woff2"
+    ]
+  },
+  "assets/css/fonts/manrope.css": {
+    "file": "assets/font-manrope-DYuda_4C.css",
+    "name": "font-manrope",
+    "names": [
+      "font-manrope.css"
+    ],
+    "src": "assets/css/fonts/manrope.css",
+    "isEntry": true,
+    "assets": [
+      "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+      "assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+      "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+      "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+      "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2"
+    ]
+  },
   "assets/js/app.js": {
     "file": "assets/app-U-SIF6tY.js",
     "name": "app",
@@ -48,6 +108,50 @@
   "node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2": {
     "file": "assets/albert-sans-latin-wght-normal-BJ0ssN8N.woff2",
     "src": "node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2",
+    "src": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2": {
+    "file": "assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2",
+    "src": "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2": {
+    "file": "assets/figtree-latin-ext-wght-normal-DCwSJGxG.woff2",
+    "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2": {
+    "file": "assets/figtree-latin-wght-normal-D_ZTVpCC.woff2",
+    "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-wght-normal-2agz58b6.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+    "file": "assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+    "file": "assets/inter-greek-wght-normal-Cya7PFu9.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-B-_oQOMI.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+    "file": "assets/inter-vietnamese-wght-normal-DhWuCktV.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
   },
   "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2": {
     "file": "assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
@@ -68,5 +172,25 @@
   "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2": {
     "file": "assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
     "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2": {
+    "file": "assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2": {
+    "file": "assets/manrope-greek-wght-normal-DYTlBpHj.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2": {
+    "file": "assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2": {
+    "file": "assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2": {
+    "file": "assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2"
   }
 }

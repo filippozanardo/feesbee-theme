@@ -18,9 +18,6 @@ final class Assets implements Service
     private const string CSS_ENTRY = 'assets/css/app.css';
     private const string EDITOR_CSS_ENTRY = 'assets/css/editor.css';
 
-    /** Font del testo (sottoinsieme latin): precaricato, è nel percorso critico di ogni pagina. */
-    private const string PRELOAD_FONT = 'node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2';
-
     private readonly Vite $vite;
 
     public function __construct(?Vite $vite = null)
@@ -85,7 +82,8 @@ final class Assets implements Service
 
     private function preloadFont(): void
     {
-        $font = $this->vite->assetUrl(self::PRELOAD_FONT);
+        // Il font del testo scelto in Impostazioni → Aspetto (di default Albert Sans).
+        $font = $this->vite->assetUrl(\Feesbee\Setup\Typography::preloadSource());
         if ($font !== null) {
             printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url($font));
         }

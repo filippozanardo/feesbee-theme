@@ -134,7 +134,7 @@
                 "class": "",
                 "id": ""
             },
-            "message": "Lascia vuoto un colore per usare quello della libreria. Dal colore scelto il tema ricava da solo le sfumature (chiare, scure, testo leggibile). Se il contrasto è basso, in cima alla pagina compare un avviso: puoi salvare lo stesso.",
+            "message": "Colori, caratteri e angoli del sito. Lascia vuoto un colore per usare quello della libreria: dal colore scelto il tema ricava da solo le sfumature e il testo leggibile. Se il contrasto è basso, in cima alla pagina compare un avviso (puoi salvare lo stesso). Con i valori di default il sito resta com'è.",
             "new_lines": "wpautop",
             "esc_html": 0
         },
@@ -247,6 +247,88 @@
             "return_format": "string"
         },
         {
+            "key": "field_f0n7head1ng1",
+            "label": "Font dei titoli",
+            "name": "font_heading",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Titoli principali (H1–H3). Font ospitati sul sito, nessun servizio esterno.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "albert-sans": "Albert Sans (libreria)",
+                "inter": "Inter",
+                "manrope": "Manrope",
+                "dm-sans": "DM Sans",
+                "figtree": "Figtree"
+            },
+            "default_value": "albert-sans",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_f0n7b0dy0001",
+            "label": "Font del testo",
+            "name": "font_body",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "Testo, menu, pulsanti. Viene caricato solo il font scelto.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "albert-sans": "Albert Sans (libreria)",
+                "inter": "Inter",
+                "manrope": "Manrope",
+                "dm-sans": "DM Sans",
+                "figtree": "Figtree"
+            },
+            "default_value": "albert-sans",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_rad1u5000001",
+            "label": "Arrotondamento",
+            "name": "radius",
+            "aria-label": "",
+            "type": "button_group",
+            "instructions": "Angoli di schede, riquadri e immagini. Squadrato rende squadrati anche i pulsanti.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "squadrato": "Squadrato",
+                "standard": "Standard",
+                "arrotondato": "Arrotondato"
+            },
+            "default_value": "standard",
+            "return_format": "value",
+            "allow_null": 0,
+            "layout": "horizontal"
+        },
+        {
             "key": "field_16729cc4babf6",
             "label": "Moduli",
             "name": "tab_moduli",
@@ -293,5 +375,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1797500100
+    "modified": 1797500101
 }

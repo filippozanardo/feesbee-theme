@@ -150,11 +150,22 @@ An inline script at the top of `<head>` (`Setup\ColorScheme`) adds `.dark` befor
 
 Key blocks that are not `.card` opt in with the `data-brut` attribute.
 
-## Colors
+## Customization
+
+The options live in **Feesbee → Impostazioni → Aspetto**, section "Colori e caratteri". With the default values the output is identical to the stylesheet.
+
+### Colors
 
 The main colors can be changed in **Feesbee → Impostazioni → Aspetto** (section "Colori e caratteri"): main accent, anthracite (text and dark bands), page background, section background, and dark-mode background and text. An empty field keeps the library value, and the output is then identical to the stylesheet.
 
 `src/Setup/Colors.php` validates each value as a hex color and prints an inline `<style id="feesbee-colors">` in `wp_head` and in the block editor. It overrides only the Tailwind CSS variables that depend on the chosen colors. The shades (`honey-50` … `honey-800`, `ink-700/800`, `muted`, `line`, …) are derived with `color-mix(in oklch, …)`. The text color on the accent (`on-honey`) is picked by contrast. The rules cover `.dark`, `.dark .bg-ink`, the `brut-heavy` section backgrounds and the `.hl` brush highlight. The options page shows a WCAG contrast warning when a pair falls below the recommended ratio; saving is never blocked.
+
+### Fonts and corners
+
+- **Font dei titoli / Font del testo**: Albert Sans (default), Inter, Manrope, DM Sans or Figtree. They are all self-hosted variable fonts from `@fontsource-variable` (OFL, licenses in `assets/fonts/licenses/`), so no third-party CDN is involved. Albert Sans is part of `app.css`. Each other font has its own Vite entry (`assets/css/fonts/*.css`), which is enqueued only when that font is selected, on the front end and in the editor. The body font's latin file is the one preloaded. Headings use `--font-heading` (falling back to `--font-sans`).
+- **Arrotondamento**: Squadrato / Standard / Arrotondato. This scales Tailwind's `--radius-*` variables. Squadrato also makes the buttons square. The brut styles keep their own radii.
+
+`src/Setup/Typography.php` prints `<style id="feesbee-typography">` only when something differs from the defaults.
 
 ## Patterns
 

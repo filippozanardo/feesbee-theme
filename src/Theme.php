@@ -23,6 +23,7 @@ final class Theme
         Setup\Editor::class,
         Setup\ColorScheme::class,
         Setup\Colors::class,
+        Setup\Typography::class,
         Setup\Robots::class,
         Setup\Images::class,
 

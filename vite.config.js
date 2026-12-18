@@ -43,6 +43,11 @@ export default defineConfig({
         app: 'assets/js/app.js',
         style: 'assets/css/app.css',
         editor: 'assets/css/editor.css',
+        // Font opzionali: un file per font, caricato solo se scelto nelle Impostazioni.
+        'font-inter': 'assets/css/fonts/inter.css',
+        'font-manrope': 'assets/css/fonts/manrope.css',
+        'font-dm-sans': 'assets/css/fonts/dm-sans.css',
+        'font-figtree': 'assets/css/fonts/figtree.css',
       },
     },
   },
