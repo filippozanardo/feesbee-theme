@@ -28,7 +28,7 @@ $faqTerms += fb_faqs(['forfettari' => 'Forfettari', 'sanitari' => 'Operatori san
         ['Intanto posso usare Feesbee?', 'Sì, per le fatture elettroniche verso aziende, enti e altri professionisti: invio allo SdI, incassi e solleciti funzionano già.'],
     ],
     'migrazione' => [
-        ['Come funziona la migrazione assistita?', "È su richiesta: ci scrivi quale software usi e valutiamo insieme come procedere. In alternativa importi da solo, dall'app, le fatture XML e le anagrafiche di clienti e prodotti."],
+        ['Come funziona la migrazione assistita?', "La migrazione la seguiamo noi. Scrivici quale software usi: valutiamo cosa si può portare in Feesbee e, se per il tuo caso serve un costo, te lo diciamo prima di iniziare. In alternativa importi da solo, dall'app, le fatture XML e le anagrafiche di clienti e prodotti."],
         ['Da quali software importate?', 'Da qualsiasi software che esporti le fatture in XML (anche ZIP o .p7m) e le anagrafiche in CSV o Excel: puoi farlo da solo. Per il resto scrivici il nome e verifichiamo.'],
         ['Cosa si può portare in Feesbee?', 'Clienti, prodotti e storico delle fatture. Per altri dati dipende dal gestionale di partenza: chiedici e verifichiamo.'],
         ['Posso usare Feesbee mentre migrate i dati?', 'Sì: le fatture importate entrano come archivio o come bozze, e intanto puoi fatturare.'],
@@ -146,37 +146,37 @@ fb_page(['title' => 'Sistema TS per operatori sanitari: in arrivo', 'slug' => 'o
     . fb_block('faq', ['title' => 'Domande frequenti', 'category' => $faqTerms['sanitari'], 'limit' => 6])
     . fb_sts_waitlist());
 
-fb_page(['title' => 'Passa a Feesbee', 'slug' => 'passa-a-feesbee', 'parent' => 'lp', 'noindex' => true, 'order' => 4, 'template' => 'landing', 'seo' => ['Cambia software di fatturazione senza perdere i dati – Feesbee', 'Importi da solo fatture XML e anagrafiche, oppure ci scrivi e valutiamo insieme una migrazione assistita.']],
+fb_page(['title' => 'Passa a Feesbee', 'slug' => 'passa-a-feesbee', 'parent' => 'lp', 'noindex' => true, 'order' => 4, 'template' => 'landing', 'seo' => ['Cambia software di fatturazione senza perdere i dati – Feesbee', 'Importi da solo fatture XML e anagrafiche, oppure ci scrivi e la migrazione la seguiamo noi.']],
     fb_block('hero-split', [
         'eyebrow' => 'Cambi gestionale?',
         'title' => 'Cambia gestionale senza ricominciare *da zero*.',
-        'text' => "Ci dici quale software usi e valutiamo insieme come portare clienti, fatture e catalogo in Feesbee. Oppure importi da solo, dall'app, fatture XML e anagrafiche.",
+        'text' => "La migrazione la seguiamo noi: ci dici quale software usi, valutiamo cosa si può portare in Feesbee e, se per il tuo caso serve un costo, te lo diciamo prima di iniziare. Oppure importi da solo, dall'app, fatture XML e anagrafiche.",
         'primary' => fb_link('Richiedi la migrazione', '#richiesta-migrazione'),
-        'note' => 'Migrazione assistita su richiesta',
+        'note' => 'Migrazione seguita da noi, su richiesta',
     ])
     . fb_block('how-it-works-path', [
         'title' => 'Il trasloco, *passo per passo*.',
         'steps' => [
             ['label' => '01 · ci scrivi', 'title' => 'Da dove parti', 'text' => 'Compili il modulo con il nome del tuo software.'],
-            ['label' => '02 · guardiamo', 'title' => 'Cosa si può importare', 'text' => 'Verifichiamo i dati che puoi esportare.'],
-            ['label' => '03 · decidiamo', 'title' => 'Come procedere', 'text' => "Import da solo dall'app o migrazione assistita, secondo i tuoi dati."],
+            ['label' => '02 · guardiamo', 'title' => 'Cosa si può importare', 'text' => 'Verifichiamo i dati che puoi esportare e, se serve un costo, te lo diciamo prima.'],
+            ['label' => '03 · importiamo', 'title' => 'Ci pensiamo noi', 'text' => 'La migrazione la seguiamo noi, fino alla fine.'],
             ['label' => '04 · fatto', 'title' => 'Fatturi da Feesbee', 'text' => 'Clienti, prodotti e storico sono dove ti servono.'],
         ],
     ])
     . fb_block('content-split', [
-        'title' => 'Prima ne parliamo, *poi si procede*.',
-        'text' => "Ogni gestionale esporta i dati in modo diverso. Guardiamo cosa puoi esportare dal tuo e ti proponiamo la strada più semplice. L'import da solo, dall'app, resta sempre a disposizione.",
+        'title' => 'Non tutto dipende da noi. *Te lo diciamo subito.*',
+        'text' => "Ogni gestionale esporta i dati in modo diverso: cosa si può portare dipende anche da quello che il tuo permette di esportare. Lo guardiamo insieme prima di iniziare. L'import da solo, dall'app, resta sempre a disposizione.",
         'background' => 'dark',
     ])
     . fb_block('faq', ['title' => 'Domande sulla migrazione', 'category' => $faqTerms['migrazione'], 'limit' => 6])
     . fb_block('form-contact', [
         'anchor' => 'richiesta-migrazione',
         'title' => 'Richiedi la migrazione',
-        'text' => 'Dicci quale software usi oggi: ti rispondiamo con cosa possiamo importare e come procedere.',
+        'text' => 'Dicci quale software usi oggi: ti rispondiamo con cosa possiamo importare e, se serve, con il costo.',
         'form_name' => 'migrazione (landing)',
         'show_topics' => false,
         'button' => 'Richiedi la migrazione',
-        'success' => 'Grazie! Ti scriviamo con cosa possiamo importare e come procedere.',
+        'success' => 'Grazie! Ti scriviamo con cosa possiamo importare e, se serve, con il costo.',
     ]));
 
 /* ------------------------------------------------------------------ confronti */

@@ -312,7 +312,7 @@ $faqs = [
         ['Serve la carta di credito per la prova?', 'No. La prova parte quando registri la tua azienda; la carta serve solo quando scegli un piano.'],
         ['Devo installare qualcosa?', 'No, Feesbee funziona dal browser su computer, tablet e smartphone.'],
         ['Serve la firma digitale?', 'No, basta registrarsi.'],
-        ['Come passo a Feesbee da un altro software?', 'Importi da solo le fatture XML (anche in ZIP o firmate .p7m) e clienti e prodotti da CSV o Excel. Se ti serve una mano, la migrazione assistita è su richiesta: scrivici e valutiamo insieme come procedere.'],
+        ['Come passo a Feesbee da un altro software?', 'Importi da solo le fatture XML (anche in ZIP o firmate .p7m) e clienti e prodotti da CSV o Excel. Se ti serve una mano, la migrazione la seguiamo noi: scrivici quale software usi, valutiamo cosa si può portare in Feesbee e, se per il tuo caso serve un costo, te lo diciamo prima di iniziare.'],
         ['Il mio commercialista può vedere le fatture?', "Sì, gratis e su ogni piano: lo inviti da Impostazioni › Commercialista e lui vede fatture e documenti nella sua area Studio."],
         ["Chi c'è dietro Feesbee?", 'Bee Bee s.r.l., fondata da un commercialista e da uno sviluppatore.'],
     ],
@@ -383,6 +383,23 @@ function fb_plan_rows(): array
         ['feature' => 'Assistente AI', 'plan1' => 'add-on', 'plan2' => 'add-on', 'plan3' => 'add-on'],
         ['feature' => 'Visure, bilanci, affidabilità clienti', 'plan1' => 'a consumo', 'plan2' => 'a consumo', 'plan3' => 'a consumo'],
     ];
+}
+
+/**
+ * Numeri reali dalla dashboard di Feesbee (18/12/2026), arrotondati per difetto: 8.272 fatture inviate,
+ * 24.813.809 € fatturati, 16.132.910 € ricevuti; nel 2026 circa 31.700 fatture tra attive e passive.
+ */
+function fb_stats(bool $lastDark = true): string
+{
+    return fb_block('stats', [
+        'items' => [
+            ['label' => 'Fatture inviate con Feesbee', 'value' => '8.000+'],
+            ['label' => 'Euro fatturati con Feesbee', 'value' => '24 mln+'],
+            ['label' => 'Euro di fatture ricevute', 'value' => '16 mln+'],
+            ['label' => 'Fatture gestite nel 2026', 'value' => '30.000+'],
+        ],
+        'last_dark' => $lastDark,
+    ]);
 }
 
 /** @return array<string, mixed> calcolatore del forfettario: esempio di un professionista (coefficiente 78%) */
@@ -461,8 +478,8 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
     . fb_block('content-split', [
         'eyebrow' => 'Cambi gestionale?',
         'title' => 'Porti con te clienti, fatture e catalogo.',
-        'text' => "Importi da solo dall'app le fatture XML e i file Excel di clienti e prodotti. Se ti serve una mano, la migrazione assistita è su richiesta: scrivici e valutiamo insieme come procedere.",
-        'items' => "Fatture XML, ZIP e .p7m\nClienti e prodotti da CSV o Excel\nMigrazione assistita su richiesta",
+        'text' => "Importi da solo dall'app le fatture XML e i file Excel di clienti e prodotti. Se ti serve una mano, la migrazione la seguiamo noi: scrivici quale software usi, valutiamo cosa si può portare in Feesbee e, se per il tuo caso serve un costo, te lo diciamo prima di iniziare.",
+        'items' => "Fatture XML, ZIP e .p7m\nClienti e prodotti da CSV o Excel\nLa migrazione la seguiamo noi, su richiesta",
         'link' => fb_link('Come funziona la migrazione', '/migrazione-dati/'),
         'background' => 'sand',
     ])
@@ -485,6 +502,7 @@ $home = fb_page(['title' => 'Home', 'slug' => 'home', 'seo' => ['Software fattur
         'link_style' => 'button',
     ])
     . fb_guarantee()
+    . fb_stats()
     . fb_block('faq', ['title' => 'Domande prima di iniziare', 'category' => $faqTerms['generali'], 'limit' => 6])
     . fb_block('blog-cards', ['title' => 'Dalle guide', 'limit' => 3])
     . fb_cta());
@@ -580,7 +598,7 @@ $groups = [
         ['importazione-dati', 'Importazione dati', 'Da altri software, anche da solo', 'inbox',
             ['Importa fatture XML e anagrafiche da Excel – Feesbee', 'Importa le fatture elettroniche in XML, ZIP o .p7m e clienti e prodotti da CSV o Excel. Senza doppioni e con un esito per ogni riga.'],
             'Porta i tuoi dati in Feesbee, *anche da solo*.',
-            'Carichi le fatture XML del vecchio software e il file Excel dei clienti: Feesbee li importa senza doppioni. Se ti serve una mano, scrivici e valutiamo insieme come procedere.',
+            'Carichi le fatture XML del vecchio software e il file Excel dei clienti: Feesbee li importa senza doppioni. Se ti serve una mano, la migrazione la seguiamo noi.',
             ['Fatture XML, ZIP e firmate .p7m', 'Clienti e prodotti da CSV, XLSX o XLS, con abbinamento delle colonne', 'Niente doppioni, esito riga per riga'],
             ['Archivio o bozze, decidi tu.', "Le fatture importate entrano come archivio storico o come bozze da completare. L'originale resta conservato com'era."]],
         ['team-e-ruoli', 'Team e ruoli', 'Più persone, permessi chiari', 'users',
@@ -896,7 +914,7 @@ fb_page(['title' => 'PMI e startup', 'slug' => 'pmi-e-startup', 'parent' => 'per
         'left_text' => 'Ti registri, imposti i dati aziendali e fai la prima fattura oggi.',
         'left_cta' => fb_link('Prova gratis 30 giorni', FB_REGISTER),
         'right_title' => 'Arrivi da un altro gestionale',
-        'right_text' => 'Importi da solo fatture e anagrafiche, oppure ci scrivi e valutiamo insieme come procedere.',
+        'right_text' => 'Importi da solo fatture e anagrafiche, oppure ci scrivi e la migrazione la seguiamo noi.',
         'right_cta' => fb_link('Richiedi la migrazione', '/migrazione-dati/'),
     ])
     . fb_trust()
@@ -935,7 +953,7 @@ $fbStudioFaqs = fb_faqs(['commercialisti' => 'Commercialisti'], [
         ['Posso modificare le fatture dei miei clienti?', "No: di base l'accesso è in sola lettura. Vedi e scarichi fatture, documenti e allegati, ma non modifichi i dati del cliente. [In arrivo, da confermare: se il cliente lo autorizza, potrai anche operare per suo conto.]"],
         ['Come si interrompe il collegamento?', "Lo decide il cliente, da Impostazioni › Commercialista: l'invito vale 7 giorni e si può revocare in qualsiasi momento. [Scollegare lo studio dopo l'accettazione: da confermare.]"],
         ['Posso far lavorare i miei collaboratori?', "Sì. Dall'area Studio inviti i collaboratori dello studio e scegli il ruolo: Editor o Viewer."],
-        ['Il mio cliente non usa ancora Feesbee. Come fa?', 'Lo prova gratis per 30 giorni, senza carta, e i dati del vecchio gestionale li importa da solo, oppure ci scrive e valutiamo insieme come procedere. Poi ti invita dalle impostazioni.'],
+        ['Il mio cliente non usa ancora Feesbee. Come fa?', 'Lo prova gratis per 30 giorni, senza carta, e i dati del vecchio gestionale li importa da solo, oppure ci scrive e la migrazione la seguiamo noi. Poi ti invita dalle impostazioni.'],
     ],
 ]);
 
@@ -1050,13 +1068,13 @@ fb_page(['title' => 'Prezzi', 'slug' => 'prezzi', 'order' => 3, 'seo' => ['Prezz
     . fb_cta());
 
 $migrationMail = '#richiesta-migrazione';
-fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4, 'seo' => ['Cambia software di fatturazione senza perdere i dati – Feesbee', 'Passa a Feesbee dal tuo gestionale attuale: importi da solo fatture XML e anagrafiche, oppure ci scrivi e valutiamo insieme una migrazione assistita.']],
+fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4, 'seo' => ['Cambia software di fatturazione senza perdere i dati – Feesbee', 'Passa a Feesbee dal tuo gestionale attuale: importi da solo fatture XML e anagrafiche, oppure ci scrivi e la migrazione la seguiamo noi.']],
     fb_block('hero-split', [
         'title' => 'Cambia gestionale senza ricominciare *da zero*.',
-        'text' => "Importi da solo dall'app le fatture XML e i file Excel di clienti e prodotti. Se ti serve una mano, la migrazione assistita è su richiesta: ci dici quale software usi e valutiamo insieme come procedere.",
+        'text' => "Importi da solo dall'app le fatture XML e i file Excel di clienti e prodotti. Se ti serve una mano, la migrazione la seguiamo noi: scrivici quale software usi, valutiamo cosa si può portare in Feesbee e, se per il tuo caso serve un costo, te lo diciamo prima di iniziare.",
         'primary' => fb_link('Richiedi la migrazione', $migrationMail),
         'secondary' => fb_link('Importa da solo', '/funzionalita/importazione-dati/'),
-        'note' => 'Migrazione assistita su richiesta',
+        'note' => 'Migrazione seguita da noi, su richiesta',
     ])
     . fb_points('Cosa puoi portare in Feesbee', [
         ['users', 'Clienti', 'Le anagrafiche, pronte per le prossime fatture.'],
@@ -1064,20 +1082,20 @@ fb_page(['title' => 'Migrazione dati', 'slug' => 'migrazione-dati', 'order' => 4
         ['box', 'Prodotti e servizi', 'Il catalogo con prezzi e aliquote.'],
         ['search', 'Altri dati', 'Dipende dal tuo gestionale: chiedici e verifichiamo.'],
         ['inbox', 'Fai da te', 'Fatture XML, ZIP o .p7m e anagrafiche da CSV o Excel, senza doppioni.'],
-        ['check', 'Assistita, su richiesta', 'Ci scrivi, guardiamo i tuoi dati e valutiamo insieme come procedere.'],
+        ['check', 'Costi chiari, prima', 'Se per il tuo caso serve un costo, te lo diciamo prima di iniziare.'],
     ])
     . fb_block('steps', [
         'eyebrow' => '',
         'title' => 'Come funziona',
         'steps' => [
             ['title' => 'Ci racconti da dove parti', 'text' => 'Compili il modulo con il nome del tuo software.'],
-            ['title' => 'Guardiamo i dati', 'text' => 'Verifichiamo cosa si può importare e valutiamo insieme come procedere.'],
-            ['title' => 'Scegli la strada', 'text' => "Import da solo dall'app o migrazione assistita, secondo i tuoi dati."],
+            ['title' => 'Guardiamo i dati', 'text' => 'Valutiamo cosa si può portare in Feesbee e, se serve un costo, te lo diciamo prima.'],
+            ['title' => 'Portiamo i dati in Feesbee', 'text' => 'La migrazione la seguiamo noi, e ti avvisiamo quando è fatta.'],
         ],
     ])
     . fb_block('content-split', [
-        'title' => 'Prima ne parliamo, *poi si procede*.',
-        'text' => "Ogni gestionale esporta i dati in modo diverso. Guardiamo cosa puoi esportare dal tuo e ti proponiamo la strada più semplice. L'import da solo, dall'app, resta sempre a disposizione.",
+        'title' => 'Non tutto dipende da noi. *Te lo diciamo subito.*',
+        'text' => "Ogni gestionale esporta i dati in modo diverso: cosa si può portare dipende anche da quello che il tuo permette di esportare. Lo guardiamo insieme prima di iniziare. L'import da solo, dall'app, resta sempre a disposizione.",
         'background' => 'dark',
     ])
     . fb_block('form-contact', [
@@ -1136,6 +1154,7 @@ fb_page(['title' => 'Chi siamo', 'slug' => 'chi-siamo', 'order' => 5, 'seo' => [
             ['title' => 'Costruito con chi lo usa', 'text' => 'Molte funzioni nascono da una richiesta di un utente.'],
         ],
     ])
+    . fb_stats(false)
     . fb_block('content-split', [
         'eyebrow' => 'Come lavoriamo',
         'title' => 'Costruito con chi lo usa.',
@@ -1334,7 +1353,7 @@ $audiences = [
 fb_menu('Feesbee · Principale', 'primary', [
     ['Funzionalità', 'funzionalita', 'mega-columns', $featureColumns],
     ['Per chi è', 'per-chi-e', 'mega-cards', array_merge($audiences, [
-        ['Arrivi da un altro software?', 'migrazione-dati', 'mega-footer', [], 'Importi da solo, o ci scrivi per una migrazione assistita.'],
+        ['Arrivi da un altro software?', 'migrazione-dati', 'mega-footer', [], 'Importi da solo, o la migrazione la seguiamo noi.'],
     ])],
     ['Prezzi', 'prezzi'],
     ['Cambia gestionale', 'migrazione-dati'],

@@ -64,15 +64,6 @@ foreach ($fbCases as $slug => $case) {
             'result' => '[−0 ore al mese]',
             'link' => fb_link('Feesbee per chi fa questo lavoro', $case['audience']),
         ])
-        . fb_block('stats', [
-            'items' => [
-                ['label' => 'Fatture al mese', 'value' => '[00]'],
-                ['label' => 'Tempo risparmiato', 'value' => '[0 ore]'],
-                ['label' => 'Fatture scartate', 'value' => '[0]'],
-                ['label' => 'Con Feesbee da', 'value' => '[0 mesi]'],
-            ],
-            'last_dark' => true,
-        ])
         . fb_block('steps', [
             'eyebrow' => 'Com\'è andata',
             'title' => 'Dal [vecchio strumento] a Feesbee.',

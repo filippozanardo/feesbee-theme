@@ -225,8 +225,8 @@ Sì, il bollo si può addebitare al cliente in fattura: non è soggetto a IVA.
 
 " . FB_CHECK],
     ['migrazione-dati-la-facciamo-noi', 'Cambiare gestionale senza perdere i dati', 'novita', '2026-11-05 09:00:00', false,
-        "Se arrivi da un altro software importi da solo fatture XML e anagrafiche, oppure ci scrivi e valutiamo insieme una migrazione assistita.",
-        "Cambiare software di fatturazione spaventa per un motivo: lo storico. Per questo hai due strade: importi da solo dall'app, oppure ci chiedi una mano.
+        "Se arrivi da un altro software importi da solo fatture XML e anagrafiche, oppure ci scrivi e la migrazione la seguiamo noi.",
+        "Cambiare software di fatturazione spaventa per un motivo: lo storico. Per questo hai due strade: importi da solo dall'app, oppure la migrazione la seguiamo noi.
 
 ## Cosa puoi portare in Feesbee
 
@@ -240,9 +240,9 @@ Altri dati dipendono da cosa permette di esportare il tuo gestionale: chiedici e
 
 Le fatture in XML (anche in ZIP o firmate .p7m) e le anagrafiche di clienti e prodotti in CSV o Excel le importi tu, dalla sezione Importazioni: Feesbee evita i doppioni e ti dà un esito riga per riga.
 
-## Con una mano da parte nostra
+## La migrazione la seguiamo noi
 
-La migrazione assistita è su richiesta: ci dici quale software usi, guardiamo cosa si può importare e valutiamo insieme come procedere.
+Ci dici quale software usi e valutiamo cosa si può portare in Feesbee: dipende anche da quello che il tuo gestionale permette di esportare. Se per il tuo caso serve un costo, te lo diciamo prima di iniziare.
 
 <a href=\"/migrazione-dati/\">Richiedi la migrazione</a>."],
 ];
