@@ -22,6 +22,7 @@ final class Theme
         Setup\Security::class,
         Setup\Editor::class,
         Setup\ColorScheme::class,
+        Setup\Colors::class,
         Setup\Robots::class,
         Setup\Images::class,
 

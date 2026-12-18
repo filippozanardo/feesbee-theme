@@ -150,6 +150,12 @@ An inline script at the top of `<head>` (`Setup\ColorScheme`) adds `.dark` befor
 
 Key blocks that are not `.card` opt in with the `data-brut` attribute.
 
+## Colors
+
+The main colors can be changed in **Feesbee → Impostazioni → Aspetto** (section "Colori e caratteri"): main accent, anthracite (text and dark bands), page background, section background, and dark-mode background and text. An empty field keeps the library value, and the output is then identical to the stylesheet.
+
+`src/Setup/Colors.php` validates each value as a hex color and prints an inline `<style id="feesbee-colors">` in `wp_head` and in the block editor. It overrides only the Tailwind CSS variables that depend on the chosen colors. The shades (`honey-50` … `honey-800`, `ink-700/800`, `muted`, `line`, …) are derived with `color-mix(in oklch, …)`. The text color on the accent (`on-honey`) is picked by contrast. The rules cover `.dark`, `.dark .bg-ink`, the `brut-heavy` section backgrounds and the `.hl` brush highlight. The options page shows a WCAG contrast warning when a pair falls below the recommended ratio; saving is never blocked.
+
 ## Patterns
 
 `patterns/` holds every section of the design library as a block pattern (custom HTML), plus complete pages, grouped under the **Feesbee** pattern categories. Insert one, then edit its text. Pages appear in the "choose a pattern" dialog when creating a page. Values in [square brackets] are placeholders to replace; reviews, numbers, logos and security claims must be real.

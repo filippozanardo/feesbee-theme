@@ -121,6 +121,132 @@
             "ui": 1
         },
         {
+            "key": "field_c0l0r5ec710n1",
+            "label": "Colori e caratteri",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "Lascia vuoto un colore per usare quello della libreria. Dal colore scelto il tema ricava da solo le sfumature (chiare, scure, testo leggibile). Se il contrasto è basso, in cima alla pagina compare un avviso: puoi salvare lo stesso.",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_c0l0r4cc3n71",
+            "label": "Colore principale",
+            "name": "color_accent",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Logo, pulsante principale, evidenze. Il testo sopra diventa scuro o bianco in automatico. Vuoto = #F5B800 (colore della libreria).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_c0l0r1nk0001",
+            "label": "Antracite",
+            "name": "color_ink",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Testo e bande scure. Vuoto = #1F1D1A (colore della libreria).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_c0l0rpap3r01",
+            "label": "Sfondo pagina",
+            "name": "color_paper",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Sfondo di tutte le pagine. Vuoto = #FCFBF8 (colore della libreria).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_c0l0r5and001",
+            "label": "Sfondo sezioni",
+            "name": "color_sand",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Sezioni alternate; da qui si ricavano anche i bordi. Vuoto = #F5F2EA (colore della libreria).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_c0l0rdkpap01",
+            "label": "Tema scuro: sfondo",
+            "name": "color_dark_paper",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Sfondo con il tema scuro. Vuoto = #141311 (colore della libreria).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
+            "key": "field_c0l0rdk1nk01",
+            "label": "Tema scuro: testo",
+            "name": "color_dark_ink",
+            "aria-label": "",
+            "type": "color_picker",
+            "instructions": "Testo con il tema scuro. Vuoto = #F2EFE8 (colore della libreria).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "33",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "enable_opacity": 0,
+            "return_format": "string"
+        },
+        {
             "key": "field_16729cc4babf6",
             "label": "Moduli",
             "name": "tab_moduli",
@@ -167,5 +293,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1797500000
+    "modified": 1797500100
 }
