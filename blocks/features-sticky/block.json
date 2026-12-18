@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/features-sticky",
+  "title": "Titolo fisso e lista",
+  "category": "feesbee-funzionalita",
+  "icon": "sticky",
+  "description": "Titolo fisso a sinistra mentre scorre una lista di funzioni a destra. Per pagine lunghe.",
+  "keywords": [
+    "funzionalità",
+    "lista",
+    "domande"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

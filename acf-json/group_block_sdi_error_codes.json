@@ -1,0 +1,87 @@
+{
+    "key": "group_block_sdi_error_codes",
+    "title": "Blocco: Codici di scarto SDI",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_2dd3c674f1d0c"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_0a69ee8e79d0c"
+        },
+        {
+            "label": "Codici",
+            "name": "codes",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi codice",
+            "sub_fields": [
+                {
+                    "label": "Codice",
+                    "name": "code",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "25"
+                    },
+                    "placeholder": "00404",
+                    "key": "field_0b4d7cb56380a",
+                    "parent_repeater": "field_6ba99665a9177"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "75"
+                    },
+                    "key": "field_1749a62bdb34f",
+                    "parent_repeater": "field_6ba99665a9177"
+                },
+                {
+                    "label": "Spiegazione",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_c494b44bb0622",
+                    "parent_repeater": "field_6ba99665a9177"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_6ba99665a9177"
+        },
+        {
+            "label": "Nota sotto",
+            "name": "note",
+            "type": "text",
+            "key": "field_43130ae867e54"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/sdi-error-codes"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

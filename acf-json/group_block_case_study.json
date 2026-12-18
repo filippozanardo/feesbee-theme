@@ -1,0 +1,81 @@
+{
+    "key": "group_block_case_study",
+    "title": "Blocco: Storia di un cliente",
+    "fields": [
+        {
+            "label": "Foto del cliente",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_892acdcef5f2d"
+        },
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "key": "field_939429208cf05"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_9b38d5d3c3014"
+        },
+        {
+            "label": "Prima",
+            "name": "before",
+            "type": "text",
+            "wrapper": {
+                "width": "33"
+            },
+            "key": "field_5bfb2016a3602"
+        },
+        {
+            "label": "Con Feesbee",
+            "name": "with",
+            "type": "text",
+            "wrapper": {
+                "width": "33"
+            },
+            "key": "field_568d8c84911a4"
+        },
+        {
+            "label": "Risultato",
+            "name": "result",
+            "type": "text",
+            "wrapper": {
+                "width": "34"
+            },
+            "key": "field_c4e2e766211c6"
+        },
+        {
+            "label": "Link alla storia",
+            "name": "link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_d648eb4d49081"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/case-study"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

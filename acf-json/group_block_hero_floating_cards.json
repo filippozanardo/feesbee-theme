@@ -1,0 +1,106 @@
+{
+    "key": "group_block_hero_floating_cards",
+    "title": "Blocco: Hero con schede fluttuanti",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_390feffc3cb81"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_02fbc2a5d3498"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_0cc111cda6114"
+        },
+        {
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_eaf0a82f31ead"
+        },
+        {
+            "label": "Screenshot",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "1200×900. Dalla libreria Media.",
+            "key": "field_6203d287deb02"
+        },
+        {
+            "label": "Scheda chiara: titolo",
+            "name": "card1_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_6d124f9a11368"
+        },
+        {
+            "label": "Scheda chiara: testo",
+            "name": "card1_text",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_ee982c44f39a3"
+        },
+        {
+            "label": "Scheda scura: etichetta",
+            "name": "card2_label",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_f656c4ef92554"
+        },
+        {
+            "label": "Scheda scura: numero",
+            "name": "card2_value",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_7ce18c6fa33e6"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-floating-cards"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

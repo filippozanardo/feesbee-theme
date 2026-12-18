@@ -1,0 +1,73 @@
+{
+    "key": "group_block_how_it_works_path",
+    "title": "Blocco: Come funziona: il volo",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_fa2106efd3b61"
+        },
+        {
+            "label": "Tappe",
+            "name": "steps",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 4,
+            "button_label": "Aggiungi tappa",
+            "sub_fields": [
+                {
+                    "label": "Etichetta",
+                    "name": "label",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "placeholder": "01 · scrivi",
+                    "key": "field_8b4d65b5eabbb",
+                    "parent_repeater": "field_cbba128131667"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "70"
+                    },
+                    "key": "field_e2baccccacab3",
+                    "parent_repeater": "field_cbba128131667"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_eca6034ba9663",
+                    "parent_repeater": "field_cbba128131667"
+                }
+            ],
+            "instructions": "Quattro tappe: la terza è scura, la quarta verde. Vuoto = tappe di esempio.",
+            "key": "field_cbba128131667"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/how-it-works-path"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

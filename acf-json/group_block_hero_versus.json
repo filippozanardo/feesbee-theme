@@ -1,0 +1,83 @@
+{
+    "key": "group_block_hero_versus",
+    "title": "Blocco: Hero alternativa a…",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "key": "field_1fafcab1114cb"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_861d08e654216"
+        },
+        {
+            "label": "Nome del concorrente",
+            "name": "competitor",
+            "type": "text",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_1f5658429bb90"
+        },
+        {
+            "label": "Il suo limite principale",
+            "name": "competitor_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_33171a6062b9e"
+        },
+        {
+            "label": "Come lo risolve Feesbee",
+            "name": "feesbee_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_749d79b06d996"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_9a76eb61f9f83"
+        },
+        {
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_65281cb6e4880"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-versus"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

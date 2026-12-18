@@ -1,0 +1,100 @@
+{
+    "key": "group_block_pricing_receipt",
+    "title": "Blocco: Prezzi a scontrino",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_0411919803c6d"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_f12355afcc3c9"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_ad23c09b09ff4"
+        },
+        {
+            "label": "Intestazione scontrino",
+            "name": "header",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "FEESBEE · LISTINO",
+            "key": "field_d8706909b2537"
+        },
+        {
+            "label": "Sotto l'intestazione",
+            "name": "subheader",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "al mese, IVA esclusa",
+            "key": "field_f09f835375d39"
+        },
+        {
+            "label": "Righe in fondo",
+            "name": "extras",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi riga",
+            "sub_fields": [
+                {
+                    "label": "Voce",
+                    "name": "label",
+                    "type": "text",
+                    "key": "field_6e36f4ff98739",
+                    "parent_repeater": "field_f8f9677439aa6"
+                },
+                {
+                    "label": "Valore",
+                    "name": "value",
+                    "type": "text",
+                    "key": "field_58f480cea01f1",
+                    "parent_repeater": "field_f8f9677439aa6"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_f8f9677439aa6"
+        },
+        {
+            "label": "Chiusura",
+            "name": "footer",
+            "type": "text",
+            "placeholder": "grazie e buon lavoro",
+            "key": "field_e41b66a9b1e1d"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/pricing-receipt"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

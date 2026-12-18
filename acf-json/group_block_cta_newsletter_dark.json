@@ -1,0 +1,63 @@
+{
+    "key": "group_block_cta_newsletter_dark",
+    "title": "Blocco: Newsletter scura",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_2583898676ddd"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_542d4c3e3079b"
+        },
+        {
+            "label": "Testo nel campo",
+            "name": "placeholder",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_30815ab5ba6d5"
+        },
+        {
+            "label": "Pulsante",
+            "name": "button",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Iscrivimi",
+            "key": "field_b755d0bfd58db"
+        },
+        {
+            "label": "Messaggio dopo l'invio",
+            "name": "success",
+            "type": "text",
+            "key": "field_c4a1c9b6ed59e"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/cta-newsletter-dark"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

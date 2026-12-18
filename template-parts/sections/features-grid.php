@@ -32,6 +32,8 @@ $grid = match ((int) $props['columns']) {
     default => 'sm:grid-cols-2 lg:grid-cols-3',
 };
 $hasHeader = $props['title'] !== '' || $props['eyebrow'] !== '';
+// Senza titolo di sezione le card sono il primo livello sotto l'h1: h2, per non saltare livelli.
+$cardTag = $props['title'] !== '' ? 'h3' : 'h2';
 ?>
 <section class="<?= $props['background'] === 'sand' ? 'bg-sand px-6 py-24' : 'px-6 py-20' ?>">
     <div class="mx-auto max-w-7xl">
@@ -62,7 +64,7 @@ $hasHeader = $props['title'] !== '' || $props['eyebrow'] !== '';
                     <?php if (($card['icon'] ?? '') !== '') : ?>
                         <span class="flex size-11 items-center justify-center rounded-xl bg-honey-100 text-honey-800"><?php View::component('icon', ['name' => $card['icon']]); ?></span>
                     <?php endif; ?>
-                    <h3 class="<?= ($card['icon'] ?? '') !== '' ? 'mt-5 ' : '' ?>text-xl font-bold"><?= esc_html((string) ($card['title'] ?? '')) ?></h3>
+                    <<?= $cardTag ?> class="<?= ($card['icon'] ?? '') !== '' ? 'mt-5 ' : '' ?>text-xl font-bold"><?= esc_html((string) ($card['title'] ?? '')) ?></<?= $cardTag ?>>
                     <?php if (($card['text'] ?? '') !== '') : ?>
                         <p class="mt-2 leading-relaxed text-stone-text"><?= esc_html((string) $card['text']) ?></p>
                     <?php endif; ?>

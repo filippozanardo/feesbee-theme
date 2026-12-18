@@ -1,31 +1,31 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "feesbee/pricing-cards",
-  "title": "Prezzi",
-  "category": "feesbee",
-  "icon": "money-alt",
-  "description": "Tre piani con selettore mensile/annuale. I piani si modificano in Feesbee → Piani e prezzi.",
-  "keywords": [
-    "prezzi",
-    "piani"
-  ],
-  "supports": {
-    "align": false,
-    "html": false,
-    "anchor": false,
-    "mode": false,
-    "jsx": false
-  },
-  "acf": {
-    "blockVersion": 3,
-    "mode": "preview",
-    "renderTemplate": "render.php"
-  },
-  "example": {
-    "attributes": {
-      "mode": "preview",
-      "data": {}
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "feesbee/pricing-cards",
+    "title": "Prezzi",
+    "category": "feesbee-prezzi",
+    "icon": "money-alt",
+    "description": "Tre piani con selettore mensile/annuale. I piani si modificano in Feesbee → Piani e prezzi.",
+    "keywords": [
+        "prezzi",
+        "piani"
+    ],
+    "supports": {
+        "align": false,
+        "html": false,
+        "anchor": false,
+        "mode": false,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderTemplate": "render.php"
+    },
+    "example": {
+        "attributes": {
+            "mode": "preview",
+            "data": {}
+        }
     }
-  }
 }

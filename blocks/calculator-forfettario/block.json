@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/calculator-forfettario",
+  "title": "Calcolatore forfettario",
+  "category": "feesbee-strumenti",
+  "icon": "calculator",
+  "description": "Stima tasse per forfettari. VERIFICA aliquote e contributi dell'anno prima di pubblicare.",
+  "keywords": [
+    "calcolatore",
+    "forfettario",
+    "tasse",
+    "inps"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+    "key": "group_block_founder",
+    "title": "Blocco: Chi c'è dietro",
+    "fields": [
+        {
+            "label": "Foto (quadrata)",
+            "name": "photo",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_5e9f67b8d3713"
+        },
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "key": "field_ec9a3cdeec037"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_1f90031ba79c4"
+        },
+        {
+            "label": "Storia",
+            "name": "text",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una riga vuota separa i paragrafi.",
+            "key": "field_320be9c2434ad"
+        },
+        {
+            "label": "Nome",
+            "name": "name",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_354c4698cf7c5"
+        },
+        {
+            "label": "Ruolo",
+            "name": "role",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_53635c4895935"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_468c59b196239"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/founder"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

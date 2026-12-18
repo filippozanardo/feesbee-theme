@@ -33,6 +33,8 @@ $euro = static fn (mixed $value): string => number_format_i18n((float) $value, 2
 $lines = static fn (mixed $text): array => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $text) ?: [])));
 $includes = array_values(array_filter(array_map('trim', (array) $props['includes'])));
 $heading = $props['heading'] === 'h1' ? 'h1' : 'h2';
+// Le card stanno un livello sotto il titolo della sezione.
+$cardTag = $heading === 'h1' ? 'h2' : 'h3';
 ?>
 <section class="bg-sand px-6 py-24">
     <div class="mx-auto max-w-7xl">
@@ -57,7 +59,7 @@ $heading = $props['heading'] === 'h1' ? 'h1' : 'h2';
                 $muted = $featured ? 'text-muted-dark' : 'text-muted';
                 ?>
                 <div <?= $featured ? 'data-brut class="relative flex flex-col rounded-2xl bg-ink p-8 text-paper"' : 'class="card flex flex-col p-8"' ?>>
-                    <h3 class="text-xl font-bold"><?= esc_html((string) $plan['name']) ?></h3>
+                    <<?= $cardTag ?> class="text-xl font-bold"><?= esc_html((string) $plan['name']) ?></<?= $cardTag ?>>
                     <?php if (($plan['description'] ?? '') !== '') : ?>
                         <p class="mt-2 <?= $featured ? 'text-muted-dark' : 'text-stone-text' ?>"><?= esc_html((string) $plan['description']) ?></p>
                     <?php endif; ?>
@@ -78,7 +80,7 @@ $heading = $props['heading'] === 'h1' ? 'h1' : 'h2';
         <?php if ($includes !== []) : ?>
             <div class="card mt-4 p-8">
                 <?php if ($props['includes_title'] !== '') : ?>
-                    <h3 class="text-xl font-bold"><?= esc_html((string) $props['includes_title']) ?></h3>
+                    <<?= $cardTag ?> class="text-xl font-bold"><?= esc_html((string) $props['includes_title']) ?></<?= $cardTag ?>>
                 <?php endif; ?>
                 <ul class="mt-5 grid gap-3 text-[15px] sm:grid-cols-2 lg:grid-cols-3">
                     <?php foreach ($includes as $feature) : ?>

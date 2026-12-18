@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/early-adopter",
+  "title": "Programma Early Adopter",
+  "category": "feesbee-fiducia",
+  "icon": "awards",
+  "description": "Programma Early Adopter per commercialisti: cosa è in sviluppo e perché partecipare.",
+  "keywords": [
+    "commercialisti",
+    "early adopter",
+    "studi"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-floating-card",
+  "title": "Scheda CTA fluttuante",
+  "category": "feesbee-cta",
+  "icon": "testimonial",
+  "description": "Piccola scheda fissa in basso a destra, chiudibile. Meno invadente della barra.",
+  "keywords": [
+    "cta",
+    "fluttuante",
+    "demo"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

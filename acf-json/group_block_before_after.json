@@ -1,0 +1,74 @@
+{
+    "key": "group_block_before_after",
+    "title": "Blocco: Prima e dopo",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_27f17b8a28463"
+        },
+        {
+            "label": "Etichetta prima",
+            "name": "before_label",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Prima",
+            "key": "field_ba091cf0dd6ce"
+        },
+        {
+            "label": "Etichetta dopo",
+            "name": "after_label",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Con Feesbee",
+            "key": "field_ca8ccfb8d6f53"
+        },
+        {
+            "label": "Prima",
+            "name": "before",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_4ce386ef9734b"
+        },
+        {
+            "label": "Con Feesbee",
+            "name": "after",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_5c6a16f244115"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/before-after"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

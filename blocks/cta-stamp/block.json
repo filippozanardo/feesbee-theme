@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-stamp",
+  "title": "CTA con timbro",
+  "category": "feesbee-distintivi",
+  "icon": "yes-alt",
+  "description": "Chiusura con il timbro PRONTA DA INVIARE che si imprime quando la sezione entra.",
+  "keywords": [
+    "cta",
+    "timbro"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

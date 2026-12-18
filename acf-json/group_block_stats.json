@@ -1,0 +1,64 @@
+{
+    "key": "group_block_stats",
+    "title": "Blocco: Numeri chiave",
+    "fields": [
+        {
+            "label": "Numeri",
+            "name": "items",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 4,
+            "button_label": "Aggiungi numero",
+            "sub_fields": [
+                {
+                    "label": "Etichetta",
+                    "name": "label",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "60"
+                    },
+                    "key": "field_1c687fe312ebd",
+                    "parent_repeater": "field_0f599df192d9b"
+                },
+                {
+                    "label": "Valore",
+                    "name": "value",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_3d226157948cd",
+                    "parent_repeater": "field_0f599df192d9b"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_0f599df192d9b"
+        },
+        {
+            "label": "Ultimo riquadro scuro",
+            "name": "last_dark",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "key": "field_e856cff7de629"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/stats"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,32 +1,32 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "feesbee/features-grid",
-  "title": "Griglia di schede",
-  "category": "feesbee",
-  "icon": "grid-view",
-  "description": "Schede con icona, titolo e testo; ogni scheda può essere un link. Per funzioni, pubblici, indici.",
-  "keywords": [
-    "funzionalità",
-    "schede",
-    "griglia"
-  ],
-  "supports": {
-    "align": false,
-    "html": false,
-    "anchor": false,
-    "mode": false,
-    "jsx": false
-  },
-  "acf": {
-    "blockVersion": 3,
-    "mode": "preview",
-    "renderTemplate": "render.php"
-  },
-  "example": {
-    "attributes": {
-      "mode": "preview",
-      "data": {}
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "feesbee/features-grid",
+    "title": "Griglia di schede",
+    "category": "feesbee-funzionalita",
+    "icon": "grid-view",
+    "description": "Schede con icona, titolo e testo; ogni scheda può essere un link. Per funzioni, pubblici, indici.",
+    "keywords": [
+        "funzionalità",
+        "schede",
+        "griglia"
+    ],
+    "supports": {
+        "align": false,
+        "html": false,
+        "anchor": false,
+        "mode": false,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderTemplate": "render.php"
+    },
+    "example": {
+        "attributes": {
+            "mode": "preview",
+            "data": {}
+        }
     }
-  }
 }

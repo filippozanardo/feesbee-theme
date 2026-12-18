@@ -1,0 +1,63 @@
+{
+    "key": "group_block_cta_email",
+    "title": "Blocco: Iscrizione email",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_0beb5e21fd6be"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_2b5e707023c45"
+        },
+        {
+            "label": "Testo nel campo",
+            "name": "placeholder",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_291f3b851d717"
+        },
+        {
+            "label": "Pulsante",
+            "name": "button",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Iscriviti",
+            "key": "field_02c9881001bb4"
+        },
+        {
+            "label": "Messaggio dopo l'invio",
+            "name": "success",
+            "type": "text",
+            "key": "field_cc86d5d6f9d5f"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/cta-email"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

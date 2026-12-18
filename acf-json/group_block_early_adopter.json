@@ -1,0 +1,87 @@
+{
+    "key": "group_block_early_adopter",
+    "title": "Blocco: Programma Early Adopter",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "key": "field_c25b560800e85"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_5e246c4dc8408"
+        },
+        {
+            "label": "Funzioni",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi funzione",
+            "sub_fields": [
+                {
+                    "label": "Stato",
+                    "name": "status",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "25"
+                    },
+                    "placeholder": "In arrivo",
+                    "key": "field_e14153e4d2134",
+                    "parent_repeater": "field_42a7adc881e4a"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "75"
+                    },
+                    "key": "field_df598fefe9484",
+                    "parent_repeater": "field_42a7adc881e4a"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_e562e9b711e15",
+                    "parent_repeater": "field_42a7adc881e4a"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_42a7adc881e4a"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_b439d58318361"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/early-adopter"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

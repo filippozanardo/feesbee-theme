@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-split-dark",
+  "title": "CTA scura divisa",
+  "category": "feesbee-cta",
+  "icon": "align-pull-left",
+  "description": "CTA scura: testo a sinistra, punti chiave e pulsanti a destra. Per pagine di confronto e target.",
+  "keywords": [
+    "cta",
+    "scura",
+    "migrazione"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

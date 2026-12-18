@@ -1,6 +1,6 @@
 {
   "assets/css/app.css": {
-    "file": "assets/style-DqNFI3kd.css",
+    "file": "assets/style-32eYEnnJ.css",
     "name": "style",
     "names": [
       "style.css"
@@ -18,7 +18,7 @@
     ]
   },
   "assets/css/editor.css": {
-    "file": "assets/editor-BaxqxbWy.css",
+    "file": "assets/editor-Cs65Kd-b.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -36,7 +36,7 @@
     ]
   },
   "assets/js/app.js": {
-    "file": "assets/app-Bctoqck5.js",
+    "file": "assets/app-U-SIF6tY.js",
     "name": "app",
     "src": "assets/js/app.js",
     "isEntry": true

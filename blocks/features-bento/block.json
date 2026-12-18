@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/features-bento",
+  "title": "Mosaico (bento)",
+  "category": "feesbee-funzionalita",
+  "icon": "screenoptions",
+  "description": "Griglia a mosaico: una scheda grande con immagine e tre piccole.",
+  "keywords": [
+    "bento",
+    "mosaico",
+    "panoramica"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

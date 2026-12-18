@@ -1,0 +1,76 @@
+{
+    "key": "group_block_hero_launch",
+    "title": "Blocco: Hero di lancio",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "wrapper": {
+                "width": "30"
+            },
+            "placeholder": "Nuovo",
+            "key": "field_0ce29091d42cd"
+        },
+        {
+            "label": "Link dell'etichetta",
+            "name": "badge_link",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Il testo del link è il nome della novità.",
+            "wrapper": {
+                "width": "70"
+            },
+            "key": "field_f29d39e5fb954"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_d16cc1d8a6146"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_3156b27664c45"
+        },
+        {
+            "label": "Immagine (o anteprima del video)",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_7f4a4bc39b39f"
+        },
+        {
+            "label": "URL del video",
+            "name": "video_url",
+            "type": "url",
+            "instructions": "Facoltativo: se c'è, si mostra il video.",
+            "key": "field_47507e88edef7"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-launch"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

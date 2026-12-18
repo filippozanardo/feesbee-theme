@@ -1,0 +1,72 @@
+{
+    "key": "group_block_timeline",
+    "title": "Blocco: Storia in tappe",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_823226e6d65ef"
+        },
+        {
+            "label": "Tappe",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi tappa",
+            "sub_fields": [
+                {
+                    "label": "Anno",
+                    "name": "year",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "20"
+                    },
+                    "key": "field_f6e656ca7d357",
+                    "parent_repeater": "field_be9393e93874a"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "80"
+                    },
+                    "key": "field_06bd337637774",
+                    "parent_repeater": "field_be9393e93874a"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_5da7d80c25e47",
+                    "parent_repeater": "field_be9393e93874a"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_be9393e93874a"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/timeline"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

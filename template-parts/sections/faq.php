@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 use Feesbee\PostTypes\Faq;
 use Feesbee\Support\View;
-use Feesbee\Taxonomies\FaqCategoria;
 
 $props = View::props([
     'title' => 'Domande frequenti',
@@ -23,16 +22,7 @@ $props = View::props([
 
 $items = is_array($props['items']) ? $props['items'] : [];
 if ($items === []) {
-    $query = [
-        'post_type' => Faq::NAME,
-        'posts_per_page' => (int) $props['limit'],
-        'orderby' => ['menu_order' => 'ASC', 'date' => 'DESC'],
-        'no_found_rows' => true,
-    ];
-    if ((int) $props['category'] > 0) {
-        $query['tax_query'] = [['taxonomy' => FaqCategoria::NAME, 'terms' => (int) $props['category']]];
-    }
-    foreach (get_posts($query) as $faq) {
+    foreach (Faq::posts((int) $props['category'], (int) $props['limit']) as $faq) {
         $items[] = ['q' => get_the_title($faq), 'a' => apply_filters('the_content', $faq->post_content)];
     }
 }

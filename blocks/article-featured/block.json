@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/article-featured",
+  "title": "Articolo in evidenza",
+  "category": "feesbee-contenuti",
+  "icon": "star-empty",
+  "description": "Articolo grande per la testata del blog. Vuoto = primo articolo in evidenza, poi l'ultimo pubblicato.",
+  "keywords": [
+    "blog",
+    "articolo",
+    "evidenza"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

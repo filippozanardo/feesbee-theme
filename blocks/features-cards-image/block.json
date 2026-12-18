@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/features-cards-image",
+  "title": "Schede con immagine",
+  "category": "feesbee-funzionalita",
+  "icon": "format-gallery",
+  "description": "Tre schede grandi con immagine in alto. Per le funzioni principali.",
+  "keywords": [
+    "schede",
+    "immagini",
+    "funzioni"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

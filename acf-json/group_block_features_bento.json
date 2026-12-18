@@ -1,0 +1,83 @@
+{
+    "key": "group_block_features_bento",
+    "title": "Blocco: Mosaico (bento)",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_d990dd0b29c8e"
+        },
+        {
+            "label": "Scheda grande: titolo",
+            "name": "big_title",
+            "type": "text",
+            "key": "field_2c0e762f46146"
+        },
+        {
+            "label": "Scheda grande: testo",
+            "name": "big_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_81fe48bcf6fd7"
+        },
+        {
+            "label": "Scheda grande: screenshot",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_6151801de2620"
+        },
+        {
+            "label": "Schede piccole",
+            "name": "cards",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 3,
+            "button_label": "Aggiungi scheda",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_8fb51db4937c0",
+                    "parent_repeater": "field_09836311a4e4d"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_724de366665c6",
+                    "parent_repeater": "field_09836311a4e4d"
+                }
+            ],
+            "instructions": "Tre schede: la seconda è scura. Vuoto = schede di esempio.",
+            "key": "field_09836311a4e4d"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-bento"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,80 @@
+{
+    "key": "group_block_help_categories",
+    "title": "Blocco: Argomenti assistenza",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_9f6eadb4c0e59"
+        },
+        {
+            "label": "Argomenti",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi argomento",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "key": "field_a25776e425604",
+                    "parent_repeater": "field_868d60813688c"
+                },
+                {
+                    "label": "Conteggio",
+                    "name": "count",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "placeholder": "12 articoli",
+                    "key": "field_ec4bf2232ae12",
+                    "parent_repeater": "field_868d60813688c"
+                },
+                {
+                    "label": "Descrizione",
+                    "name": "text",
+                    "type": "text",
+                    "key": "field_225aca88e0a02",
+                    "parent_repeater": "field_868d60813688c"
+                },
+                {
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "instructions": "",
+                    "key": "field_78a65c559f627",
+                    "parent_repeater": "field_868d60813688c"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_868d60813688c"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/help-categories"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,32 +1,32 @@
 {
-  "$schema": "https://schemas.wp.org/trunk/block.json",
-  "apiVersion": 3,
-  "name": "feesbee/content-split",
-  "title": "Testo con elenco e immagine",
-  "category": "feesbee",
-  "icon": "align-left",
-  "description": "Titolo, testo ed elenco con spunte, con immagine affiancata facoltativa. La sezione jolly.",
-  "keywords": [
-    "testo",
-    "elenco",
-    "immagine"
-  ],
-  "supports": {
-    "align": false,
-    "html": false,
-    "anchor": false,
-    "mode": false,
-    "jsx": false
-  },
-  "acf": {
-    "blockVersion": 3,
-    "mode": "preview",
-    "renderTemplate": "render.php"
-  },
-  "example": {
-    "attributes": {
-      "mode": "preview",
-      "data": {}
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "feesbee/content-split",
+    "title": "Testo con elenco e immagine",
+    "category": "feesbee-contenuti",
+    "icon": "align-left",
+    "description": "Titolo, testo ed elenco con spunte, con immagine affiancata facoltativa. La sezione jolly.",
+    "keywords": [
+        "testo",
+        "elenco",
+        "immagine"
+    ],
+    "supports": {
+        "align": false,
+        "html": false,
+        "anchor": false,
+        "mode": false,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderTemplate": "render.php"
+    },
+    "example": {
+        "attributes": {
+            "mode": "preview",
+            "data": {}
+        }
     }
-  }
 }

@@ -1,0 +1,57 @@
+{
+    "key": "group_block_features_icon_list",
+    "title": "Blocco: Lista con spunte",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_5b38f3a1e1a62"
+        },
+        {
+            "label": "Voci",
+            "name": "items",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi voce",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_3b15e50c80896",
+                    "parent_repeater": "field_e1fd2b2240a88"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "text",
+                    "key": "field_01e5378b8cf50",
+                    "parent_repeater": "field_e1fd2b2240a88"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_e1fd2b2240a88"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-icon-list"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

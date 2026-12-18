@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/cta-contact",
+  "title": "CTA contatti",
+  "category": "feesbee-cta",
+  "icon": "email",
+  "description": "Fascia leggera hai domande? con contatti diretti. Per fondo pagine informative.",
+  "keywords": [
+    "cta",
+    "contatti",
+    "domande"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

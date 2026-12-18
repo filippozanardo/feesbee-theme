@@ -1,0 +1,85 @@
+{
+    "key": "group_block_reviews_carousel",
+    "title": "Blocco: Carosello recensioni",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_639dd94dc19b2"
+        },
+        {
+            "label": "Recensioni",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi recensione",
+            "sub_fields": [
+                {
+                    "label": "Recensione",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 3,
+                    "new_lines": "",
+                    "key": "field_360b488eac9a5",
+                    "parent_repeater": "field_aabb44384d752"
+                },
+                {
+                    "label": "Nome",
+                    "name": "name",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_4013df6479e5f",
+                    "parent_repeater": "field_aabb44384d752"
+                },
+                {
+                    "label": "Professione, città",
+                    "name": "role",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_42c3d038bb372",
+                    "parent_repeater": "field_aabb44384d752"
+                },
+                {
+                    "label": "Stelle",
+                    "name": "stars",
+                    "type": "number",
+                    "default_value": 5,
+                    "min": 1,
+                    "max": 5,
+                    "wrapper": {
+                        "width": "20"
+                    },
+                    "key": "field_1661eb2269016",
+                    "parent_repeater": "field_aabb44384d752"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_aabb44384d752"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/reviews-carousel"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,54 @@
+{
+    "key": "group_block_hero_pricing",
+    "title": "Blocco: Hero prezzi",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "placeholder": "Prezzi",
+            "key": "field_07a56c35dc9c7"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_25ddb6dd48378"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_b01d8b495c33d"
+        },
+        {
+            "label": "Garanzie",
+            "name": "points",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_b058d2b409410"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-pricing"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

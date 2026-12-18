@@ -1,0 +1,87 @@
+{
+    "key": "group_block_hero_stats",
+    "title": "Blocco: Hero con numeri",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_10ef7dbfd1257"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_f4ca6260a048c"
+        },
+        {
+            "label": "Pulsante secondario",
+            "name": "secondary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_8f7e7481525bc"
+        },
+        {
+            "label": "Numeri",
+            "name": "stats",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 3,
+            "button_label": "Aggiungi numero",
+            "sub_fields": [
+                {
+                    "label": "Etichetta",
+                    "name": "label",
+                    "type": "text",
+                    "key": "field_0f56fab8429d6",
+                    "parent_repeater": "field_e8b92f4e2fe77"
+                },
+                {
+                    "label": "Numero",
+                    "name": "value",
+                    "type": "text",
+                    "key": "field_0d425a9e0adfe",
+                    "parent_repeater": "field_e8b92f4e2fe77"
+                },
+                {
+                    "label": "Dopo il numero",
+                    "name": "suffix",
+                    "type": "text",
+                    "placeholder": " / mese",
+                    "key": "field_342fd83bb6908",
+                    "parent_repeater": "field_e8b92f4e2fe77"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_e8b92f4e2fe77"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-stats"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

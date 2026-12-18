@@ -1,0 +1,97 @@
+{
+    "key": "group_block_hero_video",
+    "title": "Blocco: Hero con video",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "badge",
+            "type": "text",
+            "key": "field_30bbdb9ad5455"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_376806983bc58"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 3,
+            "new_lines": "",
+            "key": "field_e8311afba9393"
+        },
+        {
+            "label": "Pulsante principale",
+            "name": "primary",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = Prova gratis 30 giorni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_f8303beb09f42"
+        },
+        {
+            "label": "Testo del pulsante demo",
+            "name": "demo_label",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "Guarda la demo",
+            "key": "field_462fe8f672d1f"
+        },
+        {
+            "label": "Garanzie sotto i pulsanti",
+            "name": "points",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_942589a7ae52f"
+        },
+        {
+            "label": "URL del video (mp4)",
+            "name": "video_url",
+            "type": "url",
+            "instructions": "Vuoto = video demo di feesbee.com.",
+            "key": "field_e228738fbcfbf"
+        },
+        {
+            "label": "Immagine di anteprima del video",
+            "name": "poster",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_a0a5a8a832b0f"
+        },
+        {
+            "label": "Testo se il video non carica",
+            "name": "fallback",
+            "type": "text",
+            "key": "field_048b8088bd846"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/hero-video"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

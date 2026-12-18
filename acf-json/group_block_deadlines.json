@@ -1,0 +1,122 @@
+{
+    "key": "group_block_deadlines",
+    "title": "Blocco: Scadenzario",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_f25db731e92da"
+        },
+        {
+            "label": "Link mesi precedenti",
+            "name": "archive",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_1ce598ae87623"
+        },
+        {
+            "label": "Scadenze",
+            "name": "items",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi scadenza",
+            "sub_fields": [
+                {
+                    "label": "Giorno",
+                    "name": "day",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "15"
+                    },
+                    "key": "field_618f496b50b21",
+                    "parent_repeater": "field_f5a848dbd063d"
+                },
+                {
+                    "label": "Mese",
+                    "name": "month",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "20"
+                    },
+                    "key": "field_71ea3da141c12",
+                    "parent_repeater": "field_f5a848dbd063d"
+                },
+                {
+                    "label": "Adempimento",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "35"
+                    },
+                    "key": "field_04dd7752cd774",
+                    "parent_repeater": "field_f5a848dbd063d"
+                },
+                {
+                    "label": "Chi riguarda",
+                    "name": "who",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "key": "field_27df4935f1eb8",
+                    "parent_repeater": "field_f5a848dbd063d"
+                },
+                {
+                    "label": "Etichetta",
+                    "name": "tag",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "key": "field_0565709327e89",
+                    "parent_repeater": "field_f5a848dbd063d"
+                },
+                {
+                    "label": "Colore etichetta",
+                    "name": "tag_style",
+                    "type": "button_group",
+                    "choices": {
+                        "honey": "Miele",
+                        "sand": "Neutro"
+                    },
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "default_value": "honey",
+                    "key": "field_b14bab7d72dfc",
+                    "parent_repeater": "field_f5a848dbd063d"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_f5a848dbd063d"
+        },
+        {
+            "label": "Nota sotto",
+            "name": "note",
+            "type": "text",
+            "key": "field_f621cb9308031"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/deadlines"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/prose-legal",
+  "title": "Testo legale",
+  "category": "feesbee-contenuti",
+  "icon": "privacy",
+  "description": "Privacy, cookie, termini: testo con data di aggiornamento.",
+  "keywords": [
+    "privacy",
+    "cookie",
+    "termini",
+    "legale"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

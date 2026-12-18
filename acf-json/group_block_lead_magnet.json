@@ -1,0 +1,99 @@
+{
+    "key": "group_block_lead_magnet",
+    "title": "Blocco: Risorsa da scaricare",
+    "fields": [
+        {
+            "label": "Copertina",
+            "name": "cover",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+            "key": "field_dc5f9fccda3d2"
+        },
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "key": "field_e211fdf1bcc22"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_c0d8b04c49f57"
+        },
+        {
+            "label": "Cosa impari",
+            "name": "points",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_c081448632c08"
+        },
+        {
+            "label": "Testo nel campo",
+            "name": "placeholder",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_5ffe6db16f19e"
+        },
+        {
+            "label": "Pulsante",
+            "name": "button",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_3169dc002fec6"
+        },
+        {
+            "label": "Messaggio dopo l'invio",
+            "name": "success",
+            "type": "text",
+            "key": "field_2c204ea00336b"
+        },
+        {
+            "label": "File da scaricare",
+            "name": "file",
+            "type": "file",
+            "return_format": "url",
+            "library": "all",
+            "wrapper": {
+                "width": "60"
+            },
+            "key": "field_4e77d3728b61b"
+        },
+        {
+            "label": "Testo del link al file",
+            "name": "file_label",
+            "type": "text",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_9b00610525a92"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/lead-magnet"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

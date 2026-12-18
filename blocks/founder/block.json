@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/founder",
+  "title": "Chi c'è dietro",
+  "category": "feesbee-fiducia",
+  "icon": "admin-users",
+  "description": "Foto, storia breve e contatto di chi c'è dietro Feesbee.",
+  "keywords": [
+    "fondatore",
+    "chi siamo",
+    "team"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

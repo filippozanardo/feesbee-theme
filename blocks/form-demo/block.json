@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/form-demo",
+  "title": "Richiesta demo",
+  "category": "feesbee-strumenti",
+  "icon": "video-alt2",
+  "description": "Richiesta di una demo guidata con scelta del momento. Arriva via email all'indirizzo dei moduli.",
+  "keywords": [
+    "demo",
+    "modulo",
+    "videochiamata"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

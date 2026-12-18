@@ -1,0 +1,92 @@
+{
+    "key": "group_block_pricing_single",
+    "title": "Blocco: Prezzo singolo",
+    "fields": [
+        {
+            "label": "Etichetta",
+            "name": "eyebrow",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_aa36334ac866e"
+        },
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_9b9c7b35e8d6d"
+        },
+        {
+            "label": "Prezzo",
+            "name": "price",
+            "type": "text",
+            "wrapper": {
+                "width": "33"
+            },
+            "key": "field_4224477c218fd"
+        },
+        {
+            "label": "Periodo",
+            "name": "period",
+            "type": "text",
+            "wrapper": {
+                "width": "33"
+            },
+            "key": "field_c72591953cf64"
+        },
+        {
+            "label": "Testo sotto il prezzo",
+            "name": "text",
+            "type": "text",
+            "wrapper": {
+                "width": "34"
+            },
+            "key": "field_99af7b06389af"
+        },
+        {
+            "label": "Pulsante",
+            "name": "cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "key": "field_742b71013acad"
+        },
+        {
+            "label": "Titolo lista",
+            "name": "includes_title",
+            "type": "text",
+            "key": "field_1b5f7e503d76d"
+        },
+        {
+            "label": "Cosa include",
+            "name": "includes",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_b691f93cbc884"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/pricing-single"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

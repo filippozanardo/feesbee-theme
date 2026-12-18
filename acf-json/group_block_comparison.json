@@ -1,0 +1,85 @@
+{
+    "key": "group_block_comparison",
+    "title": "Blocco: Tabella di confronto",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_e187cb84bb251"
+        },
+        {
+            "label": "Nota sotto il titolo",
+            "name": "text",
+            "type": "text",
+            "key": "field_c4cd01135e712"
+        },
+        {
+            "label": "Nome dell'alternativa",
+            "name": "competitor",
+            "type": "text",
+            "key": "field_c4f0e2f885beb"
+        },
+        {
+            "label": "Righe",
+            "name": "rows",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "button_label": "Aggiungi riga",
+            "sub_fields": [
+                {
+                    "label": "Voce",
+                    "name": "feature",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "40"
+                    },
+                    "key": "field_8640d4590bac1",
+                    "parent_repeater": "field_5978dcfab5e4a"
+                },
+                {
+                    "label": "Feesbee",
+                    "name": "feesbee",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "key": "field_7df82ad21bcfd",
+                    "parent_repeater": "field_5978dcfab5e4a"
+                },
+                {
+                    "label": "Alternativa",
+                    "name": "other",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "key": "field_81ee33ea93e26",
+                    "parent_repeater": "field_5978dcfab5e4a"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_5978dcfab5e4a"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/comparison"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

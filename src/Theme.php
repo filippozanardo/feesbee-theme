@@ -22,6 +22,8 @@ final class Theme
         Setup\Security::class,
         Setup\Editor::class,
         Setup\ColorScheme::class,
+        Setup\Robots::class,
+        Setup\Images::class,
 
         // Asset (Vite + Tailwind)
         Assets\Assets::class,
@@ -37,6 +39,12 @@ final class Theme
         Acf\AcfConfig::class,
         Acf\OptionsPages::class,
         Acf\Blocks::class,
+
+        // Moduli dei blocchi (invio via email)
+        Forms\Forms::class,
+
+        // SEO: integrazione con Rank Math (attiva solo col plugin)
+        Seo\RankMath::class,
     ];
 
     private static bool $booted = false;

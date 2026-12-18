@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/features-index",
+  "title": "Indice funzionalità",
+  "category": "feesbee-funzionalita",
+  "icon": "list-view",
+  "description": "Indice completo delle funzionalità per categoria (pagina /funzionalita/).",
+  "keywords": [
+    "indice",
+    "funzionalità",
+    "menu"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+    "key": "group_block_cta_two_paths",
+    "title": "Blocco: CTA a due strade",
+    "fields": [
+        {
+            "label": "Scura: titolo",
+            "name": "left_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_790c8a5df6a98"
+        },
+        {
+            "label": "Chiara: titolo",
+            "name": "right_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_1a5121466d6f0"
+        },
+        {
+            "label": "Scura: testo",
+            "name": "left_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_c75b6f6f21d30"
+        },
+        {
+            "label": "Chiara: testo",
+            "name": "right_text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_711dcaeb1a8ed"
+        },
+        {
+            "label": "Scura: pulsante",
+            "name": "left_cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_0c9e11a5118dc"
+        },
+        {
+            "label": "Chiara: pulsante",
+            "name": "right_cta",
+            "type": "link",
+            "return_format": "array",
+            "instructions": "Vuoto = testo e link di esempio.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_1f4aed1e27d28"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/cta-two-paths"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

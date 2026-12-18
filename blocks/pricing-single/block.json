@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/pricing-single",
+  "title": "Prezzo singolo",
+  "category": "feesbee-prezzi",
+  "icon": "money-alt",
+  "description": "Un solo piano o un'offerta in evidenza, con cosa include.",
+  "keywords": [
+    "prezzo",
+    "offerta",
+    "piano"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+    "key": "group_block_logos_strip",
+    "title": "Blocco: Fascia di loghi",
+    "fields": [
+        {
+            "label": "Testo sopra",
+            "name": "title",
+            "type": "text",
+            "key": "field_54d41739c668e"
+        },
+        {
+            "label": "Loghi",
+            "name": "logos",
+            "type": "gallery",
+            "return_format": "id",
+            "preview_size": "thumbnail",
+            "library": "all",
+            "instructions": "Dalla libreria Media. Vuoto = segnaposto.",
+            "key": "field_9ae6b358c25b0"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/logos-strip"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

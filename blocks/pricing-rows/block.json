@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/pricing-rows",
+  "title": "Piani in righe",
+  "category": "feesbee-prezzi",
+  "icon": "list-view",
+  "description": "Piani in righe compatte, letti da Feesbee → Piani e prezzi.",
+  "keywords": [
+    "prezzi",
+    "piani",
+    "righe"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

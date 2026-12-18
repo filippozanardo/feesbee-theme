@@ -1,0 +1,41 @@
+{
+    "key": "group_block_prose_legal",
+    "title": "Blocco: Testo legale",
+    "fields": [
+        {
+            "label": "Testo",
+            "name": "content",
+            "type": "wysiwyg",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "key": "field_69870c80f2818"
+        },
+        {
+            "label": "Ultimo aggiornamento",
+            "name": "updated",
+            "type": "date_picker",
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "instructions": "Vuoto = ultima modifica della pagina.",
+            "key": "field_ba53da01d14ff"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/prose-legal"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

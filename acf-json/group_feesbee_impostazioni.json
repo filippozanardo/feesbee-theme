@@ -51,6 +51,35 @@
             "placeholder": "Feesbee — Bee Bee s.r.l. · P.IVA 11800570969"
         },
         {
+            "key": "field_8e2f6a1c4b7d3",
+            "label": "Stile del footer",
+            "name": "footer_style",
+            "type": "button_group",
+            "choices": {
+                "default": "Standard",
+                "cta": "Con CTA scura"
+            },
+            "default_value": "default",
+            "instructions": "Con CTA scura: il footer è scuro e si apre con un titolo e il pulsante Prova gratis. Le landing con footer ridotto non cambiano."
+        },
+        {
+            "key": "field_2c7b9e4a1f6d8",
+            "label": "Titolo della CTA nel footer",
+            "name": "footer_cta_title",
+            "type": "text",
+            "placeholder": "Pronto a *semplificare* la fatturazione?",
+            "instructions": "Tra asterischi la parola evidenziata.",
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_8e2f6a1c4b7d3",
+                        "operator": "==",
+                        "value": "cta"
+                    }
+                ]
+            ]
+        },
+        {
             "key": "field_7c1e4a9b2d5f3",
             "label": "Aspetto",
             "name": "tab_aspetto",
@@ -90,6 +119,36 @@
             "instructions": "Mostra in basso a sinistra il selettore Normale / Neobrutale leggero / Pesante. La scelta del visitatore resta salvata; senza scelta vale lo stile impostato qui sopra.",
             "default_value": 1,
             "ui": 1
+        },
+        {
+            "key": "field_16729cc4babf6",
+            "label": "Moduli",
+            "name": "tab_moduli",
+            "type": "tab",
+            "placement": "top"
+        },
+        {
+            "key": "field_3283b4789c78d",
+            "label": "Email che riceve i moduli",
+            "name": "form_email",
+            "type": "email",
+            "instructions": "Contatti, demo, migrazione, newsletter e gli altri moduli dei blocchi arrivano qui. Vuoto = email dell'amministratore.",
+            "placeholder": "info@feesbee.com"
+        },
+        {
+            "key": "field_7c1e4a9b2d6f3",
+            "label": "Turnstile: chiave del sito",
+            "name": "turnstile_site_key",
+            "type": "text",
+            "instructions": "Da Cloudflare → Turnstile. Vuoto = nessuna verifica, solo il campo esca. La costante FEESBEE_TURNSTILE_SITE_KEY in wp-config.php ha la precedenza.",
+            "placeholder": "0x4AAAAAAA…"
+        },
+        {
+            "key": "field_7c1e4a9b2d6f4",
+            "label": "Turnstile: chiave segreta",
+            "name": "turnstile_secret_key",
+            "type": "password",
+            "instructions": "Da Cloudflare → Turnstile. Vuoto = nessuna verifica, solo il campo esca. Meglio la costante FEESBEE_TURNSTILE_SECRET_KEY in wp-config.php, che ha la precedenza."
         }
     ],
     "location": [
@@ -108,5 +167,5 @@
     "instruction_placement": "label",
     "active": true,
     "show_in_rest": 0,
-    "modified": 1796510000
+    "modified": 1797500000
 }

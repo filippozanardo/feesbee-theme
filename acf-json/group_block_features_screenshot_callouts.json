@@ -1,0 +1,93 @@
+{
+    "key": "group_block_features_screenshot_callouts",
+    "title": "Blocco: Screenshot con punti",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_f4fcd9f09ab57"
+        },
+        {
+            "label": "Screenshot",
+            "name": "image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "2400×1200. Dalla libreria Media.",
+            "key": "field_805c48563c551"
+        },
+        {
+            "label": "Punti",
+            "name": "points",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 3,
+            "button_label": "Aggiungi punto",
+            "sub_fields": [
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "key": "field_86c0a76841a89",
+                    "parent_repeater": "field_f312b0bb661c6"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_1791f00eeaecc",
+                    "parent_repeater": "field_f312b0bb661c6"
+                },
+                {
+                    "label": "Posizione orizzontale (%)",
+                    "name": "x",
+                    "type": "number",
+                    "min": 0,
+                    "max": 100,
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "key": "field_2d36c027b9cfc",
+                    "parent_repeater": "field_f312b0bb661c6"
+                },
+                {
+                    "label": "Posizione verticale (%)",
+                    "name": "y",
+                    "type": "number",
+                    "min": 0,
+                    "max": 100,
+                    "wrapper": {
+                        "width": "50"
+                    },
+                    "key": "field_d8a2c60281bbf",
+                    "parent_repeater": "field_f312b0bb661c6"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_f312b0bb661c6"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-screenshot-callouts"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

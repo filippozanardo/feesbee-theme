@@ -1,0 +1,30 @@
+{
+    "key": "group_block_breadcrumb_bar",
+    "title": "Blocco: Barra del percorso",
+    "fields": [
+        {
+            "label": "Voce corrente",
+            "name": "current",
+            "type": "text",
+            "instructions": "Vuoto = titolo della pagina.",
+            "key": "field_7ac28ba857a64"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/breadcrumb-bar"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

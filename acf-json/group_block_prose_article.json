@@ -1,0 +1,85 @@
+{
+    "key": "group_block_prose_article",
+    "title": "Blocco: Testo articolo con indice",
+    "fields": [
+        {
+            "label": "Testo",
+            "name": "content",
+            "type": "wysiwyg",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "key": "field_2019947e1d9a9"
+        },
+        {
+            "label": "Titolo dell'indice",
+            "name": "toc_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_cb8a3eacb4b8c"
+        },
+        {
+            "label": "Mostra l'indice",
+            "name": "show_toc",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_ef68f14b3d0d4"
+        },
+        {
+            "label": "Autore",
+            "name": "author",
+            "type": "text",
+            "instructions": "Vuoto = autore della pagina.",
+            "wrapper": {
+                "width": "40"
+            },
+            "key": "field_cca2b16156fc3"
+        },
+        {
+            "label": "Aggiornato il",
+            "name": "updated",
+            "type": "date_picker",
+            "display_format": "d/m/Y",
+            "return_format": "Ymd",
+            "instructions": "Vuoto = ultima modifica.",
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_32c6554aa189b"
+        },
+        {
+            "label": "Mostra l'autore",
+            "name": "show_author",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "wrapper": {
+                "width": "30"
+            },
+            "key": "field_a5d8d210ab26b"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/prose-article"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

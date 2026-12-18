@@ -1,0 +1,72 @@
+{
+    "key": "group_block_comparison_cards",
+    "title": "Blocco: Confronto a schede",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_d4ccc19dea5f9"
+        },
+        {
+            "label": "Sinistra: titolo",
+            "name": "left_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_525453ea3d321"
+        },
+        {
+            "label": "Destra: titolo",
+            "name": "right_title",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_7a0214a69b9a6"
+        },
+        {
+            "label": "Sinistra: voci",
+            "name": "left_items",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_ee4a56380e5c5"
+        },
+        {
+            "label": "Destra: voci",
+            "name": "right_items",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_594659271f34d"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/comparison-cards"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/features-screenshot-callouts",
+  "title": "Screenshot con punti",
+  "category": "feesbee-funzionalita",
+  "icon": "location",
+  "description": "Screenshot grande con punti numerati spiegati sotto. Per mostrare una schermata chiave.",
+  "keywords": [
+    "screenshot",
+    "dashboard",
+    "punti"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

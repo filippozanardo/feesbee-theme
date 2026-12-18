@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/sdi-error-codes",
+  "title": "Codici di scarto SDI",
+  "category": "feesbee-distintivi",
+  "icon": "warning",
+  "description": "I codici di scarto SDI spiegati semplice. Verifica le descrizioni sulle specifiche tecniche.",
+  "keywords": [
+    "sdi",
+    "scarto",
+    "errori"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

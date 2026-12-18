@@ -1,0 +1,58 @@
+{
+    "key": "group_block_data_table",
+    "title": "Blocco: Tabella di dati",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_7435ebf9f1a5a"
+        },
+        {
+            "label": "Descrizione per lettori di schermo",
+            "name": "caption",
+            "type": "text",
+            "key": "field_2729f6286f184"
+        },
+        {
+            "label": "Colonne",
+            "name": "columns",
+            "type": "text",
+            "instructions": "Separate da |, es. Codice | Descrizione | Quando",
+            "key": "field_62e66a7013a2c"
+        },
+        {
+            "label": "Righe",
+            "name": "rows",
+            "type": "textarea",
+            "rows": 6,
+            "new_lines": "",
+            "instructions": "Una riga per riga, celle separate da |. La prima cella è in grassetto.",
+            "key": "field_b626667c9b061"
+        },
+        {
+            "label": "Fonte",
+            "name": "source",
+            "type": "text",
+            "key": "field_f7310764e7b1b"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/data-table"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

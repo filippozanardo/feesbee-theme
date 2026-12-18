@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/lead-magnet",
+  "title": "Risorsa da scaricare",
+  "category": "feesbee-contenuti",
+  "icon": "download",
+  "description": "Guida o checklist in cambio dell'email. L'email arriva all'indirizzo dei moduli, poi compare il link al file.",
+  "keywords": [
+    "guida",
+    "pdf",
+    "download",
+    "lead"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

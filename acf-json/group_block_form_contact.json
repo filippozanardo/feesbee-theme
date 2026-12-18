@@ -1,0 +1,131 @@
+{
+    "key": "group_block_form_contact",
+    "title": "Blocco: Modulo contatti",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_7ad6ae60f9dfa"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_dcb7175a2762b"
+        },
+        {
+            "label": "Email mostrata",
+            "name": "email",
+            "type": "email",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_cddc71846f64b"
+        },
+        {
+            "label": "Società",
+            "name": "company",
+            "type": "text",
+            "instructions": "Vuoto = dati societari delle Impostazioni.",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_3ee93dc4fe382"
+        },
+        {
+            "label": "Indirizzo",
+            "name": "address",
+            "type": "text",
+            "key": "field_fedd7c051e6e4"
+        },
+        {
+            "label": "Ancora",
+            "name": "anchor",
+            "type": "text",
+            "instructions": "Per linkare il modulo da un pulsante: #ancora. Solo lettere minuscole e trattini.",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "modulo",
+            "key": "field_9e45b987fbe51"
+        },
+        {
+            "label": "Nome del modulo",
+            "name": "form_name",
+            "type": "text",
+            "instructions": "Compare nell'oggetto dell'email, es. supporto, migrazione, candidatura.",
+            "wrapper": {
+                "width": "50"
+            },
+            "placeholder": "contatti",
+            "key": "field_cc140d8082bb2"
+        },
+        {
+            "label": "Campo telefono",
+            "name": "show_phone",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_eef1bb81c5175"
+        },
+        {
+            "label": "Menu degli argomenti",
+            "name": "show_topics",
+            "type": "true_false",
+            "ui": 1,
+            "default_value": 1,
+            "key": "field_99a2c07712545"
+        },
+        {
+            "label": "Argomenti (menu a tendina)",
+            "name": "topics",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_55277e33376a9"
+        },
+        {
+            "label": "Pulsante",
+            "name": "button",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_f34538d895389"
+        },
+        {
+            "label": "Messaggio dopo l'invio",
+            "name": "success",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_628ea67b07056"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/form-contact"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

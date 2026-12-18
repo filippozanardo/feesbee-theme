@@ -1,0 +1,89 @@
+{
+    "key": "group_block_form_demo",
+    "title": "Blocco: Richiesta demo",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_5a148f1e67453"
+        },
+        {
+            "label": "Testo",
+            "name": "text",
+            "type": "textarea",
+            "rows": 2,
+            "new_lines": "",
+            "key": "field_b9207c6ed2e1a"
+        },
+        {
+            "label": "Punti a sinistra",
+            "name": "points",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_53526ed331c34"
+        },
+        {
+            "label": "Tipi di attività",
+            "name": "activities",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_09e846d471940"
+        },
+        {
+            "label": "Momenti della giornata",
+            "name": "slots",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "wrapper": {
+                "width": "50"
+            },
+            "instructions": "Una voce per riga. Vuoto = voci di esempio.",
+            "key": "field_39b9e4044268e"
+        },
+        {
+            "label": "Pulsante",
+            "name": "button",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_9047995b0bdbc"
+        },
+        {
+            "label": "Messaggio dopo l'invio",
+            "name": "success",
+            "type": "text",
+            "wrapper": {
+                "width": "50"
+            },
+            "key": "field_4387d9e941f8d"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/form-demo"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}

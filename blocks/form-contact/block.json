@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/form-contact",
+  "title": "Modulo contatti",
+  "category": "feesbee-strumenti",
+  "icon": "email",
+  "description": "Modulo con riquadri informativi. Arriva via email all'indirizzo in Feesbee → Impostazioni → Moduli.",
+  "keywords": [
+    "contatti",
+    "modulo",
+    "supporto",
+    "form"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "feesbee/pricing-receipt",
+  "title": "Prezzi a scontrino",
+  "category": "feesbee-distintivi",
+  "icon": "media-text",
+  "description": "Prezzi come uno scontrino: listino in mono con bordi strappati. I piani vengono da Feesbee → Piani e prezzi.",
+  "keywords": [
+    "prezzi",
+    "scontrino"
+  ],
+  "supports": {
+    "align": false,
+    "html": false,
+    "anchor": true,
+    "mode": false,
+    "jsx": false
+  },
+  "acf": {
+    "blockVersion": 3,
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {}
+    }
+  }
+}

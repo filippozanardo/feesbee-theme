@@ -1,0 +1,84 @@
+{
+    "key": "group_block_features_tabs",
+    "title": "Blocco: Tour a schede",
+    "fields": [
+        {
+            "label": "Titolo",
+            "name": "title",
+            "type": "text",
+            "instructions": "Metti tra asterischi la parola da evidenziare: *così*. Massimo una per titolo.",
+            "key": "field_b26b095f106a4"
+        },
+        {
+            "label": "Schede",
+            "name": "tabs",
+            "type": "repeater",
+            "layout": "block",
+            "min": 0,
+            "max": 6,
+            "button_label": "Aggiungi scheda",
+            "sub_fields": [
+                {
+                    "label": "Etichetta della scheda",
+                    "name": "tab",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "30"
+                    },
+                    "placeholder": "1 · Crea",
+                    "key": "field_f5bbcceae81d0",
+                    "parent_repeater": "field_08b617103be96"
+                },
+                {
+                    "label": "Titolo",
+                    "name": "title",
+                    "type": "text",
+                    "wrapper": {
+                        "width": "70"
+                    },
+                    "key": "field_c1fe3e4c0d684",
+                    "parent_repeater": "field_08b617103be96"
+                },
+                {
+                    "label": "Testo",
+                    "name": "text",
+                    "type": "textarea",
+                    "rows": 2,
+                    "new_lines": "",
+                    "key": "field_e6ca782157b01",
+                    "parent_repeater": "field_08b617103be96"
+                },
+                {
+                    "label": "Screenshot",
+                    "name": "image",
+                    "type": "image",
+                    "return_format": "id",
+                    "preview_size": "medium",
+                    "library": "all",
+                    "instructions": "Dalla libreria Media. Il testo alternativo si imposta lì.",
+                    "key": "field_48869079b7418",
+                    "parent_repeater": "field_08b617103be96"
+                }
+            ],
+            "instructions": "Vuoto = elementi di esempio della libreria.",
+            "key": "field_08b617103be96"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "feesbee/features-tabs"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1797400000
+}
